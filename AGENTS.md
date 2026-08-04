@@ -69,6 +69,16 @@ bin/rails db:seed      # Seed data
 
 Five parallel jobs on PRs and pushes to `main`: `scan_ruby` (brakeman + bundler-audit), `scan_js` (importmap audit), `lint` (rubocop), `test` (unit/integration), `system-test` (capybara with screenshot upload on failure).
 
+There is no `gh signoff` gate (the step is commented out in `config/ci.rb`) and no deploy workflow.
+
+## Deployment
+
+**Deploys are manual — nothing deploys on push or merge.** Flow: commit straight to `main`, push (cloud CI runs on its own), then `bin/kamal deploy`.
+
+Kamal + Docker with Thruster in front of Puma; jemalloc allocator, non-root container user. Serves `hencf.org` and `www.hencf.org`. Unlike the other apps on the espirita.club box, this one terminates TLS itself via kamal-proxy (`proxy.ssl: true`) rather than sitting behind a shared Caddy — so there's no accessory to reboot after edge changes. The server IP comes from Rails credentials (`rails credentials:fetch server_ip`) rather than being hardcoded in `deploy.yml`.
+
+Blog posts are loaded on deploy: `bin/docker-entrypoint` runs `posts:load` after `db:prepare`, so adding a post means committing the `.yml`/`.md` pair and deploying.
+
 ## Content rules
 
 - **Never name BSPK customer brands.** Use neutral phrasing like "top-tier luxury retail brands" or "BSPK's customers" instead. This applies to homepage, blog posts, resume, `app/content/llms_base.txt`, social copy, and VCR cassettes in `test/cassettes/agent/` (which record the chat agent's system prompt body — must stay in sync). For example tenant subdomains in posts, use placeholder hostnames like `acme.bspk.com`. Don't invent names either.
