@@ -18,8 +18,16 @@ Rails.application.routes.draw do
   get "resume", to: "pages#resume"
   get "blog", to: "posts#index", as: :blog
   get "blog/feed", to: "posts#feed", as: :blog_feed
+  get "blog/preview/:token", to: "posts#preview", as: :post_preview
   get "blog/:slug", to: "posts#show", as: :post
   get "blog/:slug/share", to: "posts#share", as: :post_share
+
+  namespace :api, defaults: { format: :json } do
+    namespace :v1 do
+      resources :posts, only: %i[ index show create update ], param: :slug
+      resources :uploads, only: :create
+    end
+  end
 
   get "chat", to: "chats#show"
   post "chat/messages", to: "messages#create", as: :chat_messages

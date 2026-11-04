@@ -23,3 +23,29 @@ module ActiveSupport
     # Add more helper methods to be used by all tests here...
   end
 end
+
+class ActionDispatch::IntegrationTest
+  # A modern desktop Chrome: allow_browser lets it in, and Ahoy doesn't take it for a bot.
+  BROWSER_HEADERS = { "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " \
+                                      "(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36" }.freeze
+end
+
+# Configures a known publishing API token for the duration of each test.
+module PostsApiTestHelper
+  TOKEN = "test-posts-api-token".freeze
+
+  def self.included(base)
+    base.setup do
+      @posts_api_token_was = Rails.configuration.x.posts_api_token
+      Rails.configuration.x.posts_api_token = TOKEN
+    end
+
+    base.teardown do
+      Rails.configuration.x.posts_api_token = @posts_api_token_was
+    end
+  end
+
+  def api_headers(token = TOKEN)
+    { "Authorization" => "Bearer #{token}" }
+  end
+end

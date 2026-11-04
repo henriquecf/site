@@ -1,5 +1,10 @@
 <% content_for(:title, "#{@post.title} — Henrique Cardoso de Faria") %>
 <% content_for(:description, @post.description_or_fallback) %>
+<% if @preview %>
+<% content_for(:head) do %>
+    <meta name="robots" content="noindex, nofollow">
+<% end %>
+<% else %>
 <% content_for(:og_type, "article") %>
 <% content_for(:og_image, @post.og_image) %>
 <% content_for(:og_image_dimensions) do %>
@@ -64,6 +69,7 @@
 ]
 </script>
 <% end %>
+<% end %>
 
 <%= render "shared/nav", active: :blog, home: false %>
 
@@ -71,9 +77,13 @@
   <article class="section">
     <div class="container">
       <header class="post-header">
-        <time class="post-date" datetime="<%= @post.published_at.iso8601 %>">
-          <%= @post.published_at.strftime("%B %-d, %Y") %>
-        </time>
+        <% if @preview %>
+          <span class="post-date"><%= @post.published_at ? "Scheduled for #{@post.published_at.strftime("%B %-d, %Y")}" : "Draft" %></span>
+        <% else %>
+          <time class="post-date" datetime="<%= @post.published_at.iso8601 %>">
+            <%= @post.published_at.strftime("%B %-d, %Y") %>
+          </time>
+        <% end %>
         <h1 class="post-title"><%= @post.title %></h1>
       </header>
 

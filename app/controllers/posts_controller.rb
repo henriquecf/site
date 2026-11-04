@@ -1,6 +1,8 @@
 class PostsController < ApplicationController
   PER_PAGE = 10
 
+  skip_after_action :track_page_view, only: :preview
+
   def index
     @all_posts = Post.published
     @posts = @all_posts
@@ -21,6 +23,16 @@ class PostsController < ApplicationController
   def show
     @post = Post.published.find_by!(slug: params[:slug])
     fresh_when @post
+  end
+
+  # Unlisted draft preview: anyone with the signed link can read the post
+  # before it's published. Once it's live, the link sends them to the real page.
+  def preview
+    @post = Post.find_signed(params[:token], purpose: :preview) or raise ActiveRecord::RecordNotFound
+    return redirect_to post_path(slug: @post.slug) if @post.published?
+
+    @preview = true
+    render :show
   end
 
   def share
