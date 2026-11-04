@@ -38,3 +38,6 @@
 
 # Playwright MCP console logs
 .playwright-mcp/
+
+# Claude Code worktrees
+/.claude/worktrees/
