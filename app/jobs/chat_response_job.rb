@@ -20,6 +20,9 @@ class ChatResponseJob < ApplicationJob
     chat.messages.where(role: "assistant").last
       &.broadcast_rendered_content
   rescue => e
+    # The visitor only sees a reply that never arrives, so this is the one
+    # place a broken Groq call or RubyLLM change shows up: report it.
+    Rails.error.report(e, handled: true, context: { chat_id: chat_id })
     Rails.logger.error("ChatResponseJob failed: #{e.message}")
   end
 end

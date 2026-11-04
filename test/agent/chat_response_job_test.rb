@@ -77,6 +77,15 @@ class ChatResponseJobTest < ActiveJob::TestCase
     assert_equal "Second answer.", @chat.messages.where(role: "assistant").last.content
   end
 
+  test "reports a failed response to the error reporter instead of only logging it" do
+    stub_request(:post, GROQ_URL).to_return(status: 500, body: { error: { message: "boom" } }.to_json,
+      headers: { "Content-Type" => "application/json" })
+
+    assert_error_reported(StandardError) do
+      ChatResponseJob.perform_now(@chat.id, "Hi")
+    end
+  end
+
   private
 
   def stream(*deltas, finish:)
