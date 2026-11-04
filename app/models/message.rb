@@ -1,11 +1,18 @@
 class Message < ApplicationRecord
-  acts_as_message tool_calls_foreign_key: :message_id
+  acts_as_message
 
   broadcasts_to ->(message) { "chat_#{message.chat_id}" }
 
   # Groq does not support reasoning_content in conversation history,
   # so strip thinking fields to avoid errors on subsequent turns.
   after_save :clear_thinking_fields, if: -> { thinking_text.present? || thinking_signature.present? }
+
+  # RubyLLM 2 picks a partial per role (messages/assistant, messages/tool_calls, ...).
+  # The single messages/_message partial handles every role, for page renders and
+  # broadcasts_to alike, so keep pointing at it.
+  def to_partial_path
+    "messages/message"
+  end
 
   def broadcast_append_chunk(content)
     broadcast_append_to "chat_#{chat_id}",

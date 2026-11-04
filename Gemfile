@@ -1,15 +1,13 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.1.2"
+gem "rails", "~> 8.1.4"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1"
 # Use the Puma web server [https://github.com/puma/puma]
-# Held on the 7.x line: 7.2.1 carries the security fixes, so the 8.0 major bump
-# can be evaluated on its own rather than riding along with a security patch.
-gem "puma", "~> 7.2", ">= 7.2.1"
+gem "puma", "~> 8.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
@@ -40,7 +38,9 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.2"
+# image_processing 2 made ruby-vips a soft dependency; OgImageGenerator also uses Vips directly
+gem "ruby-vips", "~> 2.3"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -68,9 +68,9 @@ group :test do
 end
 
 gem "redcarpet", "~> 3.6"
-gem "rouge", "~> 4.7"
+gem "rouge", "~> 5.1"
 
-gem "ruby_llm", "~> 1.12"
+gem "ruby_llm", "~> 2.1"
 gem "rack-attack", "~> 6.8"
 
 gem "vcr", "~> 6.4", group: :test
@@ -79,4 +79,4 @@ gem "webmock", "~> 3.26", group: :test
 gem "ahoy_matey", "~> 5.4"
 
 # Pre-generated XML sitemaps for reliable search engine indexing
-gem "sitemap_generator", "~> 6.3"
+gem "sitemap_generator", "~> 7.1"

@@ -1,6 +1,6 @@
 class SearchBlogPostsTool < RubyLLM::Tool
   description "Search blog posts by topic. Returns titles, dates, URLs, and excerpts."
-  param :query, desc: "Topic or keywords to search for"
+  parameter :query, description: "Topic or keywords to search for"
 
   def execute(query:)
     posts = Post.published.where("title LIKE :q OR body LIKE :q", q: "%#{query}%")

@@ -1,6 +1,6 @@
 class SearchSiteContentTool < RubyLLM::Tool
   description "Search all site content (experience, skills, services, uses page, etc.) by keyword"
-  param :query, desc: "Keywords to search for in site content"
+  parameter :query, description: "Keywords to search for in site content"
 
   def execute(query:)
     content = Rails.root.join("app/content/llms_base.txt").read
