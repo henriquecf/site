@@ -1,0 +1,16 @@
+title: "Our Admin Pages Lost to an AI Agent"
+published_at: 2026-11-05 11:17:06
+description: "Nobody asked for it explicitly: I built an MCP server to see whether an AI agent could do our admins' work better than our admin pages. It can, by a wide margin, and deciding what the agent may see and do improved the product itself."
+content_modified_at: null
+linkedin_body: |
+  Nobody asked me to build it, at least not explicitly. In October I just wanted to know whether an AI assistant could do our admins' work better than the admin pages we built for them. Spoiler: way better.
+
+  Testing it on a demo account, the assistant reported a client who had spent $10.7k in the last 30 days. That client hadn't bought anything since March, and our own screens had been showing the same wrong number.
+
+  Wrote about what it changed for us: https://hencf.org/blog/admin-pages-lost-to-an-ai-agent
+x_body: |
+  Our logs only ever showed what people did, never what they wanted and couldn't do.
+
+  So when I built a way for AI assistants to do our admins' work, I gave them a way to tell our product team exactly that.
+
+  https://hencf.org/blog/admin-pages-lost-to-an-ai-agent
