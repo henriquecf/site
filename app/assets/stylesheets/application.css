@@ -1381,9 +1381,22 @@ h4 {
   margin-top: 1.75rem;
 }
 
+/* An entry may span pages (a long job would otherwise leave a page blank);
+   keep each bullet whole and the heading with what follows it. */
 .resume-entry {
   margin-bottom: 1.25rem;
-  page-break-inside: avoid;
+}
+
+.resume-section h2,
+.resume-entry-head,
+.resume-writing-recent {
+  break-after: avoid;
+}
+
+.resume-entry-compact,
+.resume-entry-summary,
+.resume-bullets li {
+  break-inside: avoid;
 }
 
 .resume-entry:last-child {
