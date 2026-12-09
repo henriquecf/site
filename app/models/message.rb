@@ -1,5 +1,6 @@
 class Message < ApplicationRecord
-  acts_as_message
+  # broadcasts_to below owns the Turbo stream; RubyLLM 2.2 could broadcast too.
+  acts_as_message broadcasts: false
 
   broadcasts_to ->(message) { "chat_#{message.chat_id}" }
 
