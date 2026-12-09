@@ -4,7 +4,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 ## Project Overview
 
-Rails 8.1.4 application ("Site") running Ruby 4.0.9 on SQLite3. Uses the Solid suite (Solid Cache, Solid Queue, Solid Cable) backed by SQLite for cache, background jobs, and Action Cable. Deployed via Kamal with Docker containers using Thruster as the HTTP proxy in front of Puma.
+Rails 8.1.4 application ("Site") running Ruby 4.0 (latest patch) on SQLite3. Uses the Solid suite (Solid Cache, Solid Queue, Solid Cable) backed by SQLite for cache, background jobs, and Action Cable. Deployed via Kamal with Docker containers using Thruster as the HTTP proxy in front of Puma.
 
 ## Common Commands
 
