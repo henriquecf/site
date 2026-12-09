@@ -1,33 +1,38 @@
 # Henrique Cardoso de Faria
 
-> Principal Engineer based in Viana do Castelo, Portugal. Specializing in Ruby on Rails, Elixir, and AI integration.
+> Principal Engineer, Agent Systems, based in Viana do Castelo, Portugal. Builds production software by directing AI agents, and builds the system around them: the loops, guardrails, reviews and benchmarks. Ruby on Rails, Elixir, and AI integration.
 
 ## About
 
-Software engineer with over a decade of experience, remote since 2014. Currently at BSPK building AI-powered features for luxury retail clienteling. Also runs HC Digital Services LLC, helping companies integrate AI into their Rails applications. Organized Euruko 2025, Europe's longest-running Ruby conference, in his hometown of Viana do Castelo.
+Software engineer with over a decade of experience, remote since 2014. AI agents write almost all of his code now; his work is the system around them. Currently at BSPK, where he built the team's agentic engineering system and the product's AI layer. Also runs HC Digital Services LLC, helping companies integrate AI into their Rails applications. Organized Euruko 2025, Europe's longest-running Ruby conference, in his hometown of Viana do Castelo.
 
 ## Skills
 
 - **Backend:** Ruby on Rails, Elixir/Phoenix, Python/Django
-- **AI/LLM:** Agentic systems, RAG pipelines, natural language search, structured LLM outputs (RubyLLM, OpenAI, Groq)
+- **Agentic engineering:** Claude Code headless agents, scheduled agent loops, hooks, skills, plugins, fresh-context reviews
+- **AI/LLM:** MCP servers (OAuth 2.1, MCP Apps), LLM evals (replay benchmarks, LLM judges), RAG pipelines, natural language search, structured LLM outputs (RubyLLM, Anthropic, OpenAI, Groq, local models)
 - **Frontend:** Turbo/Stimulus (Hotwire), Vue, React, Angular
 - **Databases:** PostgreSQL, Elasticsearch, Redis, SQLite, MongoDB, Firestore
 - **Infrastructure:** AWS (S3, Lambda), Docker, Kamal, Sidekiq, RabbitMQ, MQTT
-- **Languages:** Portuguese (native), English (fluent)
+- **Languages:** Portuguese (native), English (fluent), Spanish (conversational)
 
 ## Experience
 
 ### BSPK — Principal Engineer (Jul 2023 – Present, Remote)
 
-Clienteling platform for top-tier luxury retail brands. Primary backend engineer building the AI layer from scratch.
+Clienteling platform for top-tier luxury retail brands. Primary backend engineer; built the team's agentic engineering system and the product's AI layer.
 
-- **AI Assistant:** Multi-agent system using swarm architecture. Orchestrator routes to specialist sub-agents (Client Intelligence, Tasks & Calendar) with tools for querying shopper data, purchase history, and schedules. Provider-agnostic (OpenAI, Groq, local models).
+- **BSPK Agent:** An autonomous coding agent the team uses. Label a Linear issue and a headless Claude Code session on an always-on server picks it up, talks with the requester in the issue's comments, and builds the change with a live preview. Every commit gets a fresh-context review, and only an engineer's approval can merge it.
+- **Agent loops:** Scheduled loops keep dependencies patched (reverting a fix if production checks fail), file performance fixes from APM data, and walk pull requests through CI, staging and production.
+- **Guardrails:** Enforced in code, not left as prompt rules. A tested hook checks every shell command an agent runs, agents hold no production credentials, and they touch production data only through purpose-built MCP tools where a human approves any real change. Packaged with the skills and loops as bspk-agent-kit, a Claude Code plugin.
+- **Evidence-based tuning:** A replay benchmark of merged PRs with a blind LLM judge showed the agents' working rules could be halved without losing quality.
+- **AI in the product:** A customer-facing MCP server (BSPK as its own OAuth 2.1 authorization server) lets admins connect Claude or ChatGPT to their account, and an in-app admin agent on Claude Haiku via RubyLLM uses the same tools, with changes waiting for the admin's approval.
 - **Natural Language Search:** LLM-powered system translating plain English into Elasticsearch queries for conversational client book search.
 - **Behavioral Analytics:** Observability pipeline — API event capture across 270+ endpoints, session materialization, daily metric rollups, behavioral profiling, funnel analysis, and sales outcome correlation.
 - **Shopify Integration:** Deep ownership of webhook pipeline — order syncing, customer assignment to nearest stores via geocoding, staff member resolution, data quality.
-- **Platform:** Led Rails upgrades through 8.1. Built PubSub system for real-time mobile updates with Elixir/Phoenix.
+- **Platform:** Led a zero-downtime migration off Heroku to AWS (Kamal, Terraform), cutting infrastructure cost by 60%+. Led Rails upgrades through 8.1. Built PubSub system for real-time mobile updates with Elixir/Phoenix.
 
-Tech: Ruby on Rails, Elixir, Phoenix PubSub, PostgreSQL, Elasticsearch, Redis, Sidekiq, RubyLLM, AWS, Tailwind CSS
+Tech: Ruby on Rails, Elixir, Phoenix PubSub, PostgreSQL, Elasticsearch, Redis, Sidekiq, RubyLLM, Claude Code, MCP, AWS, Kamal, Terraform
 
 ### BSPK — Senior Software Engineer (Aug 2020 – Jun 2022)
 
@@ -63,7 +68,7 @@ Accounting SaaS. Architected Elixir/Phoenix API with Angular frontend for busine
 
 Rails & AI consulting. Helping companies build and improve software — from Rails applications to AI integrations. Services include:
 
-- **AI Integration:** Agentic systems, natural language search, structured LLM outputs, RAG pipelines
+- **AI Integration:** Agentic systems, MCP servers, natural language search, structured LLM outputs, RAG pipelines. For example, an MCP server for a fuel-market analytics client that lets Claude.ai, ChatGPT and Claude Code query its analytics panels.
 - **Rails Development:** Full-stack Rails — new features, API design, performance, upgrades, refactoring
 - **System Architecture:** Data pipelines, Elasticsearch, background processing, real-time systems, third-party API integrations
 

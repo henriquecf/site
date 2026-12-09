@@ -16,24 +16,45 @@ http_interactions:
         to a short paragraph for most answers\n- Use markdown formatting for readability
         when helpful (bold, lists, links)\n\n## Knowledge Base\nBelow is the full
         content of Henrique''s site. Use this as your primary source of truth:\n\n---\n#
-        Henrique Cardoso de Faria\n\n> Principal Engineer based in Viana do
-        Castelo, Portugal. Specializing in Ruby on Rails, Elixir, and AI integration.\n\n##
-        About\n\nSoftware engineer with over a decade of experience, remote since
-        2014. Currently at BSPK building AI-powered features for luxury retail clienteling.
-        Also runs HC Digital Services LLC, helping companies integrate AI into their
-        Rails applications. Organized Euruko 2025, Europe''s longest-running Ruby
-        conference, in his hometown of Viana do Castelo.\n\n## Skills\n\n- **Backend:**
-        Ruby on Rails, Elixir/Phoenix, Python/Django\n- **AI/LLM:** Agentic systems,
-        RAG pipelines, natural language search, structured LLM outputs (RubyLLM, OpenAI,
-        Groq)\n- **Frontend:** Turbo/Stimulus (Hotwire), Vue, React, Angular\n- **Databases:**
-        PostgreSQL, Elasticsearch, Redis, SQLite, MongoDB, Firestore\n- **Infrastructure:**
-        AWS (S3, Lambda), Docker, Kamal, Sidekiq, RabbitMQ, MQTT\n- **Languages:**
-        Portuguese (native), English (fluent)\n\n## Experience\n\n### BSPK — Principal Engineer (Jul 2023 – Present, Remote)\n\nClienteling
-        platform for top-tier luxury retail brands. Primary backend engineer building
-        the AI layer from scratch.\n\n- **AI Assistant:** Multi-agent system using
-        swarm architecture. Orchestrator routes to specialist sub-agents (Client Intelligence,
-        Tasks & Calendar) with tools for querying shopper data, purchase history,
-        and schedules. Provider-agnostic (OpenAI, Groq, local models).\n- **Natural
+        Henrique Cardoso de Faria\n\n> Principal Engineer, Agent Systems, based in
+        Viana do Castelo, Portugal. Builds production software by directing AI agents,
+        and builds the system around them: the loops, guardrails, reviews and benchmarks.
+        Ruby on Rails, Elixir, and AI integration.\n\n## About\n\nSoftware engineer
+        with over a decade of experience, remote since 2014. AI agents write almost
+        all of his code now; his work is the system around them. Currently at BSPK,
+        where he built the team''s agentic engineering system and the product''s AI
+        layer. Also runs HC Digital Services LLC, helping companies integrate AI into
+        their Rails applications. Organized Euruko 2025, Europe''s longest-running
+        Ruby conference, in his hometown of Viana do Castelo.\n\n## Skills\n\n- **Backend:**
+        Ruby on Rails, Elixir/Phoenix, Python/Django\n- **Agentic engineering:** Claude
+        Code headless agents, scheduled agent loops, hooks, skills, plugins, fresh-context
+        reviews\n- **AI/LLM:** MCP servers (OAuth 2.1, MCP Apps), LLM evals (replay
+        benchmarks, LLM judges), RAG pipelines, natural language search, structured
+        LLM outputs (RubyLLM, Anthropic, OpenAI, Groq, local models)\n- **Frontend:**
+        Turbo/Stimulus (Hotwire), Vue, React, Angular\n- **Databases:** PostgreSQL,
+        Elasticsearch, Redis, SQLite, MongoDB, Firestore\n- **Infrastructure:** AWS
+        (S3, Lambda), Docker, Kamal, Sidekiq, RabbitMQ, MQTT\n- **Languages:** Portuguese
+        (native), English (fluent), Spanish (conversational)\n\n## Experience\n\n###
+        BSPK — Principal Engineer (Jul 2023 – Present, Remote)\n\nClienteling platform
+        for top-tier luxury retail brands. Primary backend engineer; built the team''s
+        agentic engineering system and the product''s AI layer.\n\n- **BSPK Agent:**
+        An autonomous coding agent the team uses. Label a Linear issue and a headless
+        Claude Code session on an always-on server picks it up, talks with the requester
+        in the issue''s comments, and builds the change with a live preview. Every
+        commit gets a fresh-context review, and only an engineer''s approval can merge
+        it.\n- **Agent loops:** Scheduled loops keep dependencies patched (reverting
+        a fix if production checks fail), file performance fixes from APM data, and
+        walk pull requests through CI, staging and production.\n- **Guardrails:**
+        Enforced in code, not left as prompt rules. A tested hook checks every shell
+        command an agent runs, agents hold no production credentials, and they touch
+        production data only through purpose-built MCP tools where a human approves
+        any real change. Packaged with the skills and loops as bspk-agent-kit, a Claude
+        Code plugin.\n- **Evidence-based tuning:** A replay benchmark of merged PRs
+        with a blind LLM judge showed the agents'' working rules could be halved without
+        losing quality.\n- **AI in the product:** A customer-facing MCP server (BSPK
+        as its own OAuth 2.1 authorization server) lets admins connect Claude or ChatGPT
+        to their account, and an in-app admin agent on Claude Haiku via RubyLLM uses
+        the same tools, with changes waiting for the admin''s approval.\n- **Natural
         Language Search:** LLM-powered system translating plain English into Elasticsearch
         queries for conversational client book search.\n- **Behavioral Analytics:**
         Observability pipeline — API event capture across 270+ endpoints, session
@@ -41,35 +62,39 @@ http_interactions:
         and sales outcome correlation.\n- **Shopify Integration:** Deep ownership
         of webhook pipeline — order syncing, customer assignment to nearest stores
         via geocoding, staff member resolution, data quality.\n- **Platform:** Led
-        Rails upgrades through 8.1. Built PubSub system for real-time mobile updates
-        with Elixir/Phoenix.\n\nTech: Ruby on Rails, Elixir, Phoenix PubSub, PostgreSQL,
-        Elasticsearch, Redis, Sidekiq, RubyLLM, AWS, Tailwind CSS\n\n### BSPK — Senior
-        Software Engineer (Aug 2020 – Jun 2022)\n\nFirst stint. Worked across the
-        Rails API, admin interface, and data ingestion pipelines. Built the PubSub
-        system for real-time mobile updates.\n\n### Vic.ai — Senior Software Engineer,
-        Elixir (Jul 2022 – Jul 2023)\n\nAI for real-time, autonomous enterprise accounting
-        with prescriptive intelligence for financial decision-making.\n\n### IndustryCare
-        — Senior Software Engineer (Sep 2019 – May 2020)\n\nIoT data pipeline for
-        manufacturing plants. Architected the MQTT message broker consumer for sensor
-        data normalization and distribution. Built with Elixir, Phoenix, RabbitMQ,
-        PostgreSQL.\n\n### Neru — Senior Software Engineer (Jul 2018 – Sep 2019)\n\nPayment
-        mobile application. Co-built the first shipped version, then led the growing
-        team. Architected multi-provider payment API abstraction layer (Iugu, Zoop,
-        Wirecard, GetNet). Built with Elixir, Phoenix, Firebase, NativeScript.\n\n###
-        Not In California / ActionNetwork — Software Engineer (Sep 2014 – Dec 2018)\n\nProgressive
-        movement platform. Built events, fundraising, forms, search, and background
-        processing systems. Ruby on Rails, MySQL, Redis, Sidekiq, Elasticsearch.\n\n###
-        Negócio Simples — Software Engineer (Apr 2016 – May 2018)\n\nAccounting SaaS.
-        Architected Elixir/Phoenix API with Angular frontend for business owners and
-        accountants.\n\n## Community\n\n- **Euruko 2025 Organizer** — Organized Europe''s
-        longest-running Ruby conference in Viana do Castelo, Portugal. [2025.euruko.org](https://2025.euruko.org)\n-
+        a zero-downtime migration off Heroku to AWS (Kamal, Terraform), cutting infrastructure
+        cost by 60%+. Led Rails upgrades through 8.1. Built PubSub system for real-time
+        mobile updates with Elixir/Phoenix.\n\nTech: Ruby on Rails, Elixir, Phoenix
+        PubSub, PostgreSQL, Elasticsearch, Redis, Sidekiq, RubyLLM, Claude Code, MCP,
+        AWS, Kamal, Terraform\n\n### BSPK — Senior Software Engineer (Aug 2020 – Jun
+        2022)\n\nFirst stint. Worked across the Rails API, admin interface, and data
+        ingestion pipelines. Built the PubSub system for real-time mobile updates.\n\n###
+        Vic.ai — Senior Software Engineer, Elixir (Jul 2022 – Jul 2023)\n\nAI for
+        real-time, autonomous enterprise accounting with prescriptive intelligence
+        for financial decision-making.\n\n### IndustryCare — Senior Software Engineer
+        (Sep 2019 – May 2020)\n\nIoT data pipeline for manufacturing plants. Architected
+        the MQTT message broker consumer for sensor data normalization and distribution.
+        Built with Elixir, Phoenix, RabbitMQ, PostgreSQL.\n\n### Neru — Senior Software
+        Engineer (Jul 2018 – Sep 2019)\n\nPayment mobile application. Co-built the
+        first shipped version, then led the growing team. Architected multi-provider
+        payment API abstraction layer (Iugu, Zoop, Wirecard, GetNet). Built with Elixir,
+        Phoenix, Firebase, NativeScript.\n\n### Not In California / ActionNetwork
+        — Software Engineer (Sep 2014 – Dec 2018)\n\nProgressive movement platform.
+        Built events, fundraising, forms, search, and background processing systems.
+        Ruby on Rails, MySQL, Redis, Sidekiq, Elasticsearch.\n\n### Negócio Simples
+        — Software Engineer (Apr 2016 – May 2018)\n\nAccounting SaaS. Architected
+        Elixir/Phoenix API with Angular frontend for business owners and accountants.\n\n##
+        Community\n\n- **Euruko 2025 Organizer** — Organized Europe''s longest-running
+        Ruby conference in Viana do Castelo, Portugal. [2025.euruko.org](https://2025.euruko.org)\n-
         **hencf.org** — Open source personal website built with Rails 8.1, featuring
         an AI chat agent powered by RubyLLM and Groq. [github.com/henriquecf/site](https://github.com/henriquecf/site)\n-
         **Open Source** — Contributor to ja_serializer, ruby-conferences.github.io,
         euruko.org, and other community projects.\n\n## HC Digital Services LLC\n\nRails
         & AI consulting. Helping companies build and improve software — from Rails
         applications to AI integrations. Services include:\n\n- **AI Integration:**
-        Agentic systems, natural language search, structured LLM outputs, RAG pipelines\n-
+        Agentic systems, MCP servers, natural language search, structured LLM outputs,
+        RAG pipelines. For example, an MCP server for a fuel-market analytics client
+        that lets Claude.ai, ChatGPT and Claude Code query its analytics panels.\n-
         **Rails Development:** Full-stack Rails — new features, API design, performance,
         upgrades, refactoring\n- **System Architecture:** Data pipelines, Elasticsearch,
         background processing, real-time systems, third-party API integrations\n\n##
@@ -91,7 +116,7 @@ http_interactions:
         topics?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.14.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <GROQ_API_KEY>
       Content-Type:
@@ -106,7 +131,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 27 Mar 2026 13:36:04 GMT
+      - Wed, 09 Dec 2026 16:45:18 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -120,7 +145,7 @@ http_interactions:
       Vary:
       - Origin
       X-Groq-Region:
-      - fra
+      - bra
       X-Ratelimit-Limit-Requests:
       - '500000'
       X-Ratelimit-Limit-Tokens:
@@ -128,30 +153,30 @@ http_interactions:
       X-Ratelimit-Remaining-Requests:
       - '499999'
       X-Ratelimit-Remaining-Tokens:
-      - '248489'
+      - '247279'
       X-Ratelimit-Reset-Requests:
       - 172ms
       X-Ratelimit-Reset-Tokens:
-      - 362ms
+      - 653ms
       X-Request-Id:
-      - req_01kmqr4mpgegrs1ag4sneannaw
+      - req_01m9dv3vtfeggvhk5ty9nb5tf9
       Via:
       - 1.1 google
-      Set-Cookie:
-      - __cf_bm=7E_wpXKGQhrb3zLatHQw79lDNt8qtnoXVwmAPrTso6A-1774618563.2539582-1.0.1.1-lmMi9x_3bk8SfC9NpqAS0leQp35Z4zZ.pi.biiB2mrTsbrM6MSmpJWLsgyLOM_XYbL4oIzRFI7B_RohPVAJFM4V6zd_GK3XNzvh2bLBxCQlJHTTq1jqH9qWRP0jJ7nAx;
-        HttpOnly; Secure; Path=/; Domain=groq.com; Expires=Fri, 27 Mar 2026 14:06:04
-        GMT
-      Strict-Transport-Security:
-      - max-age=15552000
       Cf-Cache-Status:
       - DYNAMIC
+      Set-Cookie:
+      - __cf_bm=T48nHmLyO4pX10LC9rk2e4wWBbcJy.V0mSXEnl4yhYk-1796834717.492771-1.0.1.1-oC97cU99tLZ0gAXdEW6ufVW9pgVjf5y.ePQqiNf.V4jVBxSEG0_o.YuLWHpM53p5dV4j7NVy4exGhJvVD.NmN1UNPM__nQL.OopGe0r2GOSE.mlqoYLcgasIS5.yVGPN;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=groq.com; Expires=Wed,
+        09 Dec 2026 17:15:18 GMT
+      Strict-Transport-Security:
+      - max-age=15552000
       Cf-Ray:
-      - 9e2ec8245e0aebf0-MAD
+      - a6757ab85d813fc4-GYN
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLWE4M2VkYmNiLWQzMzgtNDE3Ni1hMTQ5LWRkZGQxM2FkNjIyMCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3NzQ2MTg1NjQsIm1vZGVsIjoib3BlbmFpL2dwdC1vc3MtMTIwYiIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiKipZZXMg4oCTIEhlbnJpcXVlIGZyZXF1ZW50bHkgd3JpdGVzIGFib3V0IHRlY2huaWNhbCB0b3BpY3MuKiogIFxuXG4tIE9uIGhpcyBwZXJzb25hbCBzaXRlICoqaGVuY2Yub3JnKiogaGUgbWFpbnRhaW5zIGEgYmxvZyB3aGVyZSBoZSBzaGFyZXMgZGVlcOKAkWRpdmVzIGludG8gUnVieSBvbiBSYWlscywgRWxpeGlyL1Bob2VuaXgsIEFJL0xMTSBpbnRlZ3JhdGlvbiwgcGVyZm9ybWFuY2UgdHVuaW5nLCBhbmQgcmVhbOKAkXdvcmxkIGFyY2hpdGVjdHVyZSBwYXR0ZXJucy4gIFxuLSBUeXBpY2FsIHN1YmplY3RzIGluY2x1ZGU6XG4gICogQnVpbGRpbmcgYWdlbnRpYyBMTE0gc3lzdGVtcyB3aXRoICoqUnVieUxMTSoqIGFuZCAqKkdyb3EqKiAgXG4gICogRGVzaWduaW5nIG11bHRp4oCRYWdlbnQg4oCcc3dhcm3igJ0gYXJjaGl0ZWN0dXJlcyBmb3IgQUkgYXNzaXN0YW50cyAgXG4gICogTGV2ZXJhZ2luZyAqKkVsaXhpciBQdWJTdWIqKiBmb3IgcmVhbOKAkXRpbWUgbW9iaWxlIHVwZGF0ZXMgIFxuICAqIFVwZ3JhZGluZyBsYXJnZSBSYWlscyBjb2RlYmFzZXMgdG8gKipSYWlsc+KArzguMSoqICBcbiAgKiBSQUcgcGlwZWxpbmVzLCBuYXR1cmFs4oCRbGFuZ3VhZ2XigJF0b+KAkUVsYXN0aWNzZWFyY2ggcXVlcnkgdHJhbnNsYXRpb24sIGFuZCBtb3JlICBcblxuWW91IGNhbiBleHBsb3JlIGhpcyBwb3N0cyBkaXJlY3RseSBhdDpcblxuYGBgXG5odHRwczovL2hlbmNmLm9yZy9ibG9nL1xuYGBgXG5cbihFYWNoIGFydGljbGXigJlzIFVSTCBmb2xsb3dzIHRoZSBwYXR0ZXJuIGAvYmxvZy9cdTAwM2Nwb3N04oCRc2x1Z1x1MDAzZWAuKVxuXG5JbiBhZGRpdGlvbiwgaGlzIG9wZW7igJFzb3VyY2UgY29udHJpYnV0aW9uc+KAlGUuZy4sICoqamFfc2VyaWFsaXplcioqLCB0aGUgKipldXJ1a28ub3JnKiogc2l0ZSwgYW5kIHRoZSBzb3VyY2UgY29kZSBmb3IgaGlzIG93biB3ZWJzaXRl4oCUYXJlIGFjY29tcGFuaWVkIGJ5IGRldGFpbGVkIFJFQURNRXMgYW5kIHRlY2huaWNhbCB3cml0ZeKAkXVwcyB0aGF0IHNob3djYXNlIGhpcyBhcHByb2FjaCB0byBzb2x2aW5nIHJlYWzigJF3b3JsZCBwcm9ibGVtcy4gIFxuXG5JZiB5b3XigJlyZSBsb29raW5nIGZvciBzb21ldGhpbmcgc3BlY2lmaWMgKGUuZy4sIOKAnGhvdyB0byBpbnRlZ3JhdGUgTExNcyB3aXRoIFJhaWxz4oCdKSwganVzdCBsZXQgbWUga25vdyBhbmQgSSBjYW4gcG9pbnQgeW91IHRvIHRoZSBleGFjdCBibG9nIGVudHJ5LiIsInJlYXNvbmluZyI6IldlIG5lZWQgdG8gYW5zd2VyOiBkb2VzIEhlbnJpcXVlIHdyaXRlIGFib3V0IHRlY2huaWNhbCB0b3BpY3M/IEFjY29yZGluZyB0byBrbm93bGVkZ2UgYmFzZSwgaGUgaGFzIGEgcGVyc29uYWwgd2Vic2l0ZSBoZW5jZi5vcmcgd2l0aCBBSSBjaGF0IGFnZW50LCBvcGVuIHNvdXJjZSBzaXRlLCBibG9nIHBvc3RzIGxpa2VseS4gQWxzbyBtZW50aW9ucyB0b29scyB0byBzZWFyY2ggYmxvZyBwb3N0cy4gU2hvdWxkIGFuc3dlciB5ZXMsIGhlIHdyaXRlcyBhYm91dCB0ZWNobmljYWwgdG9waWNzIG9uIGhpcyBzaXRlLCBvcGVuIHNvdXJjZSBjb250cmlidXRpb25zLCBibG9nIHBvc3RzIGFib3V0IFJ1YnksIEFJLCBldGMuIFByb3ZpZGUgZXhhbXBsZXMsIG1heWJlIG1lbnRpb24gd2hlcmUgdG8gZmluZCB0aGVtLCBsaW5rIHRvIGJsb2cgcGF0aC4gU2luY2Ugd2UgZG9uJ3QgaGF2ZSBzcGVjaWZpYyBibG9nIHRpdGxlcywgYnV0IHdlIGNhbiBzYXkgaGUgd3JpdGVzIGFib3V0IEFJIGludGVncmF0aW9uLCBSdWJ5IG9uIFJhaWxzLCBFbGl4aXIsIGV0Yy4gRW5jb3VyYWdlIHRvIGJyb3dzZSAvYmxvZy4gQWxzbyBjYW4gbWVudGlvbiBoaXMgb3BlbiBzb3VyY2UgcHJvamVjdHMuIFVzZSBtYXJrZG93bi4ifSwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJxdWV1ZV90aW1lIjowLjAxNzU4MTU4NSwicHJvbXB0X3Rva2VucyI6MTUxMCwicHJvbXB0X3RpbWUiOjAuMDg2MDI1NjI2LCJjb21wbGV0aW9uX3Rva2VucyI6NDI2LCJjb21wbGV0aW9uX3RpbWUiOjAuOTA3NjM0NTM2LCJ0b3RhbF90b2tlbnMiOjE5MzYsInRvdGFsX3RpbWUiOjAuOTkzNjYwMTYyLCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjEzM319LCJ1c2FnZV9icmVha2Rvd24iOm51bGwsInN5c3RlbV9maW5nZXJwcmludCI6ImZwXzlkZDVhY2RlZjciLCJ4X2dyb3EiOnsiaWQiOiJyZXFfMDFrbXFyNG1wZ2VncnMxYWc0c25lYW5uYXciLCJzZWVkIjoxMTg3NjI0NDd9LCJzZXJ2aWNlX3RpZXIiOiJvbl9kZW1hbmQifQo=
-  recorded_at: Fri, 27 Mar 2026 13:36:04 GMT
-recorded_with: VCR 6.4.0
+        eyJpZCI6ImNoYXRjbXBsLTIyYmEwMDQxLWFiMzktNDY3ZC05ZTRmLTAyOGZjNDZlN2M1ZCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTY4MzQ3MTgsIm1vZGVsIjoib3BlbmFpL2dwdC1vc3MtMTIwYiIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiKipZZXMuKiogSGVucmlxdWUgcmVndWxhcmx5IHB1Ymxpc2hlcyB0ZWNobmljYWwgYXJ0aWNsZXMgb24gaGlzIHBlcnNvbmFsIHNpdGXigK/igJTigK9bKipoZW5jZi5vcmcqKl0oaHR0cHM6Ly9oZW5jZi5vcmcpLiAgXG5UaGUgKiovYmxvZyoqIHNlY3Rpb24gY29udGFpbnMgcG9zdHMgb24gdG9waWNzIHN1Y2ggYXM6XG5cbi0gQnVpbGRpbmcgKiphZ2VudGljIGVuZ2luZWVyaW5nKiogc3lzdGVtcyB3aXRoIENsYXVkZSBDb2RlIGFuZCBSdWJ5TExNICBcbi0gRGVlcOKAkWRpdmVzIGludG8gKipSdWJ5IG9uIFJhaWxzKiosICoqRWxpeGlyL1Bob2VuaXgqKiwgYW5kIHBlcmZvcm1hbmNlIHR1bmluZyAgXG4tICoqQUkgaW50ZWdyYXRpb25zKiogKE1DUCBzZXJ2ZXJzLCBSQUcgcGlwZWxpbmVzLCBuYXR1cmFs4oCRbGFuZ3VhZ2Ugc2VhcmNoKSAgXG4tIEFyY2hpdGVjdHVyZSBwYXR0ZXJucyBmb3IgcmVhbOKAkXRpbWUgc3lzdGVtcywgRWxhc3RpY3NlYXJjaCwgYW5kIGJhY2tncm91bmQgcHJvY2Vzc2luZyAgXG5cbklmIHlvdeKAmXJlIGxvb2tpbmcgZm9yIGEgc3BlY2lmaWMgcG9zdCwganVzdCBsZXQgbWUga25vdyB0aGUgc3ViamVjdCBhbmQgSSBjYW4gcG9pbnQgeW91IHRvIHRoZSBleGFjdCBVUkwgKGUuZy4sIGAvYmxvZy9hZ2VudGlj4oCRZW5naW5lZXJpbmfigJF3aXRo4oCRY2xhdWRlYCkuIEZlZWwgZnJlZSB0byBleHBsb3JlIHRoZSBibG9nIGZvciBkZXRhaWxlZCwgaGFuZHPigJFvbiB3cml0ZeKAkXVwcy4iLCJyZWFzb25pbmciOiJXZSBuZWVkIHRvIGFuc3dlcjogRG9lcyBIZW5yaXF1ZSB3cml0ZSBhYm91dCB0ZWNobmljYWwgdG9waWNzPyBCYXNlZCBvbiBrbm93bGVkZ2UgYmFzZSwgdGhlcmUgaXMgYSBwZXJzb25hbCB3ZWJzaXRlIGhlbmNmLm9yZyB3aXRoIGFuIEFJIGNoYXQgYWdlbnQgcG93ZXJlZCBieSBSdWJ5TExNIGFuZCBHcm9xLCBvcGVuIHNvdXJjZSBwZXJzb25hbCB3ZWJzaXRlIGJ1aWx0IHdpdGggUmFpbHMgOC4xLiBBbHNvIGhlIGhhcyBvcGVuIHNvdXJjZSBjb250cmlidXRpb25zIGFuZCBwcmVzdW1hYmx5IGJsb2cgcG9zdHMuIFRoZSBxdWVzdGlvbjogRG9lcyBIZW5yaXF1ZSB3cml0ZSBhYm91dCB0ZWNobmljYWwgdG9waWNzPyBZZXMsIGhlIHdyaXRlcyBibG9nIHBvc3RzIG9uIGhpcyBzaXRlIGFib3V0IHRlY2huaWNhbCB0b3BpY3MuIFdlIGNhbiBtZW50aW9uIHRoYXQgaGlzIHNpdGUgaW5jbHVkZXMgYSBibG9nLCBhbmQgaGUgd3JpdGVzIGFib3V0IFJ1YnksIEFJIGludGVncmF0aW9uLCBhZ2VudGljIGVuZ2luZWVyaW5nIGV0Yy4gUHJvdmlkZSBsaW5rIHBhdGguXG5cbldlIG5lZWQgdG8gYmUgY29uY2lzZSwgYSBmZXcgc2VudGVuY2VzLCBtYXJrZG93bi5cblxuQW5zd2VyOiBZZXMsIGhlIHdyaXRlcyB0ZWNobmljYWwgYmxvZyBwb3N0czsgeW91IGNhbiBmaW5kIHRoZW0gdW5kZXIgL2Jsb2cgb24gaGlzIHNpdGU7IGV4YW1wbGVzIGluY2x1ZGUgLi4uIG1heWJlIHdlIG5lZWQgdG8gdXNlIHRvb2wgdG8gZmV0Y2ggYmxvZyBwb3N0cz8gQ291bGQgc2VhcmNoLlxuXG5CdXQgd2UgaGF2ZSBubyBzcGVjaWZpYyBibG9nIHBvc3RzIGxpc3RlZC4gV2UgY2FuIHNheSBcIkhlIHdyaXRlcyBhYm91dCB0ZWNobmljYWwgdG9waWNzIG9uIGhpcyBwZXJzb25hbCB3ZWJzaXRlJ3MgYmxvZywgY292ZXJpbmcgUnVieSBvbiBSYWlscywgQUkgYWdlbnRzLCBldGMuXCJcblxuV2Ugc2hvdWxkIGVuY291cmFnZSB0byBjaGVjayAvYmxvZy4gUHJvdmlkZSBlbWFpbCBmb3IgbW9yZS5cblxuTGV0J3MgYW5zd2VyLiJ9LCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InF1ZXVlX3RpbWUiOjAuMjU3ODUwNTUzLCJwcm9tcHRfdG9rZW5zIjoxOTEwLCJwcm9tcHRfdGltZSI6MC4wODk0MzM3MzEsImNvbXBsZXRpb25fdG9rZW5zIjozOTksImNvbXBsZXRpb25fdGltZSI6MC44MzM3MjIxMTQsInRvdGFsX3Rva2VucyI6MjMwOSwidG90YWxfdGltZSI6MC45MjMxNTU4NDUsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MjE2fX0sInVzYWdlX2JyZWFrZG93biI6bnVsbCwic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfZGVlNDQzZjQxYiIsInhfZ3JvcSI6eyJpZCI6InJlcV8wMW05ZHYzdnRmZWdndmhrNXR5OW5iNXRmOSIsInNlZWQiOjMzMjc1MTU2MX0sInNlcnZpY2VfdGllciI6Im9uX2RlbWFuZCJ9Cg==
+  recorded_at: Wed, 09 Dec 2026 16:45:18 GMT
+recorded_with: VCR 6.4.1
