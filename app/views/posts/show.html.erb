@@ -73,21 +73,21 @@
 
 <% number = @post.number %>
 <% sections = @post.sections %>
-<% margin = capture do %>
-  <% if number %>
-    <p class="numeral"><abbr title="Number">Nº</abbr> <%= number %></p>
-  <% end %>
-<% end %>
-<%= render layout: "shared/masthead", locals: { active: :blog, current: "true", margin: margin } do %>
-  <h1 class="post-title"><%= @post.title %></h1>
+<%= render layout: "shared/masthead", locals: { active: :blog, current: "true", numeral: number } do %>
+  <h1 class="post-title <%= title_length_class(@post.title) %>"><%= @post.title %></h1>
   <p class="dateline">
+    <% if number %>
+      <span class="visually-hidden">Number <%= number %>,</span>
+    <% end %>
     <% if @preview %>
       <span class="post-date"><%= @post.published_at ? "Scheduled for #{@post.published_at.strftime("%B %-d, %Y")}" : "Draft" %></span>
     <% else %>
       <time class="post-date" datetime="<%= @post.published_at.iso8601 %>"><%= @post.published_at.strftime("%-d %B %Y") %></time>
     <% end %>
-    <span class="dot" aria-hidden="true">·</span>
-    <%= [ (@post.word_count / 230.0).round, 1 ].max %> min read
+    <span class="dot" aria-hidden="true"></span>
+    <span class="nowrap"><%= [ (@post.word_count / 230.0).round, 1 ].max %> min read</span>
+    <span class="dot" aria-hidden="true"></span>
+    <span class="nowrap">Henrique Cardoso de Faria</span>
   </p>
 <% end %>
 
@@ -97,8 +97,8 @@
       <details class="toc" data-controller="toc">
         <summary class="label">In this post</summary>
         <ol>
-          <% sections.each_with_index do |(id, text), i| %>
-            <li><a href="#<%= id %>" data-toc-target="link"><span class="toc-n"><%= i + 1 %></span><%= text %></a></li>
+          <% sections.each do |id, text| %>
+            <li><a href="#<%= id %>" data-toc-target="link"><%= text %></a></li>
           <% end %>
         </ol>
       </details>

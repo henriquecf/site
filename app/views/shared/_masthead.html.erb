@@ -1,20 +1,24 @@
-<%# The red wool masthead every page shares, then the embroidered running head.
-    Render with a block for the heading; `margin` fills the column beside it. %>
-<% margin = local_assigns[:margin] %>
+<%# The black velvet masthead every page shares: the Viana heart hangs in the
+    margin column on its chain, the mark and nav sit over the reading column,
+    and a twisted gold cord closes it. Render with a block for the heading.
+    `numeral` is what the heart holds: a post's number, else the hf monogram. %>
 <%# "page" on the section's own index, "true" on the pages inside it (a post). %>
 <% current = local_assigns.fetch(:current, "page") %>
 <header class="mast">
-  <div class="mast-bar">
-    <a href="/" class="mark" aria-label="Henrique Cardoso de Faria, home">&lt;hf<span class="mark-slash">/</span>&gt;</a>
-    <nav class="nav-links" aria-label="Site">
-      <% { home: [ "Home", "/" ], blog: [ "Blog", "/blog" ], chat: [ "Chat", "/chat" ], resume: [ "Resume", "/resume" ] }.each do |key, (label, href)| %>
-        <a href="<%= href %>" <%= tag.attributes(aria: { current: current }) if active == key %>><%= label %></a>
-      <% end %>
-    </nav>
-  </div>
-  <div class="grid mast-head">
-    <div class="page-margin mast-margin"><%= margin %></div>
-    <div class="mast-main"><%= yield %></div>
+  <%= render "shared/pendant", numeral: local_assigns[:numeral] %>
+  <div class="grid mast-grid">
+    <div class="mast-main">
+      <div class="mast-bar">
+        <a href="/" class="mark" aria-label="Henrique Cardoso de Faria, home">&lt;hf<span class="mark-slash">/</span>&gt;</a>
+        <nav class="nav-links" aria-label="Site">
+          <% { home: [ "Home", "/" ], blog: [ "Blog", "/blog" ], chat: [ "Chat", "/chat" ], resume: [ "Resume", "/resume" ] }.each do |key, (label, href)| %>
+            <a href="<%= href %>" <%= tag.attributes(aria: { current: current }) if active == key %>><%= label %></a>
+          <% end %>
+        </nav>
+      </div>
+      <div class="mast-head">
+        <%= yield %>
+      </div>
+    </div>
   </div>
 </header>
-<div class="band" aria-hidden="true"></div>

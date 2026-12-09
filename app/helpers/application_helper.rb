@@ -11,4 +11,14 @@ module ApplicationHelper
     )
     markdown.render(text).html_safe
   end
+
+  # A post's title sets the masthead in display type; long titles step down a
+  # size so the velvet doesn't run five lines deep.
+  def title_length_class(title)
+    case title.to_s.length
+    when 0..34 then "title-short"
+    when 35..58 then "title-medium"
+    else "title-long"
+    end
+  end
 end

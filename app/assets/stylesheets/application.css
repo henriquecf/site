@@ -1,16 +1,27 @@
 /*
- * hencf.org: Traje à Vianesa.
- * The festival costume of Viana do Castelo owns the frame: a red wool masthead,
- * an embroidered running head on black wool, gold filigree for numerals and
- * dividers. The reading column stays plain white. Tokens and rules: DESIGN.md.
+ * hencf.org: Ouro de Viana.
+ * Black velvet hung with Viana gold, the filigree heart and chains the
+ * mordomas wear at the Romaria d'Agonia, owns the frame. The reading column
+ * stays plain white. Gold is drawn as fine wire, granules and twisted cord:
+ * never a gradient, a glow or glass. Tokens and rules: DESIGN.md.
  */
 
 /* ─── Fonts (self-hosted, OFL) ─── */
 
+/* Variable on weight and optical size: at display sizes the hairlines go as
+   fine as filigree wire. */
 @font-face {
-  font-family: "Gloock";
-  src: url("/gloock-regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Bodoni Moda";
+  src: url("/bodoni-moda-italic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/bodoni-moda.woff2") format("woff2");
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
@@ -42,36 +53,38 @@
 /* ─── Tokens ─── */
 
 :root {
-  /* Wool and thread */
-  --wool: #A3121D;
-  --wool-deep: #7E0D16;
-  --black: #161212;
-  --gold: #C69A2C;        /* filigree: ornament, and large numerals on red */
-  --gold-light: #E9C46A;  /* small gold text on red */
-  --gold-ink: #8A6512;    /* gold as text on white */
-  --on-red: #FFFFFF;
-  --on-red-soft: #F5DCDC;
+  /* Velvet and gold */
+  --velvet: #141010;         /* masthead, footer, code, the reader's own chat bubble */
+  --gold: #C8A13A;           /* ornament, wire, numerals on velvet */
+  --gold-pale: #E8CF8A;      /* small text on velvet */
+  --gold-ink: #8A6512;       /* gold as text on white */
+  --on-velvet: #FFFFFF;
+  --on-velvet-soft: #E6DECC;
 
-  /* Reading ground */
+  /* Garnet: links, current states, primary actions, focus and caret on white */
+  --garnet: #7A1520;
+  --garnet-deep: #5A0E17;
+
+  /* Reading ground: pure white, neutrals tinted from the gold */
   --paper: #FFFFFF;
-  --ink: #1A1515;
-  --ink-soft: #5C5050;
-  --mute: #6E6262;
-  --hair: #ECE4E4;
-  --tint: #FBF3F3;
+  --ink: #1B1813;
+  --ink-soft: #57503F;
+  --mute: #6B6352;
+  --hair: #E8E2D3;
+  --tint: #F7F4EC;
 
-  /* Code, on black wool */
-  --code-text: #EDE6E6;
+  /* Code, on velvet */
+  --code-text: #EDE7D9;
 
-  --display: "Gloock", "Iowan Old Style", Georgia, serif;
+  --display: "Bodoni Moda", "Bodoni 72", Didot, "Iowan Old Style", Georgia, serif;
   --read: "Literata", "Iowan Old Style", Georgia, serif;
   --ui: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
 
-  /* The grid: outer edge, margin column, gutter, reading column */
+  /* The grid: outer edge, margin column (where the heart hangs), gutter, reading column */
   --edge: clamp(1.25rem, 6.7vw, 6rem);
-  --margin-w: clamp(11rem, 17.2vw, 15.5rem);
-  --gutter: clamp(2rem, 5vw, 4.5rem);
+  --margin-w: clamp(11rem, 25vw, 22.5rem);
+  --gutter: clamp(2rem, 7vw, 6.25rem);
   --measure: 68ch;
 
   --step: 1.5rem;
@@ -93,7 +106,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 1.5rem;
-  scrollbar-color: var(--wool) var(--tint);
+  scrollbar-color: var(--gold-ink) var(--tint);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -111,7 +124,7 @@ body {
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  caret-color: var(--wool);
+  caret-color: var(--garnet);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -122,8 +135,8 @@ body > main {
 }
 
 ::selection {
-  background: #F2D9A0;
-  color: var(--ink);
+  background: var(--gold-pale);
+  color: var(--velvet);
 }
 
 img,
@@ -133,7 +146,7 @@ svg {
 }
 
 a {
-  color: var(--wool);
+  color: var(--garnet);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -142,12 +155,12 @@ a {
 }
 
 a:hover {
-  color: var(--wool-deep);
+  color: var(--garnet-deep);
   text-decoration-color: currentColor;
 }
 
 :focus-visible {
-  outline: 2px solid var(--wool);
+  outline: 2px solid var(--garnet);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -157,7 +170,7 @@ h2,
 h3,
 h4 {
   font-family: var(--display);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.005em;
   text-wrap: balance;
@@ -235,18 +248,19 @@ abbr[title] {
 
 /* A section title set in the margin, beside its content */
 .margin-title {
-  font-size: 1.625rem;
-  line-height: 1.2;
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1.15;
   padding-top: 0.1rem;
 }
 
 .margin-title::after {
   content: "";
   display: block;
-  width: 2.5rem;
-  height: 2px;
-  margin-top: 0.75rem;
-  background: var(--gold);
+  width: 84px;
+  height: 7px;
+  margin-top: 0.85rem;
+  background: url("/flourish.svg") left center / 84px 7px no-repeat;
 }
 
 .margin-note {
@@ -274,12 +288,100 @@ dd {
   text-wrap: pretty;
 }
 
-/* ─── Masthead: red wool ─── */
+/* ─── Masthead: black velvet, Viana gold ─── */
 
 .mast {
-  background: var(--wool);
-  color: var(--on-red);
-  padding-bottom: clamp(1.75rem, 3vw, 2.25rem);
+  --pendant-w: calc(var(--margin-w) * 1.5);
+  position: relative;
+  overflow: hidden;
+  background: var(--velvet) url("/velvet-grain.svg") 0 0 / 240px 240px;
+  color: var(--on-velvet);
+  padding-bottom: 4.25rem;
+}
+
+/* The twisted gold cord that closes the velvet */
+.mast::after,
+.foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: url("/cord.svg") 0 center / 56px 24px repeat-x;
+}
+
+.mast::after {
+  bottom: 14px;
+}
+
+/* The heart hangs from the top edge, centred on the margin column. */
+.pendant {
+  position: absolute;
+  top: 0;
+  left: calc(max(0px, (100% - 90rem) / 2) + var(--edge) + var(--margin-w) / 2 - var(--pendant-w) / 2);
+  width: var(--pendant-w);
+  height: auto;
+  color: var(--gold);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pendant-numeral {
+  font-family: var(--display);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  fill: var(--gold-pale);
+}
+
+.pendant-monogram {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* The one authored moment: on the first page of a visit the heart swings in
+   on its chain and settles, a damped pendulum from the chain's top. The
+   layout script sets html.swing once; at rest the pendant is simply there. */
+.pendant-swing {
+  transform-box: view-box;
+  transform-origin: 50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swing .pendant-swing {
+    animation: swing 1.25s ease-in-out both;
+  }
+}
+
+/* A damped pendulum: equal half-periods, only the amplitude decays, and each
+   half-swing eases in and out so it slows at the ends and passes fastest
+   through the rest point. */
+@keyframes swing {
+  0% {
+    transform: rotate(5.5deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+  75% {
+    transform: rotate(-0.8deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Tall enough for the pendant to hang clear of the cord */
+.mast-grid {
+  position: relative;
+  min-height: calc(var(--pendant-w) * 0.825 - 1.75rem);
+}
+
+.mast-main {
+  display: flex;
+  flex-direction: column;
 }
 
 .mast-bar {
@@ -287,192 +389,177 @@ dd {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.25rem var(--edge) 0;
-  max-width: 90rem;
-  margin-inline: auto;
+  min-height: 5rem;
 }
 
 .mark,
 .foot-mark {
-  font-family: var(--ui);
-  font-weight: 700;
-  font-size: 1.0625rem;
-  letter-spacing: -0.01em;
-  color: var(--on-red);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+  color: var(--gold-pale);
   text-decoration: none;
   line-height: 1;
 }
 
 .mark:hover {
-  color: var(--on-red);
+  color: var(--on-velvet);
 }
 
 .mark-slash {
-  color: var(--gold-light);
+  color: var(--gold);
 }
 
 .mast :focus-visible {
-  outline-color: var(--on-red);
+  outline-color: var(--gold-pale);
 }
 
+/* Tracked serif capitals; the page you're on is underlined in gold */
 .nav-links {
   display: flex;
-  gap: clamp(1rem, 2.4vw, 2.125rem);
-  font-family: var(--ui);
-  font-size: 0.9375rem;
+  gap: clamp(1.25rem, 2.8vw, 2.5rem);
+  font-family: var(--read);
+  font-size: 0.875rem;
   font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 .nav-links a {
-  color: var(--on-red-soft);
+  color: var(--on-velvet-soft);
   text-decoration: none;
-  padding-block: 0.4rem 0.3rem;
-  border-bottom: 1.5px solid transparent;
+  padding-block: 0.4rem 0.45rem;
+  border-bottom: 1px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .nav-links a:hover {
-  color: var(--on-red);
-  border-bottom-color: color-mix(in srgb, var(--gold-light) 50%, transparent);
+  color: var(--on-velvet);
+  border-bottom-color: color-mix(in srgb, var(--gold) 55%, transparent);
 }
 
 .nav-links a[aria-current] {
-  color: var(--on-red);
-  border-bottom-color: var(--gold-light);
+  color: var(--on-velvet);
+  border-bottom-color: var(--gold);
 }
 
 .mast-head {
-  margin-top: clamp(1.75rem, 3vw, 2.625rem);
-  align-items: start;
+  margin-block: auto;
+  padding-block: clamp(2rem, 4.5vw, 4rem) 0.5rem;
 }
 
 .mast-head h1 {
-  color: var(--on-red);
-  font-size: clamp(2.375rem, 0.9rem + 4.2vw, 4.625rem);
-  line-height: 1.02;
-  letter-spacing: -0.012em;
-  max-width: 16ch;
+  color: var(--on-velvet);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 0.6rem + 5.2vw, 5.5rem);
+  /* Held well below the largest optical size, so the finest hairlines
+     (the A's left stroke, the H's crossbar) stay visible on velvet */
+  font-variation-settings: "opsz" 56;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  max-width: 15ch;
+}
+
+/* A post's title steps down as it grows, so the velvet stays one glance deep */
+.mast-head h1.title-medium {
+  font-size: clamp(2.375rem, 0.6rem + 4.3vw, 4.5rem);
+  max-width: 17ch;
+}
+
+.mast-head h1.title-long {
+  font-size: clamp(2.125rem, 0.6rem + 3.5vw, 3.75rem);
+  max-width: 21ch;
 }
 
 .mast-lede {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   max-width: 52ch;
   font-style: italic;
   font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
   line-height: 1.5;
-  color: var(--on-red);
+  color: var(--on-velvet-soft);
 }
 
 .mast a {
-  color: var(--on-red);
-  text-decoration-color: color-mix(in srgb, var(--on-red) 45%, transparent);
+  color: var(--on-velvet);
+  text-decoration-color: color-mix(in srgb, var(--gold) 70%, transparent);
 }
 
 .mast a:hover {
-  text-decoration-color: var(--gold-light);
+  color: var(--gold-pale);
+  text-decoration-color: var(--gold-pale);
 }
 
+.mast ::selection {
+  background: var(--gold);
+  color: var(--velvet);
+}
+
+/* Date, read time, author: tracked serif capitals in pale gold */
 .dateline {
-  margin-top: 1.125rem;
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
   font-family: var(--read);
-  font-variant-caps: all-small-caps;
-  font-size: 1.1875rem;
-  letter-spacing: 0.05em;
-  line-height: 1.5;
-  color: var(--on-red-soft);
-}
-
-.dateline .dot {
-  color: var(--gold-light);
-  padding-inline: 0.5rem;
-}
-
-/* The post's number, in the margin beside its title */
-.numeral {
-  font-family: var(--display);
-  color: var(--gold);
-  font-size: clamp(2rem, 1.4rem + 1.4vw, 2.75rem);
-  line-height: 1;
-  padding-top: 0.6rem;
-  font-variant-numeric: lining-nums;
-}
-
-.numeral small {
-  font-family: var(--ui);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--on-red-soft);
-  margin-left: 0.35rem;
+  line-height: 1.5;
+  color: var(--gold-pale);
+}
+
+/* A granule between the parts */
+.dateline .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
 }
 
 .portrait {
-  width: clamp(6.5rem, 10vw, 10rem);
+  width: clamp(6.5rem, 10vw, 9rem);
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 2px var(--wool), 0 0 0 3.5px var(--gold);
-  margin-top: 0.4rem;
+  outline: 1.5px solid var(--gold);
+  outline-offset: 4px;
+  margin-top: 1.75rem;
 }
 
-.button-on-red {
+.button-on-velvet {
+  align-self: flex-start;
   font-family: var(--ui);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--on-red);
+  color: var(--gold-pale);
   background: transparent;
-  border: 1.5px solid color-mix(in srgb, var(--on-red) 60%, transparent);
+  border: 1px solid var(--gold);
   border-radius: 999px;
-  padding: 0.55rem 1.1rem;
-  margin-top: 0.75rem;
+  padding: 0.55rem 1.15rem;
+  margin-top: 1.5rem;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.button-on-red:hover {
-  background: var(--wool-deep);
-  border-color: var(--on-red);
-}
-
-/* ─── The embroidered running head ─── */
-
-.band {
-  height: 40px;
-  background: var(--black) url("/apron.svg") repeat-x 0 0 / 48px 40px;
-}
-
-.band-thin {
-  height: 24px;
-  background-size: 28.8px 24px;
-}
-
-/* The one authored moment: on the first page of a visit, the band's last
-   stretch is stitched across. The layout script sets html.stitch once. */
-@media (prefers-reduced-motion: no-preference) {
-  .stitch .mast + .band {
-    animation: stitch 0.9s var(--ease-out);
-  }
-}
-
-@keyframes stitch {
-  from {
-    clip-path: inset(0 35% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+.button-on-velvet:hover {
+  background: var(--gold);
+  color: var(--velvet);
 }
 
 /* ─── Reading ─── */
 
 .standfirst {
-  font-style: italic;
-  font-size: 1.28rem;
-  line-height: 1.5;
+  font-size: 1.25rem;
+  line-height: 1.55;
   color: var(--ink);
-  margin-bottom: 1.625rem;
+  margin-bottom: 1.75rem;
 }
 
 .prose > * + * {
@@ -480,22 +567,20 @@ dd {
 }
 
 .prose h2 {
-  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.8125rem);
-  line-height: 1.2;
-  margin-top: 2.25rem;
-  margin-bottom: -0.25rem;
+  font-size: clamp(1.625rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1.15;
+  margin-top: 2.75rem;
+  margin-bottom: -0.15rem;
 }
 
-/* Filigree above each section of a post: fine wire either side of the Viana heart */
+/* A length of gold wire above each section of a post */
 .post-body h2::before {
   content: "";
   display: block;
-  height: 22px;
-  margin-bottom: 1rem;
-  background:
-    url("/filigree.svg") center / 120px 22px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) left center / calc(50% - 62px) 1px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) right center / calc(50% - 62px) 1px no-repeat;
+  width: 120px;
+  height: 10px;
+  margin-bottom: 0.9rem;
+  background: url("/flourish.svg") left center / 120px 10px no-repeat;
 }
 
 .prose h3 {
@@ -527,6 +612,7 @@ dd {
 
 .prose ol > li::marker {
   font-family: var(--display);
+  font-weight: 600;
 }
 
 .prose blockquote {
@@ -550,9 +636,9 @@ dd {
 
 .prose hr {
   border: 0;
-  height: 22px;
+  height: 10px;
   margin-block: 2.25rem;
-  background: url("/filigree.svg") center / 120px 22px no-repeat;
+  background: url("/flourish.svg") center / 120px 10px no-repeat;
 }
 
 .prose img {
@@ -606,14 +692,14 @@ dd {
 }
 
 .prose pre.highlight {
-  background: var(--black);
+  background: var(--velvet) url("/velvet-grain.svg") 0 0 / 240px 240px;
   color: var(--code-text);
   border-radius: 4px;
   padding: 1.15rem 1.3rem;
   overflow-x: auto;
   font-size: 0.875rem;
   line-height: 1.6;
-  scrollbar-color: var(--gold) var(--black);
+  scrollbar-color: var(--gold) var(--velvet);
 }
 
 .prose pre.highlight code {
@@ -624,9 +710,10 @@ dd {
   color: inherit;
 }
 
-.prose pre.highlight ::selection {
-  background: var(--wool);
-  color: var(--on-red);
+.prose pre.highlight ::selection,
+.chat-bubble-content pre.highlight ::selection {
+  background: var(--gold);
+  color: var(--velvet);
 }
 
 .prose .footnotes {
@@ -637,38 +724,44 @@ dd {
   color: var(--ink-soft);
 }
 
-/* Rouge tokens, dyed from the embroidery threads */
+/* Rouge tokens on velvet: gold for the language's own words, then the stones
+   a Viana jeweller sets beside it (pearl, emerald, sapphire, coral, amethyst) */
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp,
-.highlight .kr, .highlight .kt, .highlight .kc { color: #E8B91E; }
+.highlight .kr, .highlight .kt, .highlight .kc { color: #E2BC55; }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb,
-.highlight .sc, .highlight .sd, .highlight .sh, .highlight .sx { color: #93D3A2; }
+.highlight .sc, .highlight .sd, .highlight .sh, .highlight .sx { color: #9ED2A6; }
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs,
-.highlight .cp { color: #A89C9C; font-style: italic; }
-.highlight .nf, .highlight .nb, .highlight .fm { color: #9DB4F0; }
-.highlight .nc, .highlight .nn, .highlight .no { color: #E9C46A; }
+.highlight .cp { color: #A39A86; font-style: italic; }
+.highlight .nf, .highlight .nb, .highlight .fm { color: #A5BBF0; }
+.highlight .nc, .highlight .nn, .highlight .no { color: #E8CF8A; }
 .highlight .mi, .highlight .mf, .highlight .mh, .highlight .il,
-.highlight .m { color: #F59A8F; }
-.highlight .o, .highlight .ow { color: #F5DCDC; }
-.highlight .p { color: #D8CFCF; }
-.highlight .vi, .highlight .vg, .highlight .vc, .highlight .nv { color: #F59A8F; }
-.highlight .ss, .highlight .sr { color: #D8A6F0; }
-.highlight .na, .highlight .nt { color: #9DB4F0; }
-.highlight .gd { color: #F59A8F; }
-.highlight .gi { color: #93D3A2; }
+.highlight .m { color: #F2A595; }
+.highlight .o, .highlight .ow { color: #EDE7D9; }
+.highlight .p { color: #D3CBB9; }
+.highlight .vi, .highlight .vg, .highlight .vc, .highlight .nv { color: #F2A595; }
+.highlight .ss, .highlight .sr { color: #D6B2EE; }
+.highlight .na, .highlight .nt { color: #A5BBF0; }
+.highlight .gd { color: #F2A595; }
+.highlight .gi { color: #9ED2A6; }
 
 /* ─── Post page ─── */
 
 .toc {
   position: sticky;
   top: 1.5rem;
-  padding-right: 1.75rem;
-  border-right: 1px solid var(--hair);
 }
 
+/* "In this post": tracked serif capitals in garnet over a gold wire */
 .toc summary {
   list-style: none;
   padding-bottom: 0.85rem;
   border-bottom: 1px solid var(--gold);
+  font-family: var(--read);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--garnet);
   cursor: pointer;
 }
 
@@ -678,37 +771,47 @@ dd {
 
 .toc ol {
   list-style: none;
-  padding: 0.35rem 0 0;
+  padding: 0;
 }
 
+.toc li {
+  border-bottom: 1px solid var(--hair);
+}
+
+/* The section being read is in garnet, marked with a small Viana heart */
 .toc a {
   display: grid;
-  grid-template-columns: 1.85rem 1fr;
-  padding-block: 0.5rem;
-  font-family: var(--ui);
-  font-size: 0.9375rem;
+  grid-template-columns: 1.875rem 1fr;
+  align-items: start;
+  padding-block: 0.7rem;
+  font-size: 1rem;
   line-height: 1.4;
   color: var(--ink-soft);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
+.toc a::before {
+  content: "";
+  width: 14px;
+  height: 17px;
+  margin-top: 0.1rem;
+  background: url("/heart.svg") center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
 .toc a:hover {
-  color: var(--ink);
+  color: var(--garnet);
 }
 
 .toc a[aria-current="location"] {
-  color: var(--ink);
+  color: var(--garnet);
   font-weight: 600;
 }
 
-.toc-n {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 1.0625rem;
-  line-height: 1.25;
-  color: var(--gold-ink);
-  font-variant-numeric: tabular-nums;
+.toc a[aria-current="location"]::before {
+  opacity: 1;
 }
 
 .post-after {
@@ -721,9 +824,9 @@ dd {
 .post-after::before {
   content: "";
   grid-column: 1 / -1;
-  height: 22px;
-  margin-bottom: 0.5rem;
-  background: url("/filigree.svg") center / 120px 22px no-repeat;
+  height: 10px;
+  margin-bottom: 0.75rem;
+  background: url("/flourish.svg") center / 120px 10px no-repeat;
 }
 
 .post-after-post {
@@ -739,16 +842,19 @@ dd {
 
 .post-after-title {
   font-family: var(--display);
-  font-size: 1.25rem;
+  font-style: italic;
+  font-size: 1.375rem;
   line-height: 1.25;
   text-wrap: balance;
 }
 
 .post-after-post:hover .post-after-title {
-  color: var(--wool);
+  color: var(--garnet);
 }
 
 .post-after-n {
+  font-style: normal;
+  font-weight: 600;
   color: var(--gold-ink);
   margin-right: 0.2rem;
 }
@@ -787,8 +893,13 @@ dd {
 
 .search-input:focus {
   outline: none;
-  border-bottom-color: var(--wool);
-  box-shadow: 0 1.5px 0 var(--wool);
+  border-bottom-color: var(--garnet);
+  box-shadow: 0 1.5px 0 var(--garnet);
+}
+
+.search-input::placeholder {
+  color: var(--mute);
+  font-style: italic;
 }
 
 .entry {
@@ -805,6 +916,7 @@ dd {
 
 .entry-n {
   font-family: var(--display);
+  font-weight: 600;
   font-size: 1.1875rem;
   line-height: 1.6;
   color: var(--gold-ink);
@@ -813,7 +925,9 @@ dd {
 }
 
 .entry-title {
-  font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 0.7vw, 1.9375rem);
   line-height: 1.2;
 }
 
@@ -823,15 +937,16 @@ dd {
 }
 
 .entry-title a:hover {
-  color: var(--wool);
+  color: var(--garnet);
 }
 
 .post-date {
   display: block;
-  margin-top: 0.35rem;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
-  font-size: 1.0625rem;
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--mute);
 }
 
@@ -839,6 +954,7 @@ dd {
   display: inline;
   margin: 0;
   font-size: inherit;
+  letter-spacing: inherit;
   color: inherit;
 }
 
@@ -1014,8 +1130,8 @@ dd {
 
 .chat-bubble-user {
   max-width: 85%;
-  background: var(--wool);
-  color: var(--on-red);
+  background: var(--velvet);
+  color: var(--on-velvet);
   border-radius: 14px 14px 3px 14px;
   padding: 0.7rem 1rem;
   font-family: var(--ui);
@@ -1072,15 +1188,21 @@ dd {
 .chat-thinking summary {
   cursor: pointer;
   width: fit-content;
+  font-family: var(--read);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
 }
 
 .chat-thinking summary:hover {
-  color: var(--ink-soft);
+  color: var(--garnet);
 }
 
 .chat-thinking-text {
-  margin-top: 0.4rem;
-  padding: 0.6rem 0.85rem;
+  margin-top: 0.5rem;
+  padding: 0.7rem 0.95rem;
   max-height: 12rem;
   overflow-y: auto;
   white-space: pre-wrap;
@@ -1088,8 +1210,10 @@ dd {
   font-style: italic;
   line-height: 1.55;
   color: var(--ink-soft);
-  background: var(--tint);
+  background: var(--paper);
+  border: 1px solid var(--hair);
   border-radius: 4px;
+  scrollbar-color: var(--gold) var(--paper);
 }
 
 /* Once the reasoning is streaming it carries the "still working" signal */
@@ -1117,15 +1241,16 @@ dd {
   margin-top: 0.2rem;
 }
 
+/* A gold granule before each lookup */
 .chat-tools li::before {
   content: "";
   display: inline-block;
-  width: 0.4rem;
-  height: 0.4rem;
-  margin-right: 0.55rem;
-  vertical-align: 0.1em;
-  border: 1px solid var(--gold);
-  transform: rotate(45deg);
+  width: 5px;
+  height: 5px;
+  margin-right: 0.6rem;
+  vertical-align: 0.15em;
+  border-radius: 50%;
+  background: var(--gold);
 }
 
 /* A turn that only called tools has no words of its own; the answer follows it */
@@ -1133,15 +1258,16 @@ dd {
   display: none;
 }
 
+/* Something went wrong: framed in garnet, so it reads as a notice, not an answer */
 .chat-error {
   font-family: var(--ui);
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--ink);
-  background: var(--tint);
-  border: 1px solid var(--hair);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--garnet) 45%, transparent);
   border-radius: 4px;
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
 }
 
 .chat-bubble-content :is(h1, h2, h3, h4) {
@@ -1171,7 +1297,7 @@ dd {
 }
 
 .chat-bubble-content pre.highlight {
-  background: var(--black);
+  background: var(--velvet) url("/velvet-grain.svg") 0 0 / 240px 240px;
   color: var(--code-text);
   border-radius: 4px;
   padding: 0.9rem 1rem;
@@ -1251,8 +1377,8 @@ dd {
 }
 
 .chat-suggestion:hover {
-  border-color: var(--wool);
-  color: var(--wool);
+  border-color: var(--garnet);
+  color: var(--garnet);
 }
 
 .chat-input-row {
@@ -1281,16 +1407,16 @@ dd {
 
 .chat-input:focus {
   outline: none;
-  border-color: var(--wool);
-  box-shadow: 0 0 0 1px var(--wool);
+  border-color: var(--garnet);
+  box-shadow: 0 0 0 1px var(--garnet);
 }
 
 .chat-send-btn {
   font-family: var(--ui);
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--on-red);
-  background: var(--wool);
+  color: var(--on-velvet);
+  background: var(--garnet);
   border: 0;
   border-radius: 999px;
   padding: 0.7rem 1.4rem;
@@ -1299,7 +1425,7 @@ dd {
 }
 
 .chat-send-btn:hover {
-  background: var(--wool-deep);
+  background: var(--garnet-deep);
 }
 
 .chat-send-btn:disabled {
@@ -1315,7 +1441,7 @@ dd {
   font-family: var(--ui);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--wool);
+  color: var(--garnet);
   background: none;
   border: 0;
   padding: 0;
@@ -1326,7 +1452,7 @@ dd {
 }
 
 .chat-clear-btn:hover {
-  color: var(--wool-deep);
+  color: var(--garnet-deep);
 }
 
 /* ─── Share (unlisted) ─── */
@@ -1356,9 +1482,9 @@ dd {
   font-family: var(--ui);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--wool);
+  color: var(--garnet);
   background: var(--paper);
-  border: 1.5px solid var(--wool);
+  border: 1.5px solid var(--garnet);
   border-radius: 999px;
   padding: 0.3rem 0.95rem;
   cursor: pointer;
@@ -1367,8 +1493,8 @@ dd {
 
 .share-btn:hover,
 .share-btn--copied {
-  background: var(--wool);
-  color: var(--on-red);
+  background: var(--garnet);
+  color: var(--on-velvet);
 }
 
 .share-card-body {
@@ -1380,15 +1506,18 @@ dd {
 
 /* ─── Resume ─── */
 
-.resume-print {
-  margin-top: 0.75rem;
+/* The contact line rides the dateline's place, set as plain text */
+.mast .resume-meta .meta-sep {
+  margin-inline: 0.4em;
 }
 
-.resume-meta {
-  font-variant-caps: normal;
+.mast .resume-meta {
+  display: block;
   font-family: var(--ui);
   font-size: 0.9375rem;
+  font-weight: 400;
   letter-spacing: 0;
+  text-transform: none;
 }
 
 .resume-section > p,
@@ -1565,54 +1694,64 @@ dd {
   color: var(--mute);
 }
 
-/* ─── Footer: black wool, the page's close ─── */
+/* ─── Footer: velvet again, opened by the same gold cord ─── */
 
 .foot {
+  position: relative;
   margin-top: calc(var(--step) * 2);
-  background: var(--black);
-  color: #D8CFCF;
+  background: var(--velvet) url("/velvet-grain.svg") 0 0 / 240px 240px;
+  color: var(--gold-pale);
+  padding-top: 2.5rem;
+}
+
+.foot::before {
+  top: 14px;
 }
 
 .foot-inner {
-  padding-block: 2rem 2.5rem;
+  padding-block: 1.5rem 2.75rem;
   align-items: baseline;
-  row-gap: 0.5rem;
+  row-gap: 0.6rem;
 }
 
 .foot-inner > .foot-mark {
   grid-row: 1 / span 2;
 }
 
-.foot-mark {
-  color: #FFFFFF;
-}
-
 .foot-text {
-  font-family: var(--ui);
-  font-size: 0.875rem;
+  font-family: var(--read);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .foot-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
+  gap: 0.4rem 1.75rem;
   font-family: var(--ui);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 
 .foot a {
-  color: #FFFFFF;
+  color: var(--on-velvet);
   text-decoration-color: color-mix(in srgb, var(--gold) 70%, transparent);
 }
 
 .foot a:hover {
-  color: var(--gold-light);
-  text-decoration-color: var(--gold-light);
+  color: var(--gold-pale);
+  text-decoration-color: var(--gold-pale);
 }
 
 .foot :focus-visible {
-  outline-color: var(--gold-light);
+  outline-color: var(--gold-pale);
+}
+
+.foot ::selection {
+  background: var(--gold);
+  color: var(--velvet);
 }
 
 /* ─── Narrow screens: the margin column moves above the reading column ─── */
@@ -1627,26 +1766,47 @@ dd {
     grid-column: 1;
   }
 
-  .mast-head {
-    margin-top: 1.5rem;
+  /* The heart hangs small in the top right corner, beside the mark and nav,
+     and the title leads below it at full width. */
+  .mast {
+    --pendant-w: clamp(10rem, 24vw, 13rem);
+    padding-bottom: 4rem;
   }
 
-  .mast-margin:empty {
+  .pendant {
+    left: auto;
+    right: calc(var(--edge) - var(--pendant-w) * 0.25);
+  }
+
+  .pendant-festoon {
     display: none;
   }
 
-  .mast-margin .numeral {
-    padding: 0 0 0.6rem;
-    font-size: 1.75rem;
+  .mast-grid {
+    min-height: 0;
+  }
+
+  /* At phone sizes the optical size follows the type, for sturdier hairlines */
+  .mast-head h1 {
+    font-variation-settings: normal;
+  }
+
+  .mast-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1rem;
+    min-height: 0;
+    padding-top: 1.25rem;
+  }
+
+  .mast-head {
+    padding-top: max(2rem, calc(var(--pendant-w) * 0.8 - 5.25rem));
   }
 
   .portrait {
     width: 5.5rem;
-    margin: 0 0 1.25rem;
-  }
-
-  .resume-print {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.5rem;
   }
 
   .margin-title {
@@ -1656,17 +1816,25 @@ dd {
 
   .toc {
     position: static;
-    padding: 0 0 0.25rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--hair);
+    border-bottom: 1px solid var(--gold);
     margin-bottom: 1.75rem;
   }
 
-  .toc summary {
-    cursor: pointer;
+  .toc[open] {
     border-bottom: 0;
-    padding-block: 0.25rem 0.75rem;
+  }
+
+  .toc summary {
     position: relative;
+    padding-block: 0.25rem 0.75rem;
+  }
+
+  .toc:not([open]) summary {
+    border-bottom: 0;
+  }
+
+  .toc li:last-child {
+    border-bottom: 0;
   }
 
   .toc summary::after {
@@ -1677,17 +1845,21 @@ dd {
     width: 0.75rem;
     height: 0.75rem;
     background:
-      linear-gradient(var(--gold-ink), var(--gold-ink)) center / 100% 1.5px no-repeat,
-      linear-gradient(var(--gold-ink), var(--gold-ink)) center / 1.5px 100% no-repeat;
+      linear-gradient(var(--garnet), var(--garnet)) center / 100% 1.5px no-repeat,
+      linear-gradient(var(--garnet), var(--garnet)) center / 1.5px 100% no-repeat;
   }
 
   .toc[open] summary::after {
-    background: linear-gradient(var(--gold-ink), var(--gold-ink)) center / 100% 1.5px no-repeat;
+    background: linear-gradient(var(--garnet), var(--garnet)) center / 100% 1.5px no-repeat;
   }
 
   .search,
   .chat-page .margin-note {
     margin-bottom: 1.25rem;
+  }
+
+  .page-margin > .margin-note:last-child {
+    margin-bottom: 1.75rem;
   }
 
   .foot-inner > *,
@@ -1702,17 +1874,47 @@ dd {
     font-size: 1.0625rem;
   }
 
-  .mast-bar {
-    padding-top: 1rem;
-  }
-
   .nav-links {
-    gap: 0.95rem;
-    font-size: 0.875rem;
+    gap: 1.1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
   }
 
+  /* A step heavier on phones, so the H's crossbar and the A's left stroke hold */
+  .mast-head h1 {
+    font-weight: 500;
+  }
+
+  /* A 44px tap target around each link, without moving its gold underline */
+  .nav-links a {
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    inset: -0.6rem -0.5rem;
+  }
+
+  /* One part per line, so no granule is left hanging at a line's end */
   .dateline {
-    font-size: 1.0625rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+
+  .dateline .dot,
+  .mast .resume-meta .meta-sep {
+    display: none;
+  }
+
+  /* One contact part per line, so no separator is stranded at a line end;
+     about 30px apart, so each stacked link clears the 24px target spacing */
+  .mast .resume-meta .nowrap {
+    display: block;
+    padding-block: 0.25rem;
   }
 
   .entry {
@@ -1747,7 +1949,7 @@ dd {
   }
 
   .mast-bar,
-  .band,
+  .pendant,
   .foot,
   .no-print,
   .resume-print,
@@ -1759,9 +1961,18 @@ dd {
   .mast {
     background: none;
     color: #000;
+    overflow: visible;
     padding: 0 0 0.6rem;
-    border-bottom: 1.5pt solid var(--wool);
+    border-bottom: 1.5pt solid var(--garnet);
     margin-bottom: 0.9rem;
+  }
+
+  .mast::after {
+    display: none;
+  }
+
+  .mast-grid {
+    min-height: 0;
   }
 
   .grid {
@@ -1772,10 +1983,7 @@ dd {
 
   .mast-head {
     margin: 0;
-  }
-
-  .mast-margin {
-    display: none;
+    padding: 0;
   }
 
   .mast-head h1,
@@ -1786,8 +1994,18 @@ dd {
   }
 
   .mast-head h1 {
-    font-size: 22pt;
+    font-size: 24pt;
     max-width: none;
+  }
+
+  .dateline {
+    margin-top: 0.3rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .dateline .dot {
+    background: #000;
   }
 
   .resume-title {
@@ -1795,8 +2013,8 @@ dd {
     margin-top: 0.2rem;
   }
 
-  .resume-meta,
-  .resume-meta a {
+  .mast .resume-meta,
+  .mast .resume-meta a {
     color: #333;
     font-size: 9pt;
     margin-top: 0.3rem;
@@ -1813,7 +2031,7 @@ dd {
   .resume-section h2 {
     font-size: 12pt;
     margin-bottom: 0.4rem;
-    color: var(--wool);
+    color: var(--garnet);
   }
 
   .margin-title::after {

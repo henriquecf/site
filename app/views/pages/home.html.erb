@@ -54,18 +54,24 @@
 <% end %>
 
 <% identity = Profile.identity %>
-<% margin = capture do %>
-  <img src="<%= identity.photo %>" alt="" class="portrait" width="160" height="160">
-<% end %>
-<%= render layout: "shared/masthead", locals: { active: :home, margin: margin } do %>
+<%= render layout: "shared/masthead", locals: { active: :home } do %>
   <h1><%= identity.name %></h1>
   <p class="mast-lede"><%= identity.tagline %></p>
-  <p class="dateline"><span class="nowrap"><%= identity.title %></span><span class="dot" aria-hidden="true">·</span><wbr><span class="nowrap"><%= identity.location %></span></p>
+  <%# One separator system: the title's own "·" becomes a gold granule like the rest. %>
+  <p class="dateline">
+    <% (identity.title.split(" · ") + [ identity.location ]).each_with_index do |part, i| %>
+      <% if i > 0 %><span class="dot" aria-hidden="true"></span><span class="visually-hidden">·</span><% end %>
+      <span class="nowrap"><%= part %></span>
+    <% end %>
+  </p>
 <% end %>
 
 <main>
   <section id="about" class="grid page">
-    <h2 class="page-margin margin-title">About</h2>
+    <div class="page-margin">
+      <h2 class="margin-title">About</h2>
+      <img src="<%= identity.photo %>" alt="" class="portrait" width="160" height="160">
+    </div>
     <div class="page-main prose">
       <p class="standfirst">
         I've been shipping software since 2011, but the last several months have been a different

@@ -13,14 +13,14 @@ Audience and job: engineers, hiring managers, clients and the Ruby community, mo
 
 ## Direction contract
 
-THESIS: A personal site dressed in the Traje à Vianesa of the author's hometown. The festival costume owns the frame, and the reading column stays plain white. It refuses the category default: a centred grey-on-white blog column with a thin sticky nav and a card grid.
+THESIS: The frame is black velvet hung with Viana gold, the filigree heart and chains the mordomas wear at the Romaria d'Agonia; the reading column stays plain white. It refuses the category default (a centred grey blog column, thin sticky nav, card grid) and refuses jeweller's-window luxury: no gold gradients, glows or glass.
 
-OWN-WORLD: flat lavradeira red wool #A3121D masthead; black wool #161212 running head carrying a repeating embroidered apron band (red/yellow/green diamonds, blue-and-white crosses, running-stitch edges); filigree gold #C69A2C (#A07816 as ink on white) for numerals, rules and the Viana-heart filigree divider; blue #1F3E8C and green #1E6B3C appear only inside the embroidery. Gloock display, Literata reading, Hanken Grotesk for nav and labels. Pure white reading ground, never cream.
+OWN-WORLD: black velvet #141010 with a fine grain for masthead, footer and code; gold #C8A13A drawn as fine wire, granules and twisted cord; pale gold #E8CF8A for small text on velvet; garnet #7A1520 for links, current states and actions on white; gold ink #8A6512 for gold as text on white. Bodoni Moda italic display, Literata reading, Hanken Grotesk for UI labels; nav and datelines in tracked serif capitals. Pure white reading ground, never cream.
 
-STORY: The visitor knows within a glance whose site this is and where it is from, reads the post without distraction, and finds the next post, the resume or the chat from the same red masthead.
+STORY: The visitor knows within a glance whose site this is and where it is from, reads the post without distraction, and finds the next post, the resume or the chat from the same velvet masthead.
 
-FIRST VIEWPORT: Post page at 1440×900. Red masthead full width: `<hf/>` mark top left (gold slash), Home/Blog/Chat/Resume top right with a gold underline on the current page; below on the grid, gold "Nº <post number>" in the 248px margin column, the title in Gloock ~74px on balanced lines in the reading column, small-caps dateline under it. Then the 40px embroidered band. Then a left margin "In this post" list of the post's headings with gold numerals, and the reading column (68ch, Literata 18px/1.7) opening with the italic standfirst. The primary action is reading; the margin list is the navigation.
+FIRST VIEWPORT: Post page at 1440×900. Velvet masthead about 480px tall. In the margin column a gold chain hangs from the top edge holding a filigree Viana heart pendant (about 280px) with the post number in pale gold inside, a festoon of granule beads either side. `<hf/>` mark top left of the reading column, Home/Blog/Chat/Resume top right in tracked capitals, the current page underlined in gold. Title in white Bodoni Moda italic about 88px on balanced lines; pale-gold dateline (date, read time, author). A twisted gold cord closes the velvet. Below on white: "In this post" in the margin, the current section in garnet marked with a small gold heart; the 68ch Literata column. Signature motion: once per visit the pendant swings in and settles on its chain.
 
-FORM: "Traje à Vianesa", candidate 7 of the grounded list, seed:ea2880a5bab1fe51.
+FORM: "Ouro de Viana", Impeccable's pick (card 2 of the decision page), seed:736c2bbf6b622151.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

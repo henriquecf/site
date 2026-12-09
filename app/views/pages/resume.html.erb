@@ -2,19 +2,23 @@
 <% content_for(:title, "#{identity.name} — Resume") %>
 <% content_for(:description, "Resume of #{identity.name}, #{identity.title}.") %>
 
-<% margin = capture do %>
-  <button type="button" class="button-on-red resume-print" onclick="window.print()">Print or save PDF</button>
-<% end %>
-<%= render layout: "shared/masthead", locals: { active: :resume, margin: margin } do %>
+<%= render layout: "shared/masthead", locals: { active: :resume } do %>
   <h1 class="resume-name"><%= identity.name %></h1>
   <p class="resume-title mast-lede"><%= identity.title %></p>
+  <% contact = [
+       identity.location,
+       link_to(identity.email, "mailto:#{identity.email}"),
+       link_to(identity.website.sub(%r{^https?://}, ""), identity.website),
+       link_to("GitHub", identity.github),
+       link_to("LinkedIn", identity.linkedin)
+     ] %>
   <p class="resume-meta dateline">
-    <%= identity.location %>
-    · <a href="mailto:<%= identity.email %>"><%= identity.email %></a>
-    · <a href="<%= identity.website %>"><%= identity.website.sub(%r{^https?://}, "") %></a>
-    · <a href="<%= identity.github %>">GitHub</a>
-    · <a href="<%= identity.linkedin %>">LinkedIn</a>
+    <% contact.each_with_index do |part, i| %>
+      <% if i > 0 %><span class="meta-sep" aria-hidden="true">·</span><span class="visually-hidden">·</span><% end %>
+      <span class="nowrap"><%= part %></span>
+    <% end %>
   </p>
+  <button type="button" class="button-on-velvet resume-print" onclick="window.print()">Print or save PDF</button>
 <% end %>
 
 <main class="resume">

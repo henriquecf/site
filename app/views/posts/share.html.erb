@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <% end %>
 
-<%= render layout: "shared/masthead", locals: { active: :blog, current: "true" } do %>
+<%= render layout: "shared/masthead", locals: { active: :blog, current: "true", numeral: @post.number } do %>
   <h1 class="share-heading">Share</h1>
   <p class="mast-lede share-post-title"><%= @post.title %></p>
 <% end %>

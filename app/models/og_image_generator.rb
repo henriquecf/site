@@ -6,23 +6,34 @@ class OgImageGenerator
   OUTPUT_DIR = Rails.root.join("public/og")
 
   # Bump when the card's look changes: social sites cache a card by its URL.
-  STYLE = "vianesa-1"
+  STYLE = "ouro-1"
 
-  # The site's own world: red wool, gold numeral, the embroidered band.
-  WOOL = "#A3121D"
-  ON_WOOL = "#FFFFFF"
-  ON_WOOL_SOFT = "#F5DCDC"
-  GOLD = "#C69A2C"
-  MARGIN = 80
-  TITLE_Y = 150
-  TITLE_SIZES = [ 66, 56, 48, 40 ].freeze
+  # The site's own world: black velvet, the Viana heart holding the post's
+  # number, the title in white, the twisted gold cord along the foot.
+  VELVET = "#141010"
+  ON_VELVET = "#FFFFFF"
+  GOLD_PALE = "#E8CF8A"
+  TEXT_X = 560
+  TEXT_RIGHT = 80
+  TITLE_TOP = 64
+  TITLE_SIZES = [ 64, 54, 46, 40 ].freeze
 
-  # Gloock as a TTF: fontconfig on the server reads it, where it can't read the
-  # woff2 the site serves. OFL, see lib/og_image/Gloock-OFL.txt.
-  DISPLAY_FONT = Rails.root.join("lib/og_image/Gloock-Regular.ttf").to_s
-  # The running head's repeat, pre-rendered from app/assets/images/apron.svg:
-  # Active Storage blocks libvips' untrusted loaders, the SVG one among them.
-  BAND = Rails.root.join("lib/og_image/apron-tile.png").to_s
+  # Bodoni Moda as static TTF instances (at small optical sizes, so the
+  # hairlines survive a card shown as a thumbnail): fontconfig on the
+  # server reads them, where it can't read the variable woff2 the site serves.
+  # OFL, see lib/og_image/BodoniModa-OFL.txt.
+  TITLE_FONT = Rails.root.join("lib/og_image/BodoniModa-DisplayItalic.ttf").to_s
+  NUMERAL_FONT = Rails.root.join("lib/og_image/BodoniModa-DisplayMedium.ttf").to_s
+  # Literata (OFL, lib/og_image/Literata-OFL.txt): semibold at optical size
+  # 12, cut to Latin-1, for the byline.
+  BYLINE_FONT = Rails.root.join("lib/og_image/Literata-Byline.ttf").to_s
+  # Pre-rendered from shared/_pendant and app/assets/images/cord.svg: Active
+  # Storage blocks libvips' untrusted loaders, the SVG one among them.
+  PENDANT = Rails.root.join("lib/og_image/pendant.png").to_s
+  CORD = Rails.root.join("lib/og_image/cord-tile.png").to_s
+  # Where the heart's middle lands on the card, from the pendant's geometry.
+  PENDANT_X = -10
+  HEART_CENTRE = [ PENDANT_X + 270, 272 ].freeze
 
   def self.call(post)
     new(post).generate
@@ -50,27 +61,32 @@ class OgImageGenerator
   private
 
   def render_image
-    card = solid_image(WIDTH, HEIGHT, WOOL)
+    card = solid_image(WIDTH, HEIGHT, VELVET)
+    card = card.composite(pendant, :over, x: [ PENDANT_X ], y: [ 0 ])
 
     if number
-      numeral = colorize(display_text("Nº #{number}", 40), GOLD)
-      card = card.composite(numeral, :over, x: [ MARGIN ], y: [ 72 ])
+      numeral = colorize(text_image(number.to_s, NUMERAL_FONT, "Bodoni Moda Display Medium", number.to_s.length > 2 ? 72 : 92), GOLD_PALE)
+      card = card.composite(numeral, :over, x: [ HEART_CENTRE[0] - numeral.width / 2 ], y: [ HEART_CENTRE[1] - numeral.height / 2 ])
     end
 
-    byline_y = HEIGHT - band.height - 76
-    card = card.composite(colorize(title_text(byline_y - TITLE_Y - 24), ON_WOOL), :over, x: [ MARGIN ], y: [ TITLE_Y ])
+    # The title sits in the middle of the space above the byline.
+    byline_y = HEIGHT - cord.height - 92
+    room = byline_y - TITLE_TOP - 40
+    title = title_text(room)
+    card = card.composite(colorize(title, ON_VELVET), :over, x: [ TEXT_X ], y: [ TITLE_TOP + [ (room - title.height) / 2, 0 ].max ])
 
-    byline = colorize(Vips::Image.text("Henrique Cardoso de Faria · hencf.org", font: "sans 26", rgba: true), ON_WOOL_SOFT)
-    card = card.composite(byline, :over, x: [ MARGIN ], y: [ byline_y ])
+    # Tracked Literata capitals, like the site's datelines.
+    byline = colorize(text_image(%(<span letter_spacing="3072">HENRIQUE CARDOSO DE FARIA · HENCF.ORG</span>), BYLINE_FONT, "Literata Byline", 17), GOLD_PALE)
+    card = card.composite(byline, :over, x: [ TEXT_X ], y: [ byline_y ])
 
-    card.composite(band, :over, x: [ 0 ], y: [ HEIGHT - band.height ])
+    card.composite(cord, :over, x: [ 0 ], y: [ HEIGHT - cord.height - 22 ])
   end
 
   # The title at the largest size that stops short of the byline.
   def title_text(max_height)
     markup = escape_markup(@post.title)
     TITLE_SIZES.each do |size|
-      text = display_text(markup, size, width: WIDTH - 2 * MARGIN)
+      text = text_image(markup, TITLE_FONT, "Bodoni Moda Display Italic", size, width: WIDTH - TEXT_X - TEXT_RIGHT, spacing: -(size * 0.18).round)
       return text if text.height <= max_height || size == TITLE_SIZES.last
     end
   end
@@ -81,16 +97,21 @@ class OgImageGenerator
     @number = @post.number
   end
 
-  def display_text(markup, size, width: nil)
-    options = { font: "Gloock #{size}", fontfile: DISPLAY_FONT, rgba: true, spacing: (size * 0.08).round }
+  def text_image(markup, fontfile, font, size, width: nil, spacing: nil)
+    options = { font: "#{font} #{size}", fontfile: fontfile, rgba: true }
     options[:width] = width if width
+    options[:spacing] = spacing if spacing
     Vips::Image.text(markup, **options)
   end
 
-  # The running head, one 48x40 repeat tiled across the card's foot.
-  def band
-    @band ||= begin
-      tile = Vips::Image.new_from_file(BAND)
+  def pendant
+    @pendant ||= Vips::Image.new_from_file(PENDANT)
+  end
+
+  # The cord, one 56x24 repeat tiled across the card's foot.
+  def cord
+    @cord ||= begin
+      tile = Vips::Image.new_from_file(CORD)
       tile.replicate((WIDTH / tile.width) + 1, 1).crop(0, 0, WIDTH, tile.height)
     end
   end
@@ -99,8 +120,8 @@ class OgImageGenerator
     Vips::Image.black(width, height).new_from_image(hex_to_rgb(hex_color) + [ 255 ]).copy(interpretation: :srgb)
   end
 
-  def colorize(text_image, hex_color)
-    alpha = text_image.extract_band(3)
+  def colorize(text, hex_color)
+    alpha = text.extract_band(3)
     alpha.new_from_image(hex_to_rgb(hex_color)).copy(interpretation: :srgb).bandjoin(alpha)
   end
 

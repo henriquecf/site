@@ -1,0 +1,49 @@
+<%# The Viana heart, hung on its chain in the masthead's margin column, framed
+    by a festoon of beads. Fine wire and granules in currentColor (--gold); the
+    geometry is worked out in OrnamentHelper. Decoration only: pages say a post's
+    number in text where it matters. `numeral`: a post's number, or nil for the
+    hf monogram. %>
+<% n = pendant_numeral(local_assigns[:numeral]) %>
+<svg class="pendant" viewBox="0 0 <%= OrnamentHelper::VIEW_W %> <%= OrnamentHelper::VIEW_H %>" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="pendant-link" viewBox="-8 -5 16 10" markerWidth="16" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+      <ellipse rx="5.8" ry="2.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </marker>
+    <marker id="pendant-bar" viewBox="-6 -3 12 6" markerWidth="12" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M-4.2,0H4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </marker>
+    <marker id="pendant-bead" viewBox="-6 -6 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse">
+      <circle r="4.1" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <circle r="1.2" fill="currentColor"/>
+    </marker>
+  </defs>
+  <polyline class="pendant-festoon" points="<%= OrnamentHelper.festoon_points %>" fill="none" stroke="none" marker-start="url(#pendant-bead)" marker-mid="url(#pendant-bead)" marker-end="url(#pendant-bead)"/>
+  <g class="pendant-swing">
+    <% OrnamentHelper.chain_strands.each do |points, link| %>
+      <polyline points="<%= points %>" fill="none" stroke="none" marker-start="url(#pendant-<%= link %>)" marker-mid="url(#pendant-<%= link %>)" marker-end="url(#pendant-<%= link %>)"/>
+    <% end %>
+    <g transform="<%= OrnamentHelper.heart_transform %>" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke">
+      <%# The frame: a granulated rim, the main wire, a twisted wire, an inner wire. %>
+      <path d="<%= OrnamentHelper::HEART %>" transform="scale(1.075) translate(0,-1)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0 7.4" vector-effect="non-scaling-stroke"/>
+      <path d="<%= OrnamentHelper::HEART %>" stroke-width="2.6" vector-effect="non-scaling-stroke"/>
+      <path d="<%= OrnamentHelper::HEART %>" transform="translate(0,5) scale(.9)" stroke-width="1.3" stroke-dasharray="2.6 2" vector-effect="non-scaling-stroke"/>
+      <path d="<%= OrnamentHelper::HEART %>" transform="translate(0,9) scale(.81)" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+      <% OrnamentHelper.scroll_paths.each do |d| %>
+        <path d="<%= d %>" stroke-width="1.3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <% end %>
+      <% OrnamentHelper.flame_leaves.each do |outline, vein| %>
+        <path d="<%= outline %>" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+        <path d="<%= vein %>" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <% end %>
+      <%# The bail the chain runs through. %>
+      <ellipse cx="0" cy="-151" rx="7.5" ry="10" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+      <g fill="currentColor" stroke="none">
+        <circle cx="0" cy="-138" r="2.4"/>
+        <% OrnamentHelper.granules.each do |x, y| %>
+          <circle cx="<%= x %>" cy="<%= y %>" r="2.5"/>
+        <% end %>
+      </g>
+    </g>
+    <text class="pendant-numeral<%= " pendant-monogram" if n[:monogram] %>" x="<%= n[:x] %>" y="<%= n[:y] %>" text-anchor="middle" font-size="<%= n[:size] %>"><%= n[:text] %></text>
+  </g>
+</svg>

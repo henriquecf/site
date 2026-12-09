@@ -28,15 +28,13 @@
 </script>
 <% end %>
 
-<% margin = capture do %>
-  <p class="numeral"><%= @all_posts.size %> <small>posts</small></p>
-<% end %>
-<%= render layout: "shared/masthead", locals: { active: :blog, margin: margin } do %>
+<%= render layout: "shared/masthead", locals: { active: :blog } do %>
   <h1>Blog</h1>
   <p class="mast-lede">
     How I build production software by directing AI agents, and the loops, guardrails and
     reviews around them. Plus Ruby, Rails, Elixir and infrastructure, honest about what failed.
   </p>
+  <p class="dateline"><%= @all_posts.size %> posts</p>
 <% end %>
 
 <main class="grid page">

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="19" viewBox="-130 -160 260 310">
+  <!-- The Viana heart, small: marks the section being read. -->
+  <path d="M0,-58 C-18,-112 -122,-112 -122,-28 C-122,42 -42,92 0,142 C42,92 122,42 122,-28 C122,-112 18,-112 0,-58 Z" fill="none" stroke="#C8A13A" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M0,-62 C-17,-90 -8,-120 0,-150 C8,-120 17,-90 0,-62 Z" fill="#C8A13A"/>
+  <circle cx="0" cy="22" r="18" fill="#C8A13A"/>
+</svg>
