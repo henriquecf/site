@@ -1,3 +1,5 @@
+require "vips"
+
 class OgImageGenerator
   WIDTH = 1200
   HEIGHT = 630
