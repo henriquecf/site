@@ -51,9 +51,9 @@ experience:
       Independent consulting on AI integration, Rails development, and system architecture.
       Currently fully on BSPK, but open to new conversations.
     highlights:
-      - AI integration: agentic systems, natural language search, structured LLM outputs, RAG pipelines.
-      - Rails work: new features, API design, performance and upgrade work on large codebases.
-      - Architecture: data pipelines, Elasticsearch, real-time PubSub, third-party integrations (Shopify, payments).
+      - "AI integration: agentic systems, natural language search, structured LLM outputs, RAG pipelines."
+      - "Rails work: new features, API design, performance and upgrade work on large codebases."
+      - "Architecture: data pipelines, Elasticsearch, real-time PubSub, third-party integrations (Shopify, payments)."
 
   # Prior to BSPK (2011-2020): companies referenced on /uses include Vic.ai, Neru, IndustryCare.
   # Add entries here with start/end dates and bullets when ready — they'll flow into /resume automatically.
