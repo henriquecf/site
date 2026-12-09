@@ -4,7 +4,7 @@
 identity:
   name: Henrique Cardoso de Faria
   short_name: Henrique
-  title: Agentic Engineer · Principal Engineer
+  title: Principal Engineer · Agent Systems
   tagline: I orchestrate AI agents to ship production software.
   location: Viana do Castelo, Portugal
   email: elo.henrique@gmail.com
@@ -15,12 +15,15 @@ identity:
 
 summary: >
   Principal engineer with 14+ years shipping production systems, mostly for startups,
-  mostly remotely. Now operating as an agentic engineer: I direct AI agents to plan, write,
-  review, and ship code rather than typing it myself. At BSPK I lead AI feature work for a
-  luxury retail platform used by top-tier brands, and recently led a zero-downtime migration
-  of the entire stack off Heroku to AWS — Kamal, Terraform, PlanetScale, Upstash, Elastic Cloud
-  — cutting infrastructure cost by 60%+. I write publicly about the work at hencf.org/blog
-  and help organize the Ruby community in Portugal.
+  mostly remotely. Agents write almost all of my code now. My work is the system around
+  them: the loops that pick up work and carry it to production, the guardrails and
+  credentials that keep them out of trouble, and the reviews and benchmarks that keep
+  quality up. At BSPK, a clienteling platform used by top-tier luxury retail brands, agents
+  take Linear issues to reviewed pull requests, keep dependencies patched, and touch
+  production data only through guarded tools with a human approving real changes. Before that I led a
+  zero-downtime migration of the whole stack off Heroku to AWS, cutting infrastructure cost
+  by 60%+. I write about the work at hencf.org/blog and help organize the Ruby community in
+  Portugal.
 
 experience:
   - company: BSPK
@@ -30,17 +33,19 @@ experience:
     end: present
     summary: >
       Primary backend engineer for a unified clienteling and commerce platform used by luxury
-      luxury retail brands. Owned the AI layer end-to-end and led the recent
-      infrastructure migration off Heroku.
+      retail brands. Built the team's agentic engineering system and the product's AI layer,
+      and led the infrastructure migration off Heroku.
     highlights:
-      - Directed AI agents to deliver almost all production code shipped in 2026 — planning, reviewing, parallelizing features across worktrees, and tightening the feedback loop (faster CI, lighter PR review, agent-friendly architecture docs).
-      - Led zero-downtime migration off Heroku to AWS in ~2.5 months, mostly solo. Postgres→PlanetScale, Redis→Upstash, Elasticsearch→Elastic Cloud, plus an Elixir Phoenix service off Gigalixir. Cost down 60%+.
-      - Designed Kamal + Terraform deploy on EC2 with Caddy/kamal-proxy TLS, Tailscale private networking, Route 53 weighted DNS for cutover, CloudFront for assets, 1Password-backed secrets, CloudWatch monitoring, and a documented two-step cutover playbook.
-      - Built a multi-agent AI assistant (orchestrator routing to specialist sub-agents — Client Intelligence, Tasks & Calendar) with provider-agnostic LLM access across OpenAI, Groq, and local models.
-      - Shipped natural language search over Elasticsearch — sales associates query their client book in plain English ("clients who bought handbags last month and haven't been contacted").
-      - Built a behavioral analytics pipeline from scratch — event capture across hundreds of endpoints, session materialization, metric rollups, sales-outcome correlation.
-      - Owned the Shopify webhook pipeline end-to-end (order sync, geocoding-based customer assignment, staff resolution, data-quality enforcement).
-      - Migrated the test suite from RSpec to Minitest; introduced pg_squeeze + pghero for Postgres maintenance and visibility.
+      - Built BSPK Agent, an autonomous coding agent the team uses. Label a Linear issue and a headless Claude Code session on an always-on server picks it up, talks with the requester in the issue's comments, and builds the change in its own environment with a live preview. Every commit gets a fresh-context review, every PR a breaking-change reviewer, and only an engineer's approval can merge it.
+      - Set up scheduled agent loops. A security watch keeps dependencies patched and reverts a fix if production checks fail. A performance watch reads APM data and files one fix at a time, only when the gain is 20% or more. A ship-PR loop walks each PR through CI, staging and production and pings me only at the gates.
+      - Made the guardrails enforceable instead of prompt rules. A tested hook checks every shell command an agent runs, and agents hold no production credentials. They touch production data only through purpose-built MCP tools, where a human approves any real change.
+      - Packaged the workflow as bspk-agent-kit, a Claude Code plugin with the guard, the ship-PR skill and the agents' working agreement, plus a separate environment per worktree so many agents run in parallel on one machine.
+      - Tuned agent instructions with evidence. A replay benchmark of merged PRs with a blind LLM judge showed the working rules could be halved without losing quality, and caught a review-policy change that made the code worse before it stuck.
+      - Shipped AI into the product. A customer-facing MCP server, with BSPK acting as its own OAuth 2.1 authorization server, lets admins connect Claude or ChatGPT to their account. An in-app admin agent on Claude Haiku via RubyLLM uses the same tools, and its changes wait for the admin's approval. Before launch, parallel adversarial review agents went over each surface the server and the agent expose.
+      - "Shipped natural language search over Elasticsearch: sales associates query their client book in plain English, with a committed eval scorecard so every precision change shows up as a diff."
+      - Led a zero-downtime migration off Heroku to AWS in ~2.5 months, mostly solo. Postgres→PlanetScale, Redis→Upstash, Elasticsearch→Elastic Cloud, plus an Elixir Phoenix service off Gigalixir. Cost down 60%+.
+      - Designed the Kamal + Terraform deploy on EC2 with Caddy/kamal-proxy TLS, Tailscale private networking, Route 53 weighted DNS for cutover, CloudFront for assets, 1Password-backed secrets and CloudWatch monitoring.
+      - Built a behavioral analytics pipeline from scratch and owned the Shopify webhook pipeline end-to-end (order sync, geocoding-based customer assignment, data-quality enforcement).
 
   - company: HC Digital Services LLC
     role: Founder · Consultant
@@ -49,9 +54,10 @@ experience:
     end: present
     summary: >
       Independent consulting on AI integration, Rails development, and system architecture.
-      Currently fully on BSPK, but open to new conversations.
+      Open to new conversations.
     highlights:
-      - "AI integration: agentic systems, natural language search, structured LLM outputs, RAG pipelines."
+      - For a fuel-market analytics client, built an MCP server so Claude.ai, ChatGPT and Claude Code can query the analytics panels, with MCP Apps views drawn inside the chat, fair-use limits and one AI connection per person.
+      - "AI integration: agentic systems, MCP servers, natural language search, structured LLM outputs, RAG pipelines."
       - "Rails work: new features, API design, performance and upgrade work on large codebases."
       - "Architecture: data pipelines, Elasticsearch, real-time PubSub, third-party integrations (Shopify, payments)."
 
@@ -62,8 +68,9 @@ skills:
   primary:
     - Ruby on Rails
     - Elixir / Phoenix
-    - Agentic engineering (Claude Code, multi-agent orchestration)
-    - LLM integration (RubyLLM, OpenAI, Groq, local models)
+    - Agentic engineering (Claude Code headless agents, loops, hooks, skills, plugins)
+    - MCP servers (OAuth 2.1, Ruby mcp gem, MCP Apps)
+    - LLM integration and evals (RubyLLM, Anthropic, Groq, local models; replay benchmarks, LLM judges)
     - System architecture & data pipelines
   infrastructure:
     - AWS (EC2, CloudFront, Route 53, CloudWatch)
@@ -79,10 +86,13 @@ skills:
     - CI/CD (CircleCI, GitHub Actions)
 
 projects:
+  - name: Agent kits
+    tech: Claude Code plugins
+    description: bspk-agent-kit for my team and solo-agent-kit for my own projects. A guard hook that checks every shell command, a commit gate that requires a fresh-context review, a per-repo deploy lock, and the working agreement agents load at session start.
   - name: Espirita.club
     tech: Ruby on Rails
     url: https://espirita.club
-    description: Multi-tenant SaaS for spiritist centers and federations in Brazil. Custom domains with automatic TLS, Stripe payments, REST API, and an MCP server so AI clients can integrate directly.
+    description: Multi-tenant SaaS for spiritist centers and federations in Brazil. Custom domains with automatic TLS and Stripe payments. Its REST API gave way to an MCP server with OAuth 2.1 and tools generated from the models, so organizations work through Claude or ChatGPT. The national directory of centers uses Claude Haiku to decide when two records are the same center, with a decision cache and a budget cap.
   - name: Guia Espírita
     tech: Ruby on Rails · PostgreSQL + pgvector
     url: https://guia.espirita.club
