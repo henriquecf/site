@@ -28,7 +28,7 @@ The writing comes from someone running agents in production at a real company (B
 - Posts are Markdown (Redcarpet + Rouge), long-form (~800–1,300 words), weekly since early 2026, published from files or through the publishing API. Each has social copy for LinkedIn and X that links back to it.
 - Posts are shared on LinkedIn and X, so a visitor can land on a post without ever seeing the home page.
 - `/resume` doubles as the printable CV: Cmd+P → Save as PDF must stay clean. It is attached to job applications.
-- `/chat` is an AI agent (RubyLLM + Groq) that answers questions about his work from the posts and site content.
+- `/chat` is an AI agent (RubyLLM + Claude Haiku) that answers questions about his work from the posts and site content.
 - `/uses` lists his tools; `llms.txt` serves the site to AI agents.
 
 ## Capabilities and Constraints

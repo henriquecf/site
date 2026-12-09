@@ -223,7 +223,7 @@ Three materials, each with its own job: red wool for the frame, black wool for t
 - **Soft Ink** (ink-soft): secondary text set a size down (excerpts, card descriptions, row descriptions, blockquotes, margin notes) and the resting stroke of inputs.
 - **Mute** (mute): labels, dates, metadata, placeholders.
 - **Hair** (hair): the 1px rules between list entries, rows and table cells, and borders on chips and the share card.
-- **Blush Tint** (tint): inline code and the chat's system-prompt panel only; never a page ground.
+- **Blush Tint** (tint): inline code, the chat's system-prompt and reasoning panels, and its error notice only; never a page ground.
 - **On Red** (on-red) and **Soft On Red** (on-red-soft): text on the masthead; the soft one for the dateline, nav links at rest and small captions.
 - **Code Text** (code-text): default text inside code blocks.
 
@@ -331,7 +331,7 @@ The Viana heart between twin wire scrolls, 120 by 22px in gold, with 1px gold ha
 Black wool, code-text, 4px radius, 1.15rem by 1.3rem padding, 0.875rem mono at line-height 1.6, a gold-on-black scrollbar, and wool selection. Syntax colours are lightened from the embroidery: yellow keywords, green strings, blue functions, red numbers and variables, gold-light constants, italic ash comments.
 
 ### Chat
-The reader's message is a wool bubble aligned right; the assistant's answer is unboxed Literata on paper, closed with a hair rule. While a reply is on its way, an italic mute "Thinking" breathes at 1.6s (only without a reduced-motion preference).
+The reader's message is a wool bubble aligned right; the assistant's answer is unboxed Literata on paper, closed with a hair rule. While a reply is on its way, an italic mute "Thinking" breathes at 1.6s (only without a reduced-motion preference); once Claude's reasoning summary streams in, it opens under a breathing "Thinking" summary in a tint panel of italic Literata (0.875rem, ink-soft, 12rem tall at most) and folds shut as "Reasoning" when the reply lands. A reply with no reasoning shows no panel. Each lookup the assistant made is a Hanken Grotesk 0.875rem mute line marked with a small gold-wire diamond ("Searched the blog for “…”", "Read <post link>"). A turn that only looked things up has no bubble of its own. Failures and the hourly limit are a tint notice with a hair border and a mail link, announced as an alert.
 
 ## Do's and Don'ts
 

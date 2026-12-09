@@ -1,5 +1,7 @@
 class MessagesController < ApplicationController
-  rate_limit to: 20, within: 1.hour, by: -> { session[:chat_session_id] }, with: -> { head :too_many_requests }
+  HOURLY_LIMIT = 20
+
+  rate_limit to: HOURLY_LIMIT, within: 1.hour, by: -> { session[:chat_session_id] }, with: -> { rate_limited }
 
   def create
     @chat = Chat.for_session(session_id).order(created_at: :desc).first!
@@ -15,6 +17,11 @@ class MessagesController < ApplicationController
   end
 
   private
+
+  # Without this the visitor sends a question and nothing ever comes back.
+  def rate_limited
+    render turbo_stream: turbo_stream.append("messages", partial: "messages/rate_limited"), status: :too_many_requests
+  end
 
   def session_id
     session[:chat_session_id]

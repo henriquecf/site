@@ -104,7 +104,7 @@ projects:
   - name: hencf.org
     tech: Ruby on Rails 8.1 · SQLite
     url: https://github.com/henriquecf/site
-    description: Open source personal site and writing platform. Importmap-only Rails (no Node), AI chat agent powered by RubyLLM and Groq, server-side analytics, Markdown blog rendering with custom OG image generation.
+    description: Open source personal site and writing platform. Importmap-only Rails (no Node), AI chat agent powered by RubyLLM and Claude Haiku, server-side analytics, Markdown blog rendering with custom OG image generation.
   - name: redis-pub-sub
     tech: Elixir
     url: https://github.com/henriquecf/redis-pub-sub

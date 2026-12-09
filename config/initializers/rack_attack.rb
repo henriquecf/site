@@ -1,4 +1,7 @@
-Rack::Attack.throttle("chat/messages", limit: 20, period: 1.hour) do |req|
+# A backstop above MessagesController's own hourly limit (20), which answers first
+# with a notice in the conversation. At the same limit this would answer first
+# with a bare "Retry later" the chat page can't show.
+Rack::Attack.throttle("chat/messages", limit: 30, period: 1.hour) do |req|
   if req.path == "/chat/messages" && req.post?
     req.session[:chat_session_id]
   end

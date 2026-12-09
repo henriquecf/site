@@ -8,6 +8,10 @@ export default class extends Controller {
     this.scrollToBottom()
   }
 
+  disconnect() {
+    this.observer?.disconnect()
+  }
+
   suggest(event) {
     const query = event.currentTarget.dataset.chatQueryParam
     this.inputTarget.value = query
@@ -25,6 +29,7 @@ export default class extends Controller {
       this.suggestionsTarget.remove()
     }
 
+    this.following = true
     setTimeout(() => this.scrollToBottom(), 100)
   }
 
@@ -33,8 +38,21 @@ export default class extends Controller {
     messages.scrollTop = messages.scrollHeight
   }
 
+  // Follow the streaming reply only while the reader is at (or near) the bottom,
+  // so scrolling up to reread an earlier answer isn't yanked back down.
   observeMessages() {
-    const observer = new MutationObserver(() => this.scrollToBottom())
-    observer.observe(this.messagesTarget, { childList: true, subtree: true, characterData: true })
+    this.following = true
+    this.messagesTarget.addEventListener("scroll", () => {
+      const { scrollTop, scrollHeight, clientHeight } = this.messagesTarget
+      this.following = scrollHeight - scrollTop - clientHeight < 80
+    }, { passive: true })
+    this.observer = new MutationObserver(() => {
+      if (!this.following) return
+      this.scrollToBottom()
+      // The reasoning panel scrolls on its own once it fills; keep its newest line in view.
+      const reasoning = this.messagesTarget.querySelector(".chat-thinking-live .chat-thinking-text")
+      if (reasoning) reasoning.scrollTop = reasoning.scrollHeight
+    })
+    this.observer.observe(this.messagesTarget, { childList: true, subtree: true, characterData: true })
   }
 }

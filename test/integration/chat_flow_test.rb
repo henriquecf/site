@@ -34,6 +34,37 @@ class ChatFlowTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "a new chat runs on Claude Haiku" do
+    get chat_path
+
+    chat = Chat.for_session(session[:chat_session_id]).last
+    assert_equal [ "claude-haiku-5-5", "anthropic" ], [ chat.model.model_id, chat.provider ]
+  end
+
+  test "past the hourly limit, the visitor is told why nothing happens" do
+    get chat_path
+    # The test cache is a null store, so make the controller's counter (not Rack::Attack's) report a 21st message.
+    store = MessagesController.cache_store
+    store.define_singleton_method(:increment) { |key, *| key.to_s.start_with?("rate-limit") ? 21 : 1 }
+    begin
+      assert_no_enqueued_jobs do
+        post chat_messages_path, params: { content: "One more" }, as: :turbo_stream
+      end
+    ensure
+      store.singleton_class.remove_method(:increment)
+    end
+
+    assert_response :too_many_requests
+    assert_match "20 questions an hour", response.body
+    assert_match %(turbo-stream action="append" target="messages"), response.body
+  end
+
+  test "Rack::Attack only backs up the hourly limit, so the controller's notice is what the visitor sees" do
+    throttle = Rack::Attack.throttles.fetch("chat/messages")
+
+    assert_operator throttle.limit, :>, MessagesController::HOURLY_LIMIT
+  end
+
   test "chat page has nav with expected links" do
     get chat_path
     assert_select ".nav-links a[href='/blog']", "Blog"

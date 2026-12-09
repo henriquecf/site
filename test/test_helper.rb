@@ -7,7 +7,12 @@ require "webmock/minitest"
 VCR.configure do |config|
   config.cassette_library_dir = "test/cassettes"
   config.hook_into :webmock
-  config.filter_sensitive_data("<GROQ_API_KEY>") { ENV["GROQ_API_KEY"] || Rails.application.credentials.groq_api_key }
+  config.filter_sensitive_data("<ANTHROPIC_API_KEY>") { ENV["ANTHROPIC_API_KEY"] || Rails.application.credentials.anthropic_api_key }
+  # The account's organization and workspace ids have no place in a public repo.
+  config.before_record do |interaction|
+    interaction.response.headers.delete("Anthropic-Organization-Id")
+    interaction.response.headers.delete("Anthropic-Workspace-Id")
+  end
   config.default_cassette_options = { record: :once, match_requests_on: [ :method, :uri, :body ] }
   config.allow_http_connections_when_no_cassette = false
 end

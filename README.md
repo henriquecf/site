@@ -6,7 +6,7 @@ Personal website and blog for [Henrique Cardoso de Faria](https://hencf.org), bu
 
 - **Homepage** — about, experience, community involvement, and consulting services
 - **Blog** — posts written in Markdown, rendered with Redcarpet + Rouge
-- **AI Chat** — an LLM-powered conversational agent (RubyLLM + Groq) that can search blog posts and site content
+- **AI Chat** — an LLM-powered conversational agent (RubyLLM + Claude Haiku) that can search blog posts and site content
 - **/uses** — tools and setup
 
 ## Stack

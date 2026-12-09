@@ -1056,6 +1056,94 @@ dd {
   }
 }
 
+/* The reasoning summary Claude streams before it answers: quiet, small, folded once done */
+.chat-thinking {
+  font-family: var(--ui);
+  font-size: 0.875rem;
+  color: var(--mute);
+  margin-bottom: 0.5rem;
+}
+
+/* No reasoning (low effort can skip it): no block at all */
+.chat-thinking:has(.chat-thinking-text:empty) {
+  display: none;
+}
+
+.chat-thinking summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.chat-thinking summary:hover {
+  color: var(--ink-soft);
+}
+
+.chat-thinking-text {
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  max-height: 12rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-family: var(--read);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  background: var(--tint);
+  border-radius: 4px;
+}
+
+/* Once the reasoning is streaming it carries the "still working" signal */
+.chat-message-assistant:has(.chat-thinking-text:not(:empty)) .chat-bubble-content:empty::before {
+  content: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-thinking-live summary {
+    animation: breathe 1.6s ease-in-out infinite;
+  }
+}
+
+/* What the assistant looked up, one line per tool */
+.chat-tools {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  font-family: var(--ui);
+  font-size: 0.875rem;
+  color: var(--mute);
+}
+
+.chat-tools li + li {
+  margin-top: 0.2rem;
+}
+
+.chat-tools li::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.55rem;
+  vertical-align: 0.1em;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+/* A turn that only called tools has no words of its own; the answer follows it */
+.chat-message-working .chat-bubble-assistant {
+  display: none;
+}
+
+.chat-error {
+  font-family: var(--ui);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--tint);
+  border: 1px solid var(--hair);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
 .chat-bubble-content :is(h1, h2, h3, h4) {
   font-size: 1.25rem;
   margin-top: 1.25rem;

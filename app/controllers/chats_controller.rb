@@ -17,11 +17,7 @@ class ChatsController < ApplicationController
   end
 
   def create_chat
-    chat = Chat.new(session_id: session_id)
-    chat.assume_model_exists = true
-    chat.provider = :openai
-    chat.save!
-    chat
+    Chat.create!(session_id: session_id, model: ChatResponseJob::MODEL, provider: :anthropic)
   end
 
   def session_id

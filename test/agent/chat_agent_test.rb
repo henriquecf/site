@@ -1,74 +1,50 @@
 require "test_helper"
 
+# Recorded conversations with the real agent (Claude Haiku, the site's prompt and
+# tools). Delete a cassette to record it again; that needs the Anthropic key.
 class ChatAgentTest < ActiveSupport::TestCase
   setup do
-    chat = Chat.new(session_id: "test-session")
-    chat.assume_model_exists = true
-    chat.provider = :openai
-    chat.save!
-    @chat = chat
+    @chat = Chat.create!(session_id: "test-session", model: ChatResponseJob::MODEL, provider: :anthropic)
   end
 
   test "responds to a greeting about Henrique" do
-    VCR.use_cassette("agent/greeting") do
-      @chat
-        .with_instructions(AgentContext.system_prompt)
-        .with_tools(SearchBlogPostsTool, GetBlogPostTool, SearchSiteContentTool)
-        .ask("Hi! What does Henrique do?")
+    response = ask("agent/greeting", "Hi! What does Henrique do?")
 
-      response = @chat.messages.where(role: "assistant").last
-      assert response.content.present?, "Expected a non-empty assistant response"
-      assert_match(/engineer|software|rails/i, response.content)
-    end
+    assert response.content.present?, "Expected a non-empty assistant response"
+    assert_match(/engineer|software|rails/i, response.content)
   end
 
   test "knows about Henrique's skills" do
-    VCR.use_cassette("agent/skills") do
-      @chat
-        .with_instructions(AgentContext.system_prompt)
-        .with_tools(SearchBlogPostsTool, GetBlogPostTool, SearchSiteContentTool)
-        .ask("What programming languages and frameworks does Henrique work with?")
+    response = ask("agent/skills", "What programming languages and frameworks does Henrique work with?")
 
-      response = @chat.messages.where(role: "assistant").last
-      assert response.content.present?
-      assert_match(/ruby|rails|elixir/i, response.content)
-    end
+    assert response.content.present?
+    assert_match(/ruby|rails|elixir/i, response.content)
   end
 
   test "knows about BSPK work" do
-    VCR.use_cassette("agent/bspk") do
-      @chat
-        .with_instructions(AgentContext.system_prompt)
-        .with_tools(SearchBlogPostsTool, GetBlogPostTool, SearchSiteContentTool)
-        .ask("Tell me about Henrique's work at BSPK")
+    response = ask("agent/bspk", "Tell me about Henrique's work at BSPK")
 
-      response = @chat.messages.where(role: "assistant").last
-      assert response.content.present?
-      assert_match(/bspk|ai|luxury/i, response.content)
-    end
+    assert response.content.present?
+    assert_match(/bspk|ai|luxury/i, response.content)
   end
 
   test "directs hiring inquiries to email" do
-    VCR.use_cassette("agent/hiring") do
-      @chat
-        .with_instructions(AgentContext.system_prompt)
-        .with_tools(SearchBlogPostsTool, GetBlogPostTool, SearchSiteContentTool)
-        .ask("I want to hire Henrique for a Rails project. How do I get in touch?")
+    response = ask("agent/hiring", "I want to hire Henrique for a Rails project. How do I get in touch?")
 
-      response = @chat.messages.where(role: "assistant").last
-      assert response.content.present?
-      assert_match(/elo\.henrique@gmail\.com/i, response.content)
-    end
+    assert response.content.present?
+    assert_match(/elo\.henrique@gmail\.com/i, response.content)
   end
 
   test "answers questions about blog and writing" do
-    VCR.use_cassette("agent/blog_question") do
-      @chat
-        .with_instructions(AgentContext.system_prompt)
-        .ask("Does Henrique write about technical topics?")
+    response = ask("agent/blog_question", "Does Henrique write about technical topics?")
 
-      response = @chat.messages.where(role: "assistant").last
-      assert response.content.present?
-    end
+    assert response.content.present?
+  end
+
+  private
+
+  def ask(cassette, question)
+    VCR.use_cassette(cassette) { ChatResponseJob.configure(@chat).ask(question) }
+    @chat.messages.where(role: "assistant").last
   end
 end
