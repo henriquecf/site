@@ -4,6 +4,8 @@ rails_ai_post:
   body: "This is a blog post about building AI features with Ruby on Rails. It covers RubyLLM, Groq, and agentic systems."
   published_at: 2026-02-01 12:00:00
   description: "A guide to building AI features with Ruby on Rails using RubyLLM, Groq, and agentic systems."
+  # A set card, so rendering the post doesn't draw one with libvips as a side effect.
+  og_image_url: https://hencf.org/og/fixture.png
 
 unpublished_post:
   title: Draft Post
