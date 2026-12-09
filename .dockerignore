@@ -4,6 +4,9 @@
 /.git/
 /.gitignore
 
+# Agent tooling (Claude Code skills, agents, hooks): never used in production.
+/.claude/
+
 # Ignore bundler config.
 /.bundle
 
