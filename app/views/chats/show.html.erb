@@ -1,57 +1,47 @@
 <% content_for(:title, "Chat — Henrique Cardoso de Faria") %>
 <% content_for(:description, "Chat with an AI assistant to learn about Henrique's experience, skills, and services.") %>
 
-<%= render "shared/nav", active: :chat, home: false %>
+<%= render layout: "shared/masthead", locals: { active: :chat } do %>
+  <h1 class="chat-heading">Chat with an AI assistant</h1>
+  <p class="mast-lede">Ask about Henrique's experience, skills, services, or blog posts.</p>
+<% end %>
 
-<main class="chat-page" data-controller="chat">
-  <section class="chat-hero">
-    <div class="container">
-      <h1 class="chat-heading">Chat with an AI assistant</h1>
-      <p class="chat-intro">
-        Ask about Henrique's experience, skills, services, or blog posts.
-      </p>
-    </div>
-  </section>
+<%= turbo_stream_from "chat_#{@chat.id}" %>
 
-  <%= turbo_stream_from "chat_#{@chat.id}" %>
+<main class="grid page chat-page" data-controller="chat">
+  <aside class="page-margin">
+    <p class="margin-note">
+      Answers come from an AI model reading this site, and may not always be accurate. For anything
+      important, <a href="mailto:elo.henrique@gmail.com">email Henrique directly</a>.
+    </p>
+    <p class="margin-note">
+      The agent is <a href="https://github.com/henriquecf/site" rel="noopener">open source</a>.
+    </p>
+  </aside>
 
-  <div class="container">
-    <div class="chat-container">
-      <div id="messages" class="chat-messages" data-chat-target="messages">
-        <% @chat.messages.each do |message| %>
-          <%= render message %>
-        <% end %>
-      </div>
-
-      <% if @new_chat %>
-        <div id="suggestions" class="chat-suggestions" data-chat-target="suggestions">
-          <button class="chat-suggestion" data-action="click->chat#suggest" data-chat-query-param="What does Henrique specialize in?">What does Henrique specialize in?</button>
-          <button class="chat-suggestion" data-action="click->chat#suggest" data-chat-query-param="Tell me about the AI work at BSPK">Tell me about the AI work at BSPK</button>
-          <button class="chat-suggestion" data-action="click->chat#suggest" data-chat-query-param="What consulting services are available?">What consulting services are available?</button>
-          <button class="chat-suggestion" data-action="click->chat#suggest" data-chat-query-param="Has Henrique written any blog posts?">Has Henrique written any blog posts?</button>
-        </div>
+  <div class="page-main chat-container">
+    <div id="messages" class="chat-messages" data-chat-target="messages">
+      <% @chat.messages.each do |message| %>
+        <%= render message %>
       <% end %>
+    </div>
 
-      <div class="chat-input-area">
-        <% unless @new_chat %>
-          <div class="chat-actions">
-            <%= button_to "New chat", chat_path, method: :delete, class: "chat-clear-btn" %>
-          </div>
+    <% if @new_chat %>
+      <div id="suggestions" class="chat-suggestions" data-chat-target="suggestions">
+        <p class="label">Try asking</p>
+        <% [ "What does Henrique specialize in?", "Tell me about the AI work at BSPK", "What consulting services are available?", "Has Henrique written any blog posts?" ].each do |question| %>
+          <button type="button" class="chat-suggestion" data-action="click->chat#suggest" data-chat-query-param="<%= question %>"><%= question %></button>
         <% end %>
-        <%= render "messages/form", chat: @chat, message: @message %>
       </div>
+    <% end %>
 
-      <p class="chat-disclaimer">
-        AI-generated responses may not always be accurate. For important inquiries,
-        <a href="mailto:elo.henrique@gmail.com">email Henrique directly</a>.
-        This chat agent is <a href="https://github.com/henriquecf/site" target="_blank" rel="noopener">open source</a>.
-      </p>
+    <div class="chat-input-area">
+      <%= render "messages/form", chat: @chat, message: @message %>
+      <% unless @new_chat %>
+        <%= button_to "Start a new chat", chat_path, method: :delete, class: "chat-clear-btn", form_class: "chat-actions" %>
+      <% end %>
     </div>
   </div>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <p>Henrique Cardoso de Faria &middot; <%= Date.current.year %></p>
-  </div>
-</footer>
+<%= render "shared/footer" %>

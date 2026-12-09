@@ -53,202 +53,163 @@
 </script>
 <% end %>
 
-<%= render "shared/nav", active: :home, home: true %>
+<% identity = Profile.identity %>
+<% margin = capture do %>
+  <img src="<%= identity.photo %>" alt="" class="portrait" width="160" height="160">
+<% end %>
+<%= render layout: "shared/masthead", locals: { active: :home, margin: margin } do %>
+  <h1><%= identity.name %></h1>
+  <p class="mast-lede"><%= identity.tagline %></p>
+  <p class="dateline"><span class="nowrap"><%= identity.title %></span><span class="dot" aria-hidden="true">·</span><wbr><span class="nowrap"><%= identity.location %></span></p>
+<% end %>
 
 <main>
-  <%# ── Hero / About ── %>
-  <section id="about" class="section hero">
-    <div class="container">
-      <div class="hero-top">
-        <div class="hero-text">
-          <p class="hero-greeting">Hey, I'm</p>
-          <h1 class="hero-name">Henrique Cardoso de Faria</h1>
-          <p class="hero-tagline">I'm an agentic engineer. I orchestrate AI agents to ship production software.</p>
-        </div>
-        <img src="https://github.com/henriquecf.png" alt="Henrique Cardoso de Faria" class="hero-photo">
-      </div>
-
-      <div class="hero-intro">
-        <p>
-          I've been shipping software since 2011, but the last several months have been a different
-          kind of engineering. I plan, review, course-correct, and ship — agents do the typing.
-          I'm doing this every day at <strong>BSPK</strong>, where I lead the AI work for a
-          unified clienteling platform used by top-tier luxury retail brands.
-        </p>
-        <p>
-          Most recently I led a zero-downtime migration of our entire stack off Heroku — Postgres
-          to PlanetScale, Redis to Upstash, Elasticsearch to Elastic Cloud, all on AWS via Kamal
-          and Terraform. Mostly solo, ~2.5 months end to end, infrastructure cost down by more
-          than 60%.
-        </p>
-        <p>
-          I work from Viana do Castelo, Portugal, where I helped bring
-          <a href="https://2025.euruko.org" target="_blank" rel="noopener">Euruko 2025</a> to my hometown.
-          When I'm not directing agents for work, I'm directing them on side projects,
-          contributing to open source, or <a href="/blog">writing about what I learn</a>.
-        </p>
-      </div>
-
-      <div class="hero-links">
-        <a href="/chat" class="hero-link">Chat with AI</a>
-        <a href="/resume" class="hero-link">Resume</a>
-        <a href="mailto:elo.henrique@gmail.com" class="hero-link">Email</a>
-        <a href="https://github.com/henriquecf" class="hero-link" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/henriquecardosodefaria" class="hero-link" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+  <section id="about" class="grid page">
+    <h2 class="page-margin margin-title">About</h2>
+    <div class="page-main prose">
+      <p class="standfirst">
+        I've been shipping software since 2011, but the last several months have been a different
+        kind of engineering. I plan, review, course-correct and ship. Agents do the typing.
+      </p>
+      <p>
+        I do this every day at <strong>BSPK</strong>, where I lead the AI work for a unified
+        clienteling platform used by top-tier luxury retail brands. Most recently I also led a
+        zero-downtime migration of our entire stack off Heroku: Postgres to PlanetScale, Redis to
+        Upstash, Elasticsearch to Elastic Cloud, all on AWS via Kamal and Terraform. Mostly solo,
+        about two and a half months end to end, and infrastructure cost down by more than 60%.
+      </p>
+      <p>
+        I work from Viana do Castelo, Portugal, where I helped bring
+        <a href="https://2025.euruko.org" rel="noopener">Euruko 2025</a> to my hometown.
+        When I'm not directing agents for work, I'm directing them on side projects,
+        contributing to open source, or <a href="/blog">writing about what I learn</a>.
+      </p>
+      <p class="links">
+        <a href="/blog">Read the blog</a>
+        <a href="/resume">Resume</a>
+        <a href="/chat">Ask the site's AI</a>
+        <a href="mailto:<%= identity.email %>">Email</a>
+      </p>
     </div>
   </section>
 
-  <%# ── What I'm Building ── %>
-  <section id="work" class="section">
-    <div class="container">
-      <h2 class="section-title">What I'm Building</h2>
-
-      <div class="current-work">
-        <p>
-          At <strong>BSPK</strong>, I'm the primary backend engineer behind the AI layer and the
-          recent infrastructure rebuild. The work I'm most proud of right now:
-        </p>
-
-        <div class="highlights">
-          <div class="highlight-card">
-            <h4>An Agent the Whole Team Uses</h4>
-            <p>
-              Label a Linear issue and BSPK Agent picks it up: it talks with the requester in the
-              issue, builds the change with a live preview, and opens a pull request. Every commit
-              gets a fresh-context review, and only an engineer's approval can merge it. Scheduled
-              loops keep dependencies patched and walk PRs through to production.
-            </p>
-          </div>
-
-          <div class="highlight-card">
-            <h4>Heroku → AWS, Zero Downtime</h4>
-            <p>
-              Migrated the full stack off Heroku in ~2.5 months, mostly solo. Postgres to
-              PlanetScale, Redis to Upstash, Elasticsearch to Elastic Cloud, plus an Elixir
-              service off Gigalixir. Kamal on EC2, Terraform, Tailscale, Route 53 weighted DNS
-              for cutover. Cost down 60%+.
-            </p>
-          </div>
-
-          <div class="highlight-card">
-            <h4>AI Inside the Product</h4>
-            <p>
-              A customer-facing MCP server lets admins connect Claude or ChatGPT to their account,
-              with BSPK as its own OAuth 2.1 authorization server. An in-app admin agent uses the
-              same tools, and its changes wait for the admin's approval.
-            </p>
-          </div>
-
-          <div class="highlight-card">
-            <h4>Natural Language Search</h4>
-            <p>
-              LLMs translate plain English into Elasticsearch queries, letting sales associates
-              search their client book conversationally — "show me clients who bought handbags
-              last month and haven't been contacted."
-            </p>
-          </div>
-        </div>
-
-        <p class="work-context">
-          Previously at BSPK I built a behavioral analytics pipeline from scratch — event capture
-          across hundreds of endpoints, session materialization, sales-outcome correlation — and
-          owned the Shopify webhook pipeline end-to-end. Before BSPK I spent years across
-          startups doing payment systems, IoT data pipelines, political organizing tools, and
-          real-time PubSub architectures, mostly in <strong>Ruby on Rails</strong> and
-          <strong>Elixir/Phoenix</strong>.
-        </p>
+  <section id="work" class="grid page">
+    <h2 class="page-margin margin-title">What I'm building</h2>
+    <div class="page-main">
+      <p class="section-lede">
+        At <strong>BSPK</strong> I'm the primary backend engineer behind the AI layer and the
+        infrastructure rebuild. The work I'm proudest of right now:
+      </p>
+      <div class="works">
+        <article class="work">
+          <h3>An agent the whole team uses</h3>
+          <p>
+            Label a Linear issue and BSPK Agent picks it up: it talks with the requester in the
+            issue, builds the change with a live preview, and opens a pull request. Every commit
+            gets a fresh-context review, and only an engineer's approval can merge it. Scheduled
+            loops keep dependencies patched and walk PRs through to production.
+          </p>
+        </article>
+        <article class="work">
+          <h3>AI inside the product</h3>
+          <p>
+            A customer-facing MCP server lets admins connect Claude or ChatGPT to their account,
+            with BSPK as its own OAuth 2.1 authorization server. An in-app admin agent uses the
+            same tools, and its changes wait for the admin's approval.
+          </p>
+        </article>
+        <article class="work">
+          <h3>Heroku to AWS, zero downtime</h3>
+          <p>
+            The full stack off Heroku in about two and a half months, mostly solo. Postgres to
+            PlanetScale, Redis to Upstash, Elasticsearch to Elastic Cloud, plus an Elixir service
+            off Gigalixir. Kamal on EC2, Terraform, Tailscale, and Route 53 weighted DNS for the
+            cutover. Cost down 60%+.
+          </p>
+        </article>
+        <article class="work">
+          <h3>Natural language search</h3>
+          <p>
+            LLMs turn plain English into Elasticsearch queries, so sales associates search their
+            client book conversationally: “show me clients who bought handbags last month and
+            haven't been contacted.”
+          </p>
+        </article>
       </div>
+      <p class="section-after">
+        Before that at BSPK I built a behavioral analytics pipeline from scratch and owned the
+        Shopify webhook pipeline end to end. Before BSPK I spent years across startups on payment
+        systems, IoT data pipelines, organizing tools and real-time PubSub, mostly in
+        <strong>Ruby on Rails</strong> and <strong>Elixir/Phoenix</strong>.
+      </p>
     </div>
   </section>
 
-  <%# ── Writing ── %>
-  <section id="writing" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Writing</h2>
-
-      <div class="writing-list">
+  <section id="writing" class="grid page">
+    <h2 class="page-margin margin-title">Writing</h2>
+    <div class="page-main">
+      <div class="entries entries-compact">
         <% @recent_posts.each do |post| %>
-          <a href="/blog/<%= post.slug %>" class="writing-item">
-            <span class="writing-date"><%= post.published_at.strftime("%b %Y") %></span>
-            <span class="writing-title"><%= post.title %></span>
-          </a>
-        <% end %>
-      </div>
-
-      <a href="/blog" class="writing-more">All posts</a>
-    </div>
-  </section>
-
-  <%# ── Projects ── %>
-  <section id="projects" class="section">
-    <div class="container">
-      <h2 class="section-title">Projects</h2>
-
-      <div class="projects-grid">
-        <% Profile.projects.each do |project| %>
-          <article class="project">
-            <h3><%= project[:name] %></h3>
-            <p class="project-lang"><%= project[:tech] %></p>
-            <p><%= project[:description] %></p>
-            <% if project[:url].to_s.start_with?("http") %>
-              <a href="<%= project[:url] %>" class="project-link" target="_blank" rel="noopener">
-                <%= project[:url].sub(%r{^https?://}, "") %>
-              </a>
-            <% end %>
+          <article class="entry">
+            <p class="entry-n"><abbr title="Number">Nº</abbr> <%= post.number %></p>
+            <div class="entry-body">
+              <h3 class="entry-title"><a href="<%= post_path(slug: post.slug) %>"><%= post.title %></a></h3>
+              <time class="post-date" datetime="<%= post.published_at.iso8601 %>"><%= post.published_at.strftime("%B %Y") %></time>
+            </div>
           </article>
         <% end %>
-
-        <article class="project">
-          <h3>Euruko 2025</h3>
-          <p class="project-lang">Community Organizer · Viana do Castelo</p>
-          <p>
-            Helped bring Europe's longest-running Ruby conference to my hometown, after the
-            community vote at Euruko 2024 in Sarajevo.
-          </p>
-          <a href="https://2025.euruko.org" class="project-link" target="_blank" rel="noopener">2025.euruko.org</a>
-        </article>
-
-        <article class="project">
-          <h3>Open Source</h3>
-          <p class="project-lang">Ruby · Elixir</p>
-          <p>
-            Contributor to ja_serializer, ruby-conferences.github.io, euruko.org, and other
-            community projects.
-          </p>
-          <a href="https://github.com/henriquecf" class="project-link" target="_blank" rel="noopener">View all on GitHub</a>
-        </article>
       </div>
+      <p class="links"><a href="/blog">Every post</a><a href="<%= blog_feed_path %>">RSS</a></p>
     </div>
   </section>
 
-  <%# ── Contact ── %>
-  <section id="contact" class="section">
-    <div class="container contact-container">
-      <h2 class="section-title">Get in touch</h2>
-      <p class="contact-text">
-        Always happy to chat about interesting projects, Ruby, AI, or anything in between.
+  <section id="projects" class="grid page">
+    <h2 class="page-margin margin-title">Projects</h2>
+    <div class="page-main">
+      <dl class="rows">
+        <% Profile.projects.each do |project| %>
+          <div class="row">
+            <dt>
+              <span class="row-name"><%= project[:name] %></span>
+              <span class="row-meta"><%= project[:tech] %></span>
+            </dt>
+            <dd>
+              <%= project[:description] %>
+              <% if project[:url].to_s.start_with?("http") %>
+                <a href="<%= project[:url] %>" class="row-link" rel="noopener"><%= project[:url].sub(%r{^https?://}, "") %></a>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+        <% Profile.community.each do |item| %>
+          <div class="row">
+            <dt>
+              <span class="row-name"><%= item[:name] %></span>
+              <span class="row-meta"><%= item[:role] %></span>
+            </dt>
+            <dd>
+              <%= item[:summary] %>
+              <% if item[:url].to_s.start_with?("http") %>
+                <a href="<%= item[:url] %>" class="row-link" rel="noopener"><%= item[:url].sub(%r{^https?://}, "") %></a>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="grid page">
+    <h2 class="page-margin margin-title">Get in touch</h2>
+    <div class="page-main prose">
+      <p>Always happy to talk about interesting projects, Ruby, AI, or anything in between.</p>
+      <p class="contact">
+        <a href="mailto:<%= identity.email %>"><%= identity.email %></a>
+        <a href="<%= identity.github %>" rel="noopener">GitHub</a>
+        <a href="<%= identity.linkedin %>" rel="noopener">LinkedIn</a>
       </p>
-      <div class="contact-links">
-        <a href="mailto:elo.henrique@gmail.com" class="contact-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          elo.henrique@gmail.com
-        </a>
-        <a href="https://github.com/henriquecf" class="contact-link" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          henriquecf
-        </a>
-        <a href="https://www.linkedin.com/in/henriquecardosodefaria" class="contact-link" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          LinkedIn
-        </a>
-      </div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <p>Henrique Cardoso de Faria · <%= Date.current.year %></p>
-  </div>
-</footer>
+<%= render "shared/footer" %>

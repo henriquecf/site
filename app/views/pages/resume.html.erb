@@ -1,35 +1,31 @@
 <% identity = @profile.identity %>
 <% content_for(:title, "#{identity.name} — Resume") %>
-<% content_for(:description, "Resume of #{identity.name}, agentic engineer and senior software engineer.") %>
+<% content_for(:description, "Resume of #{identity.name}, #{identity.title}.") %>
 
-<%= render "shared/nav", active: :resume, home: false %>
+<% margin = capture do %>
+  <button type="button" class="button-on-red resume-print" onclick="window.print()">Print or save PDF</button>
+<% end %>
+<%= render layout: "shared/masthead", locals: { active: :resume, margin: margin } do %>
+  <h1 class="resume-name"><%= identity.name %></h1>
+  <p class="resume-title mast-lede"><%= identity.title %></p>
+  <p class="resume-meta dateline">
+    <%= identity.location %>
+    · <a href="mailto:<%= identity.email %>"><%= identity.email %></a>
+    · <a href="<%= identity.website %>"><%= identity.website.sub(%r{^https?://}, "") %></a>
+    · <a href="<%= identity.github %>">GitHub</a>
+    · <a href="<%= identity.linkedin %>">LinkedIn</a>
+  </p>
+<% end %>
 
 <main class="resume">
-  <article class="resume-page container">
-    <header class="resume-header">
-      <div class="resume-header-text">
-        <h1 class="resume-name"><%= identity.name %></h1>
-        <p class="resume-title"><%= identity.title %></p>
-        <p class="resume-meta">
-          <%= identity.location %>
-          · <a href="mailto:<%= identity.email %>"><%= identity.email %></a>
-          · <a href="<%= identity.website %>"><%= identity.website.sub(%r{^https?://}, "") %></a>
-          · <a href="<%= identity.github %>">GitHub</a>
-          · <a href="<%= identity.linkedin %>">LinkedIn</a>
-        </p>
-      </div>
-      <div class="resume-print">
-        <button type="button" class="hero-link" onclick="window.print()">Print / Save PDF</button>
-      </div>
-    </header>
-
-    <section class="resume-section">
-      <h2>Summary</h2>
+  <article class="resume-page">
+    <section class="resume-section grid page">
+      <h2 class="page-margin margin-title">Summary</h2>
       <p><%= @profile.summary %></p>
     </section>
 
-    <section class="resume-section">
-      <h2>Experience</h2>
+    <section class="resume-section grid page">
+      <h2 class="page-margin margin-title">Experience</h2>
       <% @profile.experience.each do |job| %>
         <div class="resume-entry">
           <div class="resume-entry-head">
@@ -53,8 +49,8 @@
       <% end %>
     </section>
 
-    <section class="resume-section">
-      <h2>Selected Projects</h2>
+    <section class="resume-section grid page">
+      <h2 class="page-margin margin-title">Selected Projects</h2>
       <% @profile.projects.each do |project| %>
         <div class="resume-entry resume-entry-compact">
           <div class="resume-entry-head">
@@ -71,8 +67,8 @@
       <% end %>
     </section>
 
-    <section class="resume-section">
-      <h2>Writing</h2>
+    <section class="resume-section grid page">
+      <h2 class="page-margin margin-title">Writing</h2>
       <p class="resume-entry-summary">
         <%= @profile.writing.description.to_s.strip %>
         <strong><%= @profile.writing.cadence %></strong> at
@@ -98,8 +94,8 @@
       <% end %>
     </section>
 
-    <section class="resume-section">
-      <h2>Skills</h2>
+    <section class="resume-section grid page">
+      <h2 class="page-margin margin-title">Skills</h2>
       <dl class="resume-skills">
         <% @profile.skills.each do |group, items| %>
           <div class="resume-skill-row">
@@ -110,50 +106,48 @@
       </dl>
     </section>
 
-    <section class="resume-section resume-side-by-side">
-      <div>
-        <h2>Community</h2>
-        <% @profile.community.each do |item| %>
-          <div class="resume-entry resume-entry-compact">
-            <div class="resume-entry-head">
-              <h3><%= item[:name] %></h3>
-              <span class="resume-entry-dates"><%= item[:role] %></span>
-            </div>
-            <p><%= item[:summary] %></p>
+    <section class="resume-section grid page">
+      <h2 class="page-margin margin-title">Community</h2>
+      <% @profile.community.each do |item| %>
+        <div class="resume-entry resume-entry-compact">
+          <div class="resume-entry-head">
+            <h3><%= item[:name] %></h3>
+            <span class="resume-entry-dates"><%= item[:role] %></span>
           </div>
-        <% end %>
-      </div>
-
-      <div>
-        <h2>Education</h2>
-        <% @profile.education.each do |edu| %>
-          <div class="resume-entry resume-entry-compact">
-            <div class="resume-entry-head">
-              <h3><%= edu[:institution] %></h3>
-              <span class="resume-entry-dates"><%= edu[:location] %></span>
-            </div>
-            <p><%= edu[:degree] %></p>
-          </div>
-        <% end %>
-
-        <h2 class="resume-section-second">Languages</h2>
-        <ul class="resume-languages">
-          <% @profile.languages.each do |lang| %>
-            <li><strong><%= lang[:name] %></strong> — <%= lang[:level] %></li>
-          <% end %>
-        </ul>
-      </div>
+          <p><%= item[:summary] %></p>
+        </div>
+      <% end %>
     </section>
 
-    <p class="resume-source">
-      Generated from <a href="https://hencf.org/resume">hencf.org/resume</a> on <%= Date.current.strftime("%B %-d, %Y") %>.
-      The live version always reflects the latest experience, projects, and writing.
-    </p>
+    <section class="resume-section grid page">
+      <h2 class="page-margin margin-title">Education</h2>
+      <% @profile.education.each do |edu| %>
+        <div class="resume-entry resume-entry-compact">
+          <div class="resume-entry-head">
+            <h3><%= edu[:institution] %></h3>
+            <span class="resume-entry-dates"><%= edu[:location] %></span>
+          </div>
+          <p><%= edu[:degree] %></p>
+        </div>
+      <% end %>
+    </section>
+
+    <section class="resume-section grid page">
+      <h2 class="page-margin margin-title">Languages</h2>
+      <ul class="resume-languages">
+        <% @profile.languages.each do |lang| %>
+          <li><strong><%= lang[:name] %></strong> <%= lang[:level] %></li>
+        <% end %>
+      </ul>
+    </section>
+
+    <div class="grid page">
+      <p class="resume-source">
+        Generated from <a href="https://hencf.org/resume">hencf.org/resume</a> on <%= Date.current.strftime("%B %-d, %Y") %>.
+        The live version always reflects the latest experience, projects, and writing.
+      </p>
+    </div>
   </article>
 </main>
 
-<footer class="footer no-print">
-  <div class="container">
-    <p>Henrique Cardoso de Faria · <%= Date.current.year %></p>
-  </div>
-</footer>
+<%= render "shared/footer", print: false %>

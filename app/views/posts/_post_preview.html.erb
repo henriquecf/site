@@ -1,0 +1,8 @@
+<article class="entry">
+  <p class="entry-n"><abbr title="Number">Nº</abbr> <%= post.number %></p>
+  <div class="entry-body">
+    <h2 class="entry-title"><a href="<%= post_path(slug: post.slug) %>" data-turbo-frame="_top"><%= post.title %></a></h2>
+    <time class="post-date" datetime="<%= post.published_at.iso8601 %>"><%= post.published_at.strftime("%-d %B %Y") %></time>
+    <p class="entry-excerpt"><%= post.description_or_fallback %></p>
+  </div>
+</article>

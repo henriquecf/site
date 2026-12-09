@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <% page_title = content_for(:title) || "Henrique Cardoso de Faria" %>
-    <% page_description = content_for(:description).presence || "Principal Engineer specializing in Ruby on Rails, Elixir, and AI. Based in Viana do Castelo, Portugal." %>
+    <% page_description = content_for(:description).presence || "Henrique Cardoso de Faria, principal engineer building agent systems: AI agents that ship production software, and the loops and guardrails around them. Ruby on Rails, Elixir and AI, from Viana do Castelo, Portugal." %>
     <% page_url = content_for(:url).presence || request.original_url %>
 
     <title><%= page_title %></title>
@@ -40,9 +40,20 @@
 
     <%= yield :head %>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+    <%# Self-hosted (OFL) so no visitor's browser calls a font CDN. %>
+    <link rel="preload" href="<%= asset_path("literata.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("gloock-regular.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#A3121D">
+    <%# The running head is stitched across once per visit, not on every Turbo page. %>
+    <script>
+      try {
+        if (!sessionStorage.getItem("stitched")) {
+          sessionStorage.setItem("stitched", "1")
+          document.documentElement.classList.add("stitch")
+          setTimeout(() => document.documentElement.classList.remove("stitch"), 1200)
+        }
+      } catch (e) {}
+    </script>
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">

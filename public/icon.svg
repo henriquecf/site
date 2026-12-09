@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="108" fill="#5B7F6E"/>
-  <text x="256" y="320" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="210" font-weight="700" fill="white" text-anchor="middle" letter-spacing="-12">HF</text>
+  <!-- hencf.org mark: "hf" on red wool, with a gold thread underneath. -->
+  <rect width="512" height="512" rx="108" fill="#A3121D"/>
+  <text x="256" y="318" font-family="'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="236" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="-8">hf</text>
+  <rect x="148" y="372" width="216" height="14" rx="7" fill="#C69A2C"/>
 </svg>

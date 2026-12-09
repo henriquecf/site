@@ -5,7 +5,7 @@ class PostsController < ApplicationController
 
   def index
     @all_posts = Post.published
-    @posts = @all_posts
+    @posts = Post.numbered
     @posts = @posts.search(params[:q]) if params[:q].present?
 
     @page = [ (params[:page] || 1).to_i, 1 ].max
@@ -22,7 +22,8 @@ class PostsController < ApplicationController
 
   def show
     @post = Post.published.find_by!(slug: params[:slug])
-    fresh_when @post
+    # The page also shows the posts either side, so a new one stales it.
+    fresh_when [ @post, @post.older, @post.newer ].compact
   end
 
   # Unlisted draft preview: anyone with the signed link can read the post

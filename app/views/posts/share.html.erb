@@ -4,45 +4,27 @@
 <meta name="robots" content="noindex">
 <% end %>
 
-<%= render "shared/nav", active: :blog, home: false %>
+<%= render layout: "shared/masthead", locals: { active: :blog, current: "true" } do %>
+  <h1 class="share-heading">Share</h1>
+  <p class="mast-lede share-post-title"><%= @post.title %></p>
+<% end %>
 
-<main>
-  <section class="section">
-    <div class="container">
-      <header class="share-header">
-        <h1 class="share-heading">Share</h1>
-        <p class="share-post-title"><%= @post.title %></p>
-      </header>
-
-      <% if @post.linkedin_body.present? %>
-        <div class="share-card" data-controller="clipboard">
-          <div class="share-card-header">
-            <h2 class="share-card-platform">LinkedIn</h2>
-            <button class="share-btn" data-clipboard-target="button" data-action="click->clipboard#copy">Copy</button>
-          </div>
-          <div class="share-card-body" data-clipboard-target="source"><%= @post.linkedin_body %></div>
+<main class="grid page">
+  <aside class="page-margin">
+    <p class="margin-note"><a href="<%= post_path(@post.slug) %>">Back to the post</a></p>
+  </aside>
+  <div class="page-main">
+    <% { "LinkedIn" => @post.linkedin_body, "X" => @post.x_body }.each do |platform, body| %>
+      <% next if body.blank? %>
+      <section class="share-card" data-controller="clipboard">
+        <div class="share-card-header">
+          <h2 class="share-card-platform"><%= platform %></h2>
+          <button type="button" class="share-btn" data-clipboard-target="button" data-action="click->clipboard#copy">Copy</button>
         </div>
-      <% end %>
-
-      <% if @post.x_body.present? %>
-        <div class="share-card" data-controller="clipboard">
-          <div class="share-card-header">
-            <h2 class="share-card-platform">X</h2>
-            <button class="share-btn" data-clipboard-target="button" data-action="click->clipboard#copy">Copy</button>
-          </div>
-          <div class="share-card-body" data-clipboard-target="source"><%= @post.x_body %></div>
-        </div>
-      <% end %>
-
-      <footer class="post-footer">
-        <a href="<%= post_path(@post.slug) %>">&larr; Back to post</a>
-      </footer>
-    </div>
-  </section>
+        <div class="share-card-body" data-clipboard-target="source"><%= body %></div>
+      </section>
+    <% end %>
+  </div>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <p>Henrique Cardoso de Faria &middot; <%= Date.current.year %></p>
-  </div>
-</footer>
+<%= render "shared/footer" %>

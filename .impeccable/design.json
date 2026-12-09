@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T17:44:52+00:00",
+  "title": "Design System: hencf.org",
+  "extensions": {
+    "colorMeta": {
+      "wool": {
+        "role": "primary",
+        "displayName": "Lavradeira Red Wool",
+        "canonical": "#A3121D",
+        "oklch": "oklch(45.8% 0.176 25.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.048 25.2)",
+          "oklch(26.4% 0.084 25.2)",
+          "oklch(37.9% 0.121 25.2)",
+          "oklch(49.3% 0.157 25.2)",
+          "oklch(60.7% 0.157 25.2)",
+          "oklch(72.1% 0.121 25.2)",
+          "oklch(83.6% 0.084 25.2)",
+          "oklch(95.0% 0.048 25.2)"
+        ]
+      },
+      "wool-deep": {
+        "role": "primary",
+        "displayName": "Shadowed Wool",
+        "canonical": "#7E0D16",
+        "oklch": "oklch(38.1% 0.145 24.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.039 24.7)",
+          "oklch(26.4% 0.069 24.7)",
+          "oklch(37.9% 0.100 24.7)",
+          "oklch(49.3% 0.130 24.7)",
+          "oklch(60.7% 0.130 24.7)",
+          "oklch(72.1% 0.100 24.7)",
+          "oklch(83.6% 0.069 24.7)",
+          "oklch(95.0% 0.039 24.7)"
+        ]
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Black Wool",
+        "canonical": "#161212",
+        "oklch": "oklch(18.7% 0.007 17.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 17.8)",
+          "oklch(26.4% 0.003 17.8)",
+          "oklch(37.9% 0.005 17.8)",
+          "oklch(49.3% 0.006 17.8)",
+          "oklch(60.7% 0.006 17.8)",
+          "oklch(72.1% 0.005 17.8)",
+          "oklch(83.6% 0.003 17.8)",
+          "oklch(95.0% 0.002 17.8)"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Filigree Gold",
+        "canonical": "#C69A2C",
+        "oklch": "oklch(70.9% 0.131 85.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.036 85.5)",
+          "oklch(26.4% 0.063 85.5)",
+          "oklch(37.9% 0.090 85.5)",
+          "oklch(49.3% 0.118 85.5)",
+          "oklch(60.7% 0.118 85.5)",
+          "oklch(72.1% 0.090 85.5)",
+          "oklch(83.6% 0.063 85.5)",
+          "oklch(95.0% 0.036 85.5)"
+        ]
+      },
+      "gold-light": {
+        "role": "secondary",
+        "displayName": "Gold Thread on Red",
+        "canonical": "#E9C46A",
+        "oklch": "oklch(83.4% 0.117 87.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 87.4)",
+          "oklch(26.4% 0.056 87.4)",
+          "oklch(37.9% 0.081 87.4)",
+          "oklch(49.3% 0.105 87.4)",
+          "oklch(60.7% 0.105 87.4)",
+          "oklch(72.1% 0.081 87.4)",
+          "oklch(83.6% 0.056 87.4)",
+          "oklch(95.0% 0.032 87.4)"
+        ]
+      },
+      "gold-ink": {
+        "role": "secondary",
+        "displayName": "Gold Ink",
+        "canonical": "#8A6512",
+        "oklch": "oklch(53.1% 0.103 81.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 81.6)",
+          "oklch(26.4% 0.050 81.6)",
+          "oklch(37.9% 0.071 81.6)",
+          "oklch(49.3% 0.093 81.6)",
+          "oklch(60.7% 0.093 81.6)",
+          "oklch(72.1% 0.071 81.6)",
+          "oklch(83.6% 0.050 81.6)",
+          "oklch(95.0% 0.028 81.6)"
+        ]
+      },
+      "on-red": {
+        "role": "neutral",
+        "displayName": "On Red",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "on-red-soft": {
+        "role": "neutral",
+        "displayName": "Soft On Red",
+        "canonical": "#F5DCDC",
+        "oklch": "oklch(91.5% 0.028 17.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 17.7)",
+          "oklch(26.4% 0.013 17.7)",
+          "oklch(37.9% 0.019 17.7)",
+          "oklch(49.3% 0.025 17.7)",
+          "oklch(60.7% 0.025 17.7)",
+          "oklch(72.1% 0.019 17.7)",
+          "oklch(83.6% 0.013 17.7)",
+          "oklch(95.0% 0.008 17.7)"
+        ]
+      },
+      "on-black-soft": {
+        "role": "neutral",
+        "displayName": "Ash on Black",
+        "canonical": "#D8CFCF",
+        "oklch": "oklch(86.2% 0.010 17.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 17.4)",
+          "oklch(26.4% 0.005 17.4)",
+          "oklch(37.9% 0.007 17.4)",
+          "oklch(49.3% 0.009 17.4)",
+          "oklch(60.7% 0.009 17.4)",
+          "oklch(72.1% 0.007 17.4)",
+          "oklch(83.6% 0.005 17.4)",
+          "oklch(95.0% 0.003 17.4)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "White Paper",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1A1515",
+        "oklch": "oklch(20.2% 0.008 17.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 17.8)",
+          "oklch(26.4% 0.004 17.8)",
+          "oklch(37.9% 0.006 17.8)",
+          "oklch(49.3% 0.007 17.8)",
+          "oklch(60.7% 0.007 17.8)",
+          "oklch(72.1% 0.006 17.8)",
+          "oklch(83.6% 0.004 17.8)",
+          "oklch(95.0% 0.002 17.8)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#5C5050",
+        "oklch": "oklch(44.3% 0.016 17.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 17.8)",
+          "oklch(26.4% 0.008 17.8)",
+          "oklch(37.9% 0.011 17.8)",
+          "oklch(49.3% 0.014 17.8)",
+          "oklch(60.7% 0.014 17.8)",
+          "oklch(72.1% 0.011 17.8)",
+          "oklch(83.6% 0.008 17.8)",
+          "oklch(95.0% 0.004 17.8)"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute",
+        "canonical": "#6E6262",
+        "oklch": "oklch(50.8% 0.015 17.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 17.7)",
+          "oklch(26.4% 0.007 17.7)",
+          "oklch(37.9% 0.011 17.7)",
+          "oklch(49.3% 0.014 17.7)",
+          "oklch(60.7% 0.014 17.7)",
+          "oklch(72.1% 0.011 17.7)",
+          "oklch(83.6% 0.007 17.7)",
+          "oklch(95.0% 0.004 17.7)"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hair",
+        "canonical": "#ECE4E4",
+        "oklch": "oklch(92.5% 0.009 17.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 17.3)",
+          "oklch(26.4% 0.004 17.3)",
+          "oklch(37.9% 0.006 17.3)",
+          "oklch(49.3% 0.008 17.3)",
+          "oklch(60.7% 0.008 17.3)",
+          "oklch(72.1% 0.006 17.3)",
+          "oklch(83.6% 0.004 17.3)",
+          "oklch(95.0% 0.002 17.3)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Blush Tint",
+        "canonical": "#FBF3F3",
+        "oklch": "oklch(97.0% 0.009 17.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 17.3)",
+          "oklch(26.4% 0.004 17.3)",
+          "oklch(37.9% 0.006 17.3)",
+          "oklch(49.3% 0.008 17.3)",
+          "oklch(60.7% 0.008 17.3)",
+          "oklch(72.1% 0.006 17.3)",
+          "oklch(83.6% 0.004 17.3)",
+          "oklch(95.0% 0.002 17.3)"
+        ]
+      },
+      "code-text": {
+        "role": "neutral",
+        "displayName": "Code Text",
+        "canonical": "#EDE6E6",
+        "oklch": "oklch(93.0% 0.008 17.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 17.3)",
+          "oklch(26.4% 0.004 17.3)",
+          "oklch(37.9% 0.005 17.3)",
+          "oklch(49.3% 0.007 17.3)",
+          "oklch(60.7% 0.007 17.3)",
+          "oklch(72.1% 0.005 17.3)",
+          "oklch(83.6% 0.004 17.3)",
+          "oklch(95.0% 0.002 17.3)"
+        ]
+      },
+      "thread-red": {
+        "role": "tertiary",
+        "displayName": "Embroidery Red Thread",
+        "canonical": "#C81E29",
+        "oklch": "oklch(53.6% 0.202 25.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.055 25.0)",
+          "oklch(26.4% 0.097 25.0)",
+          "oklch(37.9% 0.139 25.0)",
+          "oklch(49.3% 0.181 25.0)",
+          "oklch(60.7% 0.181 25.0)",
+          "oklch(72.1% 0.139 25.0)",
+          "oklch(83.6% 0.097 25.0)",
+          "oklch(95.0% 0.055 25.0)"
+        ]
+      },
+      "thread-yellow": {
+        "role": "tertiary",
+        "displayName": "Embroidery Yellow Thread",
+        "canonical": "#E8B91E",
+        "oklch": "oklch(80.5% 0.159 89.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.043 89.4)",
+          "oklch(26.4% 0.076 89.4)",
+          "oklch(37.9% 0.109 89.4)",
+          "oklch(49.3% 0.142 89.4)",
+          "oklch(60.7% 0.142 89.4)",
+          "oklch(72.1% 0.109 89.4)",
+          "oklch(83.6% 0.076 89.4)",
+          "oklch(95.0% 0.043 89.4)"
+        ]
+      },
+      "thread-green": {
+        "role": "tertiary",
+        "displayName": "Embroidery Green Thread",
+        "canonical": "#1E6B3C",
+        "oklch": "oklch(46.9% 0.106 152.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.029 152.5)",
+          "oklch(26.4% 0.051 152.5)",
+          "oklch(37.9% 0.073 152.5)",
+          "oklch(49.3% 0.095 152.5)",
+          "oklch(60.7% 0.095 152.5)",
+          "oklch(72.1% 0.073 152.5)",
+          "oklch(83.6% 0.051 152.5)",
+          "oklch(95.0% 0.029 152.5)"
+        ]
+      },
+      "thread-blue": {
+        "role": "tertiary",
+        "displayName": "Embroidery Blue Thread",
+        "canonical": "#1F3E8C",
+        "oklch": "oklch(39.0% 0.135 264.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.037 264.5)",
+          "oklch(26.4% 0.065 264.5)",
+          "oklch(37.9% 0.093 264.5)",
+          "oklch(49.3% 0.121 264.5)",
+          "oklch(60.7% 0.121 264.5)",
+          "oklch(72.1% 0.093 264.5)",
+          "oklch(83.6% 0.065 264.5)",
+          "oklch(95.0% 0.037 264.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title in the red masthead, balanced, at most 16ch."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Post number in the masthead margin; gold on red."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings inside a post, each opened by the filigree; margin titles at 1.625rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-sections, work and project names; post-list titles scale to 1.75rem."
+      },
+      "standfirst": {
+        "displayName": "Standfirst",
+        "purpose": "Italic opening line of a post and the masthead lede."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The reading column, 68ch measure; 1.0625rem under 560px."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Excerpts, descriptions, resume entries in soft ink, 64ch measure."
+      },
+      "dateline": {
+        "displayName": "Dateline",
+        "purpose": "All-small-caps date and reading time under a title, gold-light dot between."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav, buttons, link rows, metadata and tables in Hanken Grotesk."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase spaced capitals naming a control, list or table column; never a kicker."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code blocks on black wool and inline code on tint."
+      }
+    },
+    "shadows": [
+      {
+        "name": "portrait-ring",
+        "value": "0 0 0 2px var(--wool), 0 0 0 3.5px var(--gold)",
+        "purpose": "Gold wire around the home masthead portrait, separated from it by a ring of wool."
+      },
+      {
+        "name": "focus-ring-input",
+        "value": "0 0 0 1px var(--wool)",
+        "purpose": "Doubles the chat input's stroke in wool on focus."
+      },
+      {
+        "name": "focus-underline",
+        "value": "0 1.5px 0 var(--wool)",
+        "purpose": "Doubles the search field's underline in wool on focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for the running head's stitch."
+      },
+      {
+        "name": "stitch",
+        "value": "clip-path inset(0 35% 0 0) to inset(0) over 0.9s",
+        "purpose": "The one authored moment: the band under the masthead is stitched across on the first page of a visit, only without a reduced-motion preference."
+      },
+      {
+        "name": "state-change",
+        "value": "0.15s ease",
+        "purpose": "Colour, border and background changes on links, nav, buttons, chips and inputs (0.2s on the In this post list)."
+      },
+      {
+        "name": "breathe",
+        "value": "opacity 1 to 0.4, 1.6s ease-in-out infinite",
+        "purpose": "The chat's italic Thinking while a reply is on its way; reduced-motion users get it static."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "scroll-behavior: smooth; scroll-padding-top: 1.5rem",
+        "purpose": "In-page jumps from the In this post list, without a reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "899px",
+        "purpose": "max-width: the margin column stacks above the reading column; In this post folds into a disclosure."
+      },
+      {
+        "name": "small",
+        "value": "560px",
+        "purpose": "max-width: body to 1.0625rem, tighter nav, two-column rows become one column."
+      },
+      {
+        "name": "print",
+        "value": "print",
+        "purpose": "Frame hidden; masthead becomes black text over a 1.5pt wool rule; 10.5pt body for the resume PDF."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Masthead and Running Head",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Red wool header on every page: mark, nav with the current page underlined in gold, the page title, the dateline; the embroidered band beneath.",
+      "html": "<header class=\"ds-mast\"><div class=\"ds-mast-bar\"><a href=\"#\" class=\"ds-mark\">&lt;hf<span>/</span>&gt;</a><nav class=\"ds-nav\"><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Blog</a><a href=\"#\">Chat</a><a href=\"#\">Resume</a></nav></div><div class=\"ds-mast-head\"><p class=\"ds-numeral\">Nº 42</p><div><h1>The admin pages I lost to an AI agent</h1><p class=\"ds-dateline\">4 November 2026<span>·</span>6 min read</p></div></div></header><div class=\"ds-band\" aria-hidden=\"true\"></div>",
+      "css": ".ds-mast { background: var(--wool, #A3121D); color: var(--on-red, #FFFFFF); padding: 1.25rem 2rem 2rem; } .ds-mast-bar { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; } .ds-mark { font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-weight: 700; font-size: 1.0625rem; color: var(--on-red, #FFFFFF); text-decoration: none; } .ds-mark span { color: var(--gold-light, #E9C46A); } .ds-nav { display: flex; gap: 1.5rem; font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 0.9375rem; font-weight: 500; } .ds-nav a { color: var(--on-red-soft, #F5DCDC); text-decoration: none; padding-block: 0.4rem 0.3rem; border-bottom: 1.5px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; } .ds-nav a:hover { color: var(--on-red, #FFFFFF); border-bottom-color: color-mix(in srgb, var(--gold-light, #E9C46A) 50%, transparent); } .ds-nav a[aria-current=\"page\"] { color: var(--on-red, #FFFFFF); border-bottom-color: var(--gold-light, #E9C46A); } .ds-mast a:focus-visible { outline: 2px solid var(--on-red, #FFFFFF); outline-offset: 3px; border-radius: 2px; } .ds-mast-head { display: grid; grid-template-columns: 8rem 1fr; gap: 2rem; margin-top: 2rem; } .ds-numeral { font-family: var(--display, Gloock, 'Iowan Old Style', Georgia, serif); color: var(--gold, #C69A2C); font-size: 2.5rem; line-height: 1; padding-top: 0.6rem; margin: 0; } .ds-mast h1 { font-family: var(--display, Gloock, 'Iowan Old Style', Georgia, serif); font-weight: 400; font-size: 3.25rem; line-height: 1.02; letter-spacing: -0.012em; max-width: 16ch; text-wrap: balance; margin: 0; } .ds-dateline { font-family: var(--read, Literata, 'Iowan Old Style', Georgia, serif); font-variant-caps: all-small-caps; font-size: 1.1875rem; letter-spacing: 0.05em; color: var(--on-red-soft, #F5DCDC); margin: 1.125rem 0 0; } .ds-dateline span { color: var(--gold-light, #E9C46A); padding-inline: 0.5rem; } .ds-band { height: 40px; background: var(--black, #161212) url(\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2240%22 viewBox=%220 0 48 40%22%3E %3Crect width=%2248%22 height=%2240%22 fill=%22%23161212%22/%3E %3Cg transform=%22translate%280 4%29%22%3E %3Cpath d=%22M0 1H48M0 31H48%22 stroke=%22%23FFFFFF%22 stroke-width=%221%22 stroke-dasharray=%222 2%22 opacity=%22.85%22/%3E %3Cpolygon points=%2216,4.5 27.5,16 16,27.5 4.5,16%22 fill=%22%23C81E29%22 stroke=%22%23E8B91E%22 stroke-width=%221%22 stroke-dasharray=%221.6 1%22/%3E %3Cpolygon points=%2216,9.5 22.5,16 16,22.5 9.5,16%22 fill=%22%23E8B91E%22/%3E %3Cpolygon points=%2216,12.8 19.2,16 16,19.2 12.8,16%22 fill=%22%231E6B3C%22/%3E %3Crect x=%2215.2%22 y=%2215.2%22 width=%221.6%22 height=%221.6%22 fill=%22%23FFFFFF%22/%3E %3Cpath d=%22M40 9.5V22.5M33.5 16H46.5%22 stroke=%22%23FFFFFF%22 stroke-width=%224.4%22/%3E %3Cpath d=%22M40 10V22M34 16H46%22 stroke=%22%231F3E8C%22 stroke-width=%222.2%22/%3E %3Crect x=%2239%22 y=%2215%22 width=%222%22 height=%222%22 fill=%22%23E8B91E%22/%3E %3Cpolygon points=%2240,3 42.4,5.4 40,7.8 37.6,5.4%22 fill=%22%231E6B3C%22/%3E %3Cpolygon points=%2240,24.2 42.4,26.6 40,29 37.6,26.6%22 fill=%22%231E6B3C%22/%3E %3Crect x=%220%22 y=%2215.3%22 width=%221.4%22 height=%221.4%22 fill=%22%23E8B91E%22/%3E %3Crect x=%2231%22 y=%2215.3%22 width=%221.4%22 height=%221.4%22 fill=%22%23E8B91E%22/%3E %3C/g%3E %3C/svg%3E\") repeat-x 0 0 / 48px 40px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Wool pill for the one action on a page (chat Send).",
+      "html": "<button class=\"ds-btn-primary\">Send</button>",
+      "css": ".ds-btn-primary { font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 0.9375rem; font-weight: 600; color: var(--on-red, #FFFFFF); background: var(--wool, #A3121D); border: 0; border-radius: 999px; padding: 0.7rem 1.4rem; cursor: pointer; transition: background-color 0.15s ease; } .ds-btn-primary:hover { background: var(--wool-deep, #7E0D16); } .ds-btn-primary:focus-visible { outline: 2px solid var(--wool, #A3121D); outline-offset: 3px; } .ds-btn-primary:disabled { opacity: 0.55; cursor: progress; }"
+    },
+    {
+      "name": "Button on Red",
+      "kind": "button",
+      "refersTo": "button-on-red",
+      "description": "Outlined white pill for a single action set in the masthead margin (Print or save PDF).",
+      "html": "<div class=\"ds-on-red\"><button class=\"ds-btn-on-red\">Print or save PDF</button></div>",
+      "css": ".ds-on-red { background: var(--wool, #A3121D); padding: 1.5rem; } .ds-btn-on-red { font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; color: var(--on-red, #FFFFFF); background: transparent; border: 1.5px solid color-mix(in srgb, #FFFFFF 60%, transparent); border-radius: 999px; padding: 0.55rem 1.1rem; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; } .ds-btn-on-red:hover { background: var(--wool-deep, #7E0D16); border-color: var(--on-red, #FFFFFF); } .ds-btn-on-red:focus-visible { outline: 2px solid var(--on-red, #FFFFFF); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Small wool-bordered pill on white (Copy on the share page); fills wool on hover and when copied.",
+      "html": "<button class=\"ds-btn-outline\">Copy</button>",
+      "css": ".ds-btn-outline { font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 0.8125rem; font-weight: 600; color: var(--wool, #A3121D); background: var(--paper, #FFFFFF); border: 1.5px solid var(--wool, #A3121D); border-radius: 999px; padding: 0.3rem 0.95rem; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-btn-outline:hover { background: var(--wool, #A3121D); color: var(--on-red, #FFFFFF); } .ds-btn-outline:focus-visible { outline: 2px solid var(--wool, #A3121D); outline-offset: 3px; }"
+    },
+    {
+      "name": "Suggestion Chip",
+      "kind": "chip",
+      "refersTo": "chip-suggestion",
+      "description": "Hair-bordered white pill offering a ready question in the chat.",
+      "html": "<button class=\"ds-chip\">What does Henrique specialize in?</button>",
+      "css": ".ds-chip { font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 0.9375rem; color: var(--ink, #1A1515); background: var(--paper, #FFFFFF); border: 1px solid var(--hair, #ECE4E4); border-radius: 999px; padding: 0.5rem 1rem; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; } .ds-chip:hover { border-color: var(--wool, #A3121D); color: var(--wool, #A3121D); } .ds-chip:focus-visible { outline: 2px solid var(--wool, #A3121D); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chat Input",
+      "kind": "input",
+      "refersTo": "input-chat",
+      "description": "White pill in Literata with an italic placeholder; the stroke turns wool and doubles on focus.",
+      "html": "<input class=\"ds-input-chat\" type=\"text\" placeholder=\"Ask something…\" aria-label=\"Your question\">",
+      "css": ".ds-input-chat { font-family: var(--read, Literata, 'Iowan Old Style', Georgia, serif); font-size: 1.0625rem; color: var(--ink, #1A1515); background: var(--paper, #FFFFFF); border: 1.5px solid var(--ink-soft, #5C5050); border-radius: 999px; padding: 0.7rem 1.15rem; transition: border-color 0.15s ease; width: 100%; } .ds-input-chat::placeholder { color: var(--mute, #6E6262); font-style: italic; } .ds-input-chat:focus { outline: none; border-color: var(--wool, #A3121D); box-shadow: 0 0 0 1px var(--wool, #A3121D); }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "A bare underline in the margin column with a small-caps label; no box.",
+      "html": "<label class=\"ds-search\"><span class=\"ds-label\">Search posts</span><input type=\"search\" placeholder=\"Title or topic…\"></label>",
+      "css": ".ds-search { display: block; max-width: 15rem; } .ds-label { display: block; margin-bottom: 0.6rem; font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute, #6E6262); } .ds-search input { width: 100%; font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 1rem; color: var(--ink, #1A1515); background: var(--paper, #FFFFFF); border: 0; border-bottom: 1.5px solid var(--ink-soft, #5C5050); border-radius: 0; padding: 0.4rem 0; transition: border-color 0.15s ease; } .ds-search input:focus { outline: none; border-bottom-color: var(--wool, #A3121D); box-shadow: 0 1.5px 0 var(--wool, #A3121D); }"
+    },
+    {
+      "name": "Post Entry",
+      "kind": "card",
+      "refersTo": "post-entry",
+      "description": "An open list row, not a card: gold-ink number, Gloock title, small-caps date, soft-ink excerpt, closed by a hair rule.",
+      "html": "<article class=\"ds-entry\"><p class=\"ds-entry-n\">Nº 42</p><div><h2><a href=\"#\">The admin pages I lost to an AI agent</a></h2><time>4 November 2026</time><p>What an agent with too much reach taught me about guardrails.</p></div></article>",
+      "css": ".ds-entry { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); column-gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--hair, #ECE4E4); background: var(--paper, #FFFFFF); } .ds-entry-n { font-family: var(--display, Gloock, 'Iowan Old Style', Georgia, serif); font-size: 1.1875rem; line-height: 1.6; color: var(--gold-ink, #8A6512); font-variant-numeric: tabular-nums; white-space: nowrap; margin: 0; } .ds-entry h2 { font-family: var(--display, Gloock, 'Iowan Old Style', Georgia, serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; margin: 0; } .ds-entry h2 a { color: var(--ink, #1A1515); text-decoration: none; transition: color 0.15s ease; } .ds-entry h2 a:hover { color: var(--wool, #A3121D); } .ds-entry h2 a:focus-visible { outline: 2px solid var(--wool, #A3121D); outline-offset: 3px; } .ds-entry time { display: block; margin-top: 0.35rem; font-family: var(--read, Literata, 'Iowan Old Style', Georgia, serif); font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 1.0625rem; color: var(--mute, #6E6262); } .ds-entry p:last-child { margin: 0.5rem 0 0; font-family: var(--read, Literata, 'Iowan Old Style', Georgia, serif); font-size: 1rem; line-height: 1.6; color: var(--ink-soft, #5C5050); max-width: 64ch; }"
+    },
+    {
+      "name": "Filigree Section Heading",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "A post's section heading in Gloock, opened by the Viana-heart filigree with gold hairlines to both edges.",
+      "html": "<div class=\"ds-post\"><h2>What it changed</h2><p>The paragraph that follows sits on plain white paper, in Literata at 18px and 1.7.</p></div>",
+      "css": ".ds-post { background: var(--paper, #FFFFFF); color: var(--ink, #1A1515); max-width: 68ch; } .ds-post h2 { font-family: var(--display, Gloock, 'Iowan Old Style', Georgia, serif); font-weight: 400; font-size: 1.8125rem; line-height: 1.2; letter-spacing: -0.005em; margin: 0 0 0.8rem; } .ds-post h2::before { content: \"\"; display: block; height: 22px; margin-bottom: 1rem; background: url(\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2222%22 viewBox=%22270 0 120 22%22%3E %3Cg fill=%22none%22 stroke=%22%23C69A2C%22 stroke-width=%220.9%22 stroke-linecap=%22round%22%3E %3Cpath d=%22M270 10H292M368 10H390%22/%3E %3Cpath d=%22M300 10C306 10 309 6 312 6C315 6 315 9.5 312.5 9.5C311 9.5 311 8 312 7.8%22/%3E %3Cpath d=%22M300 10C306 10 309 14 312 14C315 14 315 10.5 312.5 10.5C311 10.5 311 12 312 12.2%22/%3E %3Cpath d=%22M360 10C354 10 351 6 348 6C345 6 345 9.5 347.5 9.5C349 9.5 349 8 348 7.8%22/%3E %3Cpath d=%22M360 10C354 10 351 14 348 14C345 14 345 10.5 347.5 10.5C349 10.5 349 12 348 12.2%22/%3E %3Cpath d=%22M330 18C322 12 318 8 320.5 4.2C322.5 1.5 327 2 330 6C333 2 337.5 1.5 339.5 4.2C342 8 338 12 330 18Z%22/%3E %3Cpath d=%22M330 14C325.5 10.5 323.5 8 325 6C326.3 4.4 328.5 4.8 330 7.5C331.5 4.8 333.7 4.4 335 6C336.5 8 334.5 10.5 330 14Z%22 stroke-width=%220.7%22/%3E %3C/g%3E %3Cg fill=%22%23C69A2C%22%3E %3Ccircle cx=%22296%22 cy=%2210%22 r=%221.4%22/%3E%3Ccircle cx=%22364%22 cy=%2210%22 r=%221.4%22/%3E %3Ccircle cx=%22288%22 cy=%2210%22 r=%220.9%22/%3E%3Ccircle cx=%22372%22 cy=%2210%22 r=%220.9%22/%3E %3Ccircle cx=%22330%22 cy=%2220.4%22 r=%221%22/%3E %3C/g%3E %3C/svg%3E\") center / 120px 22px no-repeat, linear-gradient(#C69A2C, #C69A2C) left center / calc(50% - 62px) 1px no-repeat, linear-gradient(#C69A2C, #C69A2C) right center / calc(50% - 62px) 1px no-repeat; } .ds-post p { font-family: var(--read, Literata, 'Iowan Old Style', Georgia, serif); font-size: 1.125rem; line-height: 1.7; margin: 0; }"
+    },
+    {
+      "name": "In This Post",
+      "kind": "nav",
+      "refersTo": "label",
+      "description": "Margin-column contents of a post: small-caps label over a gold rule, headings numbered in gold-ink Gloock, current section in ink 600.",
+      "html": "<nav class=\"ds-toc\"><p class=\"ds-toc-label\">In this post</p><ol><li><a href=\"#\"><span>1</span>Why it happened</a></li><li><a href=\"#\" aria-current=\"location\"><span>2</span>What it changed</a></li><li><a href=\"#\"><span>3</span>What I'd do again</a></li></ol></nav>",
+      "css": ".ds-toc { max-width: 15rem; padding-right: 1.75rem; border-right: 1px solid var(--hair, #ECE4E4); } .ds-toc-label { font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute, #6E6262); padding-bottom: 0.85rem; border-bottom: 1px solid var(--gold, #C69A2C); margin: 0; } .ds-toc ol { list-style: none; padding: 0.35rem 0 0; margin: 0; } .ds-toc a { display: grid; grid-template-columns: 1.85rem 1fr; padding-block: 0.5rem; font-family: var(--ui, 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif); font-size: 0.9375rem; line-height: 1.4; color: var(--ink-soft, #5C5050); text-decoration: none; transition: color 0.2s ease; } .ds-toc a:hover { color: var(--ink, #1A1515); } .ds-toc a:focus-visible { outline: 2px solid var(--wool, #A3121D); outline-offset: 3px; } .ds-toc a[aria-current=\"location\"] { color: var(--ink, #1A1515); font-weight: 600; } .ds-toc span { font-family: var(--display, Gloock, 'Iowan Old Style', Georgia, serif); font-weight: 400; font-size: 1.0625rem; line-height: 1.25; color: var(--gold-ink, #8A6512); font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Traje à Vianesa",
+    "overview": "The site wears the festival costume of Viana do Castelo, the author's hometown. The costume owns the frame and nothing else: a flat red wool masthead carries the page's name, a strip of embroidered apron on black wool runs under it as the running head, and gold filigree marks numbers, rules and section breaks. Inside that frame the reading column is plain white paper, set in a warm book serif at a comfortable measure, so a post reads without distraction once the visitor has seen whose site it is and where it comes from.\n\nDensity is low and editorial. Every page sits on the same two-column grid: a margin column for section titles, post numbers, the \"In this post\" list, search and notes, beside a single reading column. Separation comes from hairline rules and the change of material (red, black, white), never from cards, boxes or shadows. Ornament is concentrated at the frame and at section breaks; the paragraphs themselves are untouched.\n\nThe system refuses the category default for a developer blog: a centred grey-on-white column under a thin sticky nav bar, with a grid of post cards. Its frame is cloth and metal, not chrome.",
+    "keyCharacteristics": [
+      "Red wool masthead on every page, with the page title in Gloock and the current nav item underlined in gold.",
+      "An embroidered apron band on black wool as the running head, and a thinner one opening the footer.",
+      "Gold filigree (the Viana heart between fine wire scrolls) opens each post section and stands in for horizontal rules.",
+      "Posts are numbered: \"Nº 42\" in Gloock gold, in the margin beside the title and beside every list entry.",
+      "Pure white reading ground, Literata at 18px/1.7, 68ch measure.",
+      "Flat: no drop shadows anywhere; depth is a change of material."
+    ],
+    "rules": [
+      {
+        "name": "The Costume Frames, The Paper Reads Rule",
+        "body": "Red and black wool belong to the frame: masthead, running head, footer, code blocks and the reader's own chat bubbles. The reading ground is pure white (#FFFFFF), never cream, beige or tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Golds Rule",
+        "body": "Gold changes with its ground. Base gold is ornament and large numerals; gold-light is small gold on red or black; gold-ink is gold as text on white. Base gold never sets text-size type on white (2.6:1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Wool Rule",
+        "body": "The embroidery's thread colours appear only on black wool: in the apron band and, lightened, as syntax colours inside code blocks. They never touch the red masthead or the white page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Gloock names, Literata reads, Hanken Grotesk directs. A heading is never set in Hanken Grotesk and a button is never set in Gloock.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Gloock is used at 400 only. Display emphasis comes from size and placement, never from bolding.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Label Rule",
+        "body": "Small spaced capitals label a control, a list or a table column. They never sit above a heading as a kicker or category tag.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Column Rule",
+        "body": "Wayfinding lives in the margin column (numbers, section titles, the contents list, search, notes, a single masthead action), and reading lives in the reading column. Nothing is centred.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Wool Rule",
+        "body": "Surfaces lie flat. If something needs to stand apart, change its material or rule it off with hair; never lift it with a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the reading ground pure white (#FFFFFF) under every post, list and page body.",
+      "Do open every page with the red wool masthead and the embroidered running head directly beneath it.",
+      "Do number posts as \"Nº\" plus the number in Gloock: base gold on red at 2rem and up, gold-ink on white.",
+      "Do use the filigree divider to open post sections and in place of horizontal rules.",
+      "Do put wayfinding (numbers, section titles, contents, search, notes) in the margin column, and keep the reading column at 68ch (64ch for text set a size down).",
+      "Do separate list items with a 1px hair rule rather than boxes or gaps.",
+      "Do make links wool with a 1px underline at 40% opacity that goes solid on hover.",
+      "Do keep focus visible: a 2px outline offset 3px, wool on paper, white on red, gold-light on black.",
+      "Do keep the resume printable: hide the frame in print and let the masthead collapse to black text over a wool rule."
+    ],
+    "donts": [
+      "Don't set a cream, beige or tinted page ground; tint is for inline code only.",
+      "Don't use the embroidery thread colours on the red masthead or the white page; they live on black wool.",
+      "Don't set text-size gold on white in base gold; use gold-ink.",
+      "Don't add drop shadows, lifted cards or a card grid; change material or rule it off with hair.",
+      "Don't bold Gloock or set headings in Hanken Grotesk.",
+      "Don't put small spaced capitals above a heading as a kicker or category tag.",
+      "Don't add a second authored animation; the running head's stitch is the one moment. State changes are short colour transitions (0.15s to 0.2s), and the chat's breathing \"Thinking\" is a status signal, not decoration.",
+      "Don't fall back to a centred grey column under a thin sticky nav bar."
+    ]
+  }
+}

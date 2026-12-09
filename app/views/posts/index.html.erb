@@ -28,34 +28,29 @@
 </script>
 <% end %>
 
-<%= render "shared/nav", active: :blog, home: false %>
+<% margin = capture do %>
+  <p class="numeral"><%= @all_posts.size %> <small>posts</small></p>
+<% end %>
+<%= render layout: "shared/masthead", locals: { active: :blog, margin: margin } do %>
+  <h1>Blog</h1>
+  <p class="mast-lede">
+    How I build production software by directing AI agents, and the loops, guardrails and
+    reviews around them. Plus Ruby, Rails, Elixir and infrastructure, honest about what failed.
+  </p>
+<% end %>
 
-<main>
-  <section class="section hero">
-    <div class="container">
-      <h1 class="uses-heading">Blog</h1>
-      <p class="uses-intro">
-        Writing about Ruby on Rails, Elixir, AI, and software engineering.
-      </p>
-    </div>
-  </section>
+<main class="grid page">
+  <aside class="page-margin">
+    <%= form_with url: blog_path, method: :get, class: "search", role: "search", data: { controller: "search", turbo_frame: "posts", turbo_action: "advance" } do |f| %>
+      <%= f.label :q, "Search posts", class: "label" %>
+      <%= f.search_field :q, value: params[:q], class: "search-input", placeholder: "Title or topic…", autocomplete: "off", data: { search_target: "input", action: "input->search#search" } %>
+    <% end %>
+    <p class="margin-note"><a href="<%= blog_feed_path %>">Follow by RSS</a></p>
+  </aside>
 
-  <section class="section">
-    <div class="container">
-      <%= form_with url: blog_path, method: :get, data: { controller: "search", turbo_frame: "posts", turbo_action: "advance" } do |f| %>
-        <%= f.search_field :q, value: params[:q], placeholder: "Search posts…", class: "search-input", autocomplete: "off", data: { search_target: "input", action: "input->search#search" } %>
-      <% end %>
-
-      <%= render "posts_page", posts: @posts, next_page: @next_page, page: @page, query: params[:q] %>
-    </div>
-  </section>
+  <div class="page-main">
+    <%= render "posts_page", posts: @posts, next_page: @next_page, page: @page, query: params[:q] %>
+  </div>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <p>
-      Henrique Cardoso de Faria · <%= Date.current.year %>
-      · <a href="<%= blog_feed_path %>">RSS feed</a>
-    </p>
-  </div>
-</footer>
+<%= render "shared/footer" %>

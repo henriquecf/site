@@ -56,4 +56,56 @@ class PostTest < ActiveSupport::TestCase
       assert_nil Post.find_signed(token, purpose: :preview)
     end
   end
+  test "number counts published posts in publication order" do
+    first = posts(:rails_ai_post)
+    second = Post.create!(title: "Second", body: "Body.", published_at: first.published_at + 1.day)
+
+    assert_equal 1, first.number
+    assert_equal 2, second.number
+    assert_nil posts(:unpublished_post).number
+  end
+
+  test "sections lists the body's second-level headings with their anchors" do
+    post = Post.new(title: "T", body: "Intro.\n\n## First part\n\nText.\n\n### Detail\n\n## Second part\n\nMore.")
+
+    assert_equal [ [ "first-part", "First part" ], [ "second-part", "Second part" ] ], post.sections
+    assert_includes post.body_html, %(<h2 id="first-part">)
+  end
+  test "older and newer link published posts in publication order" do
+    middle = posts(:rails_ai_post)
+    older = Post.create!(title: "Older", body: "Body.", published_at: middle.published_at - 1.day)
+    newer = Post.create!(title: "Newer", body: "Body.", published_at: middle.published_at + 1.day)
+    Post.create!(title: "Scheduled", body: "Body.", published_at: 1.year.from_now)
+
+    assert_equal older, middle.older
+    assert_equal newer, middle.newer
+    assert_nil older.older
+    assert_nil newer.newer
+  end
+
+  test "posts published at the same moment are ordered by id" do
+    first = posts(:rails_ai_post)
+    twin = Post.create!(title: "Twin", body: "Body.", published_at: first.published_at)
+
+    assert_equal [ 1, 2 ], [ first.number, twin.number ]
+    assert_equal twin, first.newer
+    assert_equal first, twin.older
+    assert_nil first.older
+    assert_nil twin.newer
+  end
+
+  test "numbered lists carry each post's number from one query" do
+    first = posts(:rails_ai_post)
+    second = Post.create!(title: "Second", body: "Body.", published_at: first.published_at + 1.day)
+
+    queries = 0
+    counter = ->(*, payload) { queries += 1 unless payload[:name] == "SCHEMA" }
+    listed = ActiveSupport::Notifications.subscribed(counter, "sql.active_record") do
+      Post.numbered.map { |post| [ post, post.number ] }
+    end
+
+    assert_equal [ [ second, 2 ], [ first, 1 ] ], listed
+    assert_equal 1, queries
+    assert_equal [ [ second, 2 ] ], Post.numbered.search("Second").map { |post| [ post, post.number ] }
+  end
 end

@@ -19,23 +19,17 @@
 </script>
 <% end %>
 
-<%= render "shared/nav", active: nil, home: false %>
+<%= render layout: "shared/masthead", locals: { active: nil } do %>
+  <h1>Uses</h1>
+  <p class="mast-lede">
+    A living document of the tools, hardware and software I use daily. Inspired by
+    <a href="https://uses.tech" rel="noopener">uses.tech</a>.
+  </p>
+<% end %>
 
 <main>
-  <section class="section hero">
-    <div class="container">
-      <h1 class="uses-heading">Uses</h1>
-      <p class="uses-intro">
-        A living document of the tools, hardware, and software I use daily. Inspired by
-        <a href="https://uses.tech" target="_blank" rel="noopener">uses.tech</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="uses-category">
-        <h2 class="section-title">Languages & Frameworks</h2>
+      <section class="grid page uses-category">
+        <h2 class="page-margin margin-title">Languages & Frameworks</h2>
         <dl class="uses-list">
           <div class="uses-item">
             <dt>Ruby on Rails</dt>
@@ -50,14 +44,14 @@
             <dd>The language I think in. Clean, expressive, and powerful.</dd>
           </div>
           <div class="uses-item">
-            <dt>Hotwire (Turbo + Stimulus)</dt>
+            <dt>Hotwire: Turbo and Stimulus</dt>
             <dd>For frontend interactivity without the SPA complexity. This site uses it.</dd>
           </div>
         </dl>
-      </div>
+      </section>
 
-      <div class="uses-category">
-        <h2 class="section-title">AI & LLM Tools</h2>
+      <section class="grid page uses-category">
+        <h2 class="page-margin margin-title">AI & LLM Tools</h2>
         <dl class="uses-list">
           <div class="uses-item">
             <dt>RubyLLM</dt>
@@ -72,10 +66,10 @@
             <dd>Claude for agents and product features at BSPK; Groq for fast open models, like the one behind this site's chat.</dd>
           </div>
         </dl>
-      </div>
+      </section>
 
-      <div class="uses-category">
-        <h2 class="section-title">Editor & Terminal</h2>
+      <section class="grid page uses-category">
+        <h2 class="page-margin margin-title">Editor & Terminal</h2>
         <dl class="uses-list">
           <div class="uses-item">
             <dt>Cursor</dt>
@@ -90,10 +84,10 @@
             <dd>Default shell with minimal customization — I prefer speed over plugins.</dd>
           </div>
         </dl>
-      </div>
+      </section>
 
-      <div class="uses-category">
-        <h2 class="section-title">Infrastructure & Databases</h2>
+      <section class="grid page uses-category">
+        <h2 class="page-margin margin-title">Infrastructure & Databases</h2>
         <dl class="uses-list">
           <div class="uses-item">
             <dt>PostgreSQL</dt>
@@ -120,10 +114,10 @@
             <dd>S3, Lambda, and other services as needed. Not a cloud maximalist — I use what fits.</dd>
           </div>
         </dl>
-      </div>
+      </section>
 
-      <div class="uses-category">
-        <h2 class="section-title">Apps & Services</h2>
+      <section class="grid page uses-category">
+        <h2 class="page-margin margin-title">Apps & Services</h2>
         <dl class="uses-list">
           <div class="uses-item">
             <dt>GitHub</dt>
@@ -142,10 +136,10 @@
             <dd>Primary browser. Spaces and profiles keep work and personal browsing separate.</dd>
           </div>
         </dl>
-      </div>
+      </section>
 
-      <div class="uses-category">
-        <h2 class="section-title">Hardware</h2>
+      <section class="grid page uses-category">
+        <h2 class="page-margin margin-title">Hardware</h2>
         <dl class="uses-list">
           <div class="uses-item">
             <dt>MacBook Pro</dt>
@@ -156,13 +150,7 @@
             <dd>Clean, sharp, and integrates well with the Mac ecosystem.</dd>
           </div>
         </dl>
-      </div>
-    </div>
-  </section>
+      </section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <p>Henrique Cardoso de Faria · <%= Date.current.year %></p>
-  </div>
-</footer>
+<%= render "shared/footer" %>

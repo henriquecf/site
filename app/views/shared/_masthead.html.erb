@@ -1,0 +1,20 @@
+<%# The red wool masthead every page shares, then the embroidered running head.
+    Render with a block for the heading; `margin` fills the column beside it. %>
+<% margin = local_assigns[:margin] %>
+<%# "page" on the section's own index, "true" on the pages inside it (a post). %>
+<% current = local_assigns.fetch(:current, "page") %>
+<header class="mast">
+  <div class="mast-bar">
+    <a href="/" class="mark" aria-label="Henrique Cardoso de Faria, home">&lt;hf<span class="mark-slash">/</span>&gt;</a>
+    <nav class="nav-links" aria-label="Site">
+      <% { home: [ "Home", "/" ], blog: [ "Blog", "/blog" ], chat: [ "Chat", "/chat" ], resume: [ "Resume", "/resume" ] }.each do |key, (label, href)| %>
+        <a href="<%= href %>" <%= tag.attributes(aria: { current: current }) if active == key %>><%= label %></a>
+      <% end %>
+    </nav>
+  </div>
+  <div class="grid mast-head">
+    <div class="page-margin mast-margin"><%= margin %></div>
+    <div class="mast-main"><%= yield %></div>
+  </div>
+</header>
+<div class="band" aria-hidden="true"></div>

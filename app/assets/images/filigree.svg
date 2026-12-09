@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="22" viewBox="270 0 120 22">
+  <!-- Viana filigree: fine wire, twin scrolls either side of the Viana heart. -->
+  <g fill="none" stroke="#C69A2C" stroke-width="0.9" stroke-linecap="round">
+    <path d="M270 10H292M368 10H390"/>
+    <path d="M300 10C306 10 309 6 312 6C315 6 315 9.5 312.5 9.5C311 9.5 311 8 312 7.8"/>
+    <path d="M300 10C306 10 309 14 312 14C315 14 315 10.5 312.5 10.5C311 10.5 311 12 312 12.2"/>
+    <path d="M360 10C354 10 351 6 348 6C345 6 345 9.5 347.5 9.5C349 9.5 349 8 348 7.8"/>
+    <path d="M360 10C354 10 351 14 348 14C345 14 345 10.5 347.5 10.5C349 10.5 349 12 348 12.2"/>
+    <path d="M330 18C322 12 318 8 320.5 4.2C322.5 1.5 327 2 330 6C333 2 337.5 1.5 339.5 4.2C342 8 338 12 330 18Z"/>
+    <path d="M330 14C325.5 10.5 323.5 8 325 6C326.3 4.4 328.5 4.8 330 7.5C331.5 4.8 333.7 4.4 335 6C336.5 8 334.5 10.5 330 14Z" stroke-width="0.7"/>
+  </g>
+  <g fill="#C69A2C">
+    <circle cx="296" cy="10" r="1.4"/><circle cx="364" cy="10" r="1.4"/>
+    <circle cx="288" cy="10" r="0.9"/><circle cx="372" cy="10" r="0.9"/>
+    <circle cx="330" cy="20.4" r="1"/>
+  </g>
+</svg>

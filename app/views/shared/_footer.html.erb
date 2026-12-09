@@ -1,0 +1,16 @@
+<footer class="foot<%= ' no-print' if local_assigns[:print] == false %>">
+  <div class="band band-thin" aria-hidden="true"></div>
+  <div class="grid foot-inner">
+    <p class="page-margin foot-mark">&lt;hf<span class="mark-slash">/</span>&gt;</p>
+    <p class="foot-text">
+      Henrique Cardoso de Faria · Viana do Castelo · <%= Date.current.year %>
+    </p>
+    <p class="foot-links">
+      <a href="mailto:elo.henrique@gmail.com">Email</a>
+      <a href="https://github.com/henriquecf" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/henriquecardosodefaria" rel="noopener">LinkedIn</a>
+      <a href="<%= blog_feed_path %>">RSS</a>
+      <a href="/uses">Uses</a>
+    </p>
+  </div>
+</footer>

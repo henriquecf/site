@@ -71,38 +71,67 @@
 <% end %>
 <% end %>
 
-<%= render "shared/nav", active: :blog, home: false %>
+<% number = @post.number %>
+<% sections = @post.sections %>
+<% margin = capture do %>
+  <% if number %>
+    <p class="numeral"><abbr title="Number">Nº</abbr> <%= number %></p>
+  <% end %>
+<% end %>
+<%= render layout: "shared/masthead", locals: { active: :blog, current: "true", margin: margin } do %>
+  <h1 class="post-title"><%= @post.title %></h1>
+  <p class="dateline">
+    <% if @preview %>
+      <span class="post-date"><%= @post.published_at ? "Scheduled for #{@post.published_at.strftime("%B %-d, %Y")}" : "Draft" %></span>
+    <% else %>
+      <time class="post-date" datetime="<%= @post.published_at.iso8601 %>"><%= @post.published_at.strftime("%-d %B %Y") %></time>
+    <% end %>
+    <span class="dot" aria-hidden="true">·</span>
+    <%= [ (@post.word_count / 230.0).round, 1 ].max %> min read
+  </p>
+<% end %>
 
-<main>
-  <article class="section">
-    <div class="container">
-      <header class="post-header">
-        <% if @preview %>
-          <span class="post-date"><%= @post.published_at ? "Scheduled for #{@post.published_at.strftime("%B %-d, %Y")}" : "Draft" %></span>
-        <% else %>
-          <time class="post-date" datetime="<%= @post.published_at.iso8601 %>">
-            <%= @post.published_at.strftime("%B %-d, %Y") %>
-          </time>
-        <% end %>
-        <h1 class="post-title"><%= @post.title %></h1>
-      </header>
+<main class="grid page">
+  <% if sections.size > 1 %>
+    <aside class="page-margin">
+      <details class="toc" data-controller="toc">
+        <summary class="label">In this post</summary>
+        <ol>
+          <% sections.each_with_index do |(id, text), i| %>
+            <li><a href="#<%= id %>" data-toc-target="link"><span class="toc-n"><%= i + 1 %></span><%= text %></a></li>
+          <% end %>
+        </ol>
+      </details>
+    </aside>
+  <% end %>
 
-      <div class="post-body">
-        <%= @post.body_html %>
-      </div>
-
-      <footer class="post-footer">
-        <a href="/blog">&larr; Back to blog</a>
-      </footer>
+  <article class="page-main">
+    <% if @post.description.present? %>
+      <p class="standfirst"><%= @post.description %></p>
+    <% end %>
+    <div class="post-body prose">
+      <%= @post.body_html %>
     </div>
+
+    <% unless @preview %>
+      <% older, newer = @post.older, @post.newer %>
+      <nav class="post-after" aria-label="More posts">
+        <% if older %>
+          <a href="<%= post_path(slug: older.slug) %>" class="post-after-post" rel="prev">
+            <span class="label">Previous</span>
+            <span class="post-after-title"><span class="post-after-n">Nº <%= older.number %></span> <%= older.title %></span>
+          </a>
+        <% end %>
+        <% if newer %>
+          <a href="<%= post_path(slug: newer.slug) %>" class="post-after-post" rel="next">
+            <span class="label">Next</span>
+            <span class="post-after-title"><span class="post-after-n">Nº <%= newer.number %></span> <%= newer.title %></span>
+          </a>
+        <% end %>
+        <p class="post-after-links"><a href="/blog">All posts</a><a href="<%= blog_feed_path %>">Follow by RSS</a></p>
+      </nav>
+    <% end %>
   </article>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <p>
-      Henrique Cardoso de Faria · <%= Date.current.year %>
-      · <a href="<%= blog_feed_path %>">RSS feed</a>
-    </p>
-  </div>
-</footer>
+<%= render "shared/footer" %>

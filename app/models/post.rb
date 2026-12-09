@@ -13,6 +13,11 @@ class Post < ApplicationRecord
   validate :times_are_readable
 
   scope :published, -> { where.not(published_at: nil).where(published_at: ..Time.current).order(published_at: :desc) }
+  # Published posts, each carrying its #number, for lists that show them.
+  scope :numbered, -> {
+    from(published.unscope(:order).select("posts.*, ROW_NUMBER() OVER (ORDER BY published_at, id) AS archive_number"), :posts)
+      .order(published_at: :desc, id: :desc)
+  }
   scope :search, ->(query) {
     where("title LIKE :q OR description LIKE :q", q: "%#{query}%")
   }
@@ -50,6 +55,33 @@ class Post < ApplicationRecord
     markdown.render(body).html_safe
   end
 
+  # The post's place in the archive, 1 for the first one published ("Nº 32").
+  # Posts published at the same moment are ordered by id.
+  def number
+    return unless published?
+    return self[:archive_number] if has_attribute?(:archive_number)
+
+    Post.published.where(before_this).count + 1
+  end
+
+  # The published posts either side of this one, for the links under a post.
+  def older
+    return @older if defined?(@older)
+
+    @older = (Post.published.where(before_this).reorder(published_at: :desc, id: :desc).first if published?)
+  end
+
+  def newer
+    return @newer if defined?(@newer)
+
+    @newer = (Post.published.where(after_this).reorder(published_at: :asc, id: :asc).first if published?)
+  end
+
+  # [id, text] for each h2, for the "In this post" list beside the body.
+  def sections
+    Nokogiri::HTML5.fragment(body_html).css("h2[id]").map { |h| [ h["id"], h.text.strip ] }
+  end
+
   def description_or_fallback
     description.presence || ActionController::Base.helpers.strip_tags(body_html).truncate(160)
   end
@@ -67,6 +99,16 @@ class Post < ApplicationRecord
   end
 
   private
+
+  def before_this
+    table = Post.arel_table
+    table[:published_at].lt(published_at).or(table[:published_at].eq(published_at).and(table[:id].lt(id)))
+  end
+
+  def after_this
+    table = Post.arel_table
+    table[:published_at].gt(published_at).or(table[:published_at].eq(published_at).and(table[:id].gt(id)))
+  end
 
   # A time Rails can't parse ("now", "2026-13-45") casts to nil, which would
   # quietly turn a live post into a draft. Refuse it instead.
