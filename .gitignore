@@ -41,3 +41,7 @@
 
 # Claude Code worktrees
 /.claude/worktrees/
+
+# Impeccable: per-developer hook consent and cache
+.impeccable/config.local.json
+.impeccable/hook.cache.json
