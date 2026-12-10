@@ -1,0 +1,76 @@
+<% content_for(:title, "About this design — Henrique Cardoso de Faria") %>
+<% content_for(:description, "Why a Ruby engineer's homepage is dressed in black velvet, with a heart made of circuits.") %>
+
+<% content_for(:head) do %>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "About this design — Henrique Cardoso de Faria",
+  "description": "Why a Ruby engineer's homepage is dressed in black velvet, with a heart made of circuits.",
+  "url": "https://hencf.org/design",
+  "author": {
+    "@type": "Person",
+    "@id": "https://hencf.org/#person",
+    "name": "Henrique Cardoso de Faria",
+    "url": "https://hencf.org"
+  }
+}
+</script>
+<% end %>
+
+<%= render layout: "shared/masthead", locals: { active: nil } do %>
+  <h1>About this design</h1>
+  <p class="mast-lede">Why a Ruby engineer's homepage is dressed in black velvet, with a heart made of circuits.</p>
+<% end %>
+
+<main>
+  <section class="grid page">
+    <h2 class="page-margin margin-title">Made in Viana</h2>
+    <div class="page-main prose">
+      <p>I live in Viana do Castelo, in the north of Portugal. The city is known for two things it does better than anyone: gold filigree hearts, and the Romaria d'Agonia, when every August the mordomas walk through town in black, carrying more gold than seems physically reasonable. So when this site needed a new look, it got dressed up like a local.</p>
+    </div>
+  </section>
+
+  <section class="grid page">
+    <h2 class="page-margin margin-title">It tried on a few outfits</h2>
+    <div class="page-main prose">
+      <p>The first redesign wore the red wool of the Traje à Vianesa, with an embroidered band across the top. Then I asked for more options, all from Viana, and got fourteen: a tide chart of the Lima bar, faience plates, the Gil Eannes hospital ship, fireworks over the river, the basilica on Santa Luzia, a vinho verde label. I picked the gold.</p>
+    </div>
+  </section>
+
+  <section class="grid page">
+    <h2 class="page-margin margin-title">The necklace had to go</h2>
+    <div class="page-main prose">
+      <p>The first gold version hung the heart on a chain, with strings of beads on both sides, and swung it gently when the page loaded. It was lovely. It also looked more like a jewellery shop window than a place to read about Rails upgrades. The heart stayed. The jewellery went.</p>
+    </div>
+  </section>
+
+  <section class="grid page">
+    <h2 class="page-margin margin-title">The heart of code</h2>
+    <div class="page-main prose">
+      <p>In 2025 I helped bring <a href="https://2025.euruko.org" rel="noopener">EuRuKo</a>, Europe's longest-running Ruby conference, to Viana. Its theme was "The HeART of Code", and its mark was the Viana heart cut like a ruby and filled with code. That's where this heart comes from: the filigree is gold circuit traces, with a few braces and brackets hiding in the wiring, and each post's number sits on the chip in the middle. Once per visit a small pulse of light runs along one trace into the chip. It's the only decorative animation on the site. Come back in a new window to see it again.</p>
+    </div>
+  </section>
+
+  <section class="grid page">
+    <h2 class="page-margin margin-title">The rest of the kit</h2>
+    <div class="page-main prose">
+      <ul>
+        <li>Titles are set in Bodoni Moda italic, because its hairlines look like filigree wire.</li>
+        <li>Reading text is Literata, labels are Hanken Grotesk, and links are garnet.</li>
+        <li>The velvet's texture is generated in code, not photographed.</li>
+        <li>The page you read on stays pure white. Reading should feel like paper, not the inside of a jewellery box.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="grid page">
+    <h2 class="page-margin margin-title">Who designed it</h2>
+    <div class="page-main prose">
+      <p>Me, with AI agents, the same way I build everything else now. Claude Code, with a design skill called Impeccable, drew every option as a real page so I could choose by looking. A separate reviewer agent audited the result against the brief before it shipped, and sent it back for fixes more than once. I made the calls; the agents drew the hearts.</p>
+    </div>
+  </section>
+</main>
+
+<%= render "shared/footer" %>

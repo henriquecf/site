@@ -6,6 +6,9 @@ class PagesController < ApplicationController
   def uses
   end
 
+  def design
+  end
+
   def resume
     @profile = Profile
     @recent_posts = Post.numbered.limit(5)

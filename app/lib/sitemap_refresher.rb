@@ -6,9 +6,13 @@ class SitemapRefresher
     new.generate_all
   end
 
+  def initialize(dir: SITEMAPS_DIR)
+    @dir = Pathname(dir)
+  end
+
   def generate_all
     SitemapGenerator::Sitemap.default_host = HOST
-    SitemapGenerator::Sitemap.public_path = SITEMAPS_DIR.to_s
+    SitemapGenerator::Sitemap.public_path = @dir.to_s
     SitemapGenerator::Sitemap.sitemaps_path = "site"
     SitemapGenerator::Sitemap.compress = false
     SitemapGenerator::Sitemap.create_index = false
@@ -20,6 +24,7 @@ class SitemapRefresher
         add "/blog", changefreq: "weekly", priority: 0.9,
             lastmod: Post.published.first&.modified_at
         add "/uses", changefreq: "monthly", priority: 0.5
+        add "/design", changefreq: "yearly", priority: 0.4
 
         Post.published.find_each do |post|
           add "/blog/#{post.slug}", changefreq: "monthly", priority: 0.7,
@@ -40,7 +45,7 @@ class SitemapRefresher
     xml << %(  <sitemap>\n    <loc>#{HOST}/sitemaps/static.xml</loc>\n  </sitemap>\n)
     xml << %(</sitemapindex>\n)
 
-    dir = SITEMAPS_DIR.join("site")
+    dir = @dir.join("site")
     FileUtils.mkdir_p(dir)
     File.write(dir.join("sitemap.xml"), xml)
   end
