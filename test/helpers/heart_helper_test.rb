@@ -21,6 +21,14 @@ class HeartHelperTest < ActionView::TestCase
     assert_equal first, HeartHelper.board
   end
 
+  test "no trace loops back to its start, so no two caps sit on one spot" do
+    board = HeartHelper.board
+
+    board[:traces].each { |trace| assert_not_equal trace[:points].first, trace[:points].last }
+    spots = board[:caps].map { |cap| [ cap[:x], cap[:y] ] }
+    assert_equal spots.size, spots.uniq.size
+  end
+
   test "every trace runs on the grid with chamfered corners and stays inside the outline" do
     board = HeartHelper.board
 

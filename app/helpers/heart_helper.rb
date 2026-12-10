@@ -218,6 +218,9 @@ module HeartHelper
     # if it got at least `min` nodes long.
     def walk(start, direction, min:, max:, start_cap: true)
       path = [ start ]
+      # Taken from the first step, so the walk can't circle back onto its start.
+      was_taken = @taken[start]
+      @taken[start] = true
       target = @rng.rand(min..max)
       run = 0
       while path.size < target
@@ -241,10 +244,10 @@ module HeartHelper
 
       if path.size < [ min, 2 ].max
         path.drop(1).each { |node| @taken.delete(node) }
+        @taken.delete(start) unless was_taken
         return
       end
 
-      @taken[start] = true
       fine = path.size < 5
       @traces << trace(corners(path), fine: fine)
       cap(path.first, path[1], fine) if start_cap

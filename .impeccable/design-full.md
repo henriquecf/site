@@ -367,7 +367,7 @@ The reader's message is a velvet bubble aligned right (max 85%, 92% on phones). 
 Velvet with pile, opened by the cord: the hf mark in the margin column, pale-gold capitals and the site's links (including "This design", which goes to /design, a page about why the site looks like this).
 
 ### Social cards
-Each post's OG card (style "circuito-1") is drawn in the same world: velvet, the circuit heart pre-rendered at 440px with the post number on its chip in Hanken Grotesk 600 pale gold (tracked 0.14em), the title in white Bodoni Moda italic stepping down through 64, 54, 46, 40 and 34px and, if still too long, losing words behind an ellipsis, a tracked Literata byline, and the cord along the foot.
+Each post's OG card (style "circuito-2") is drawn in the same world: velvet, the circuit heart pre-rendered at 440px with the post number on its chip in Hanken Grotesk 600 pale gold (tracked 0.14em), the title in white Bodoni Moda italic stepping down through 64, 54, 46, 40 and 34px and, if still too long, losing words behind an ellipsis, a tracked Literata byline, and the cord along the foot.
 
 ## Do's and Don'ts
 

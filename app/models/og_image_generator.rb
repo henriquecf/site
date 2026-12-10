@@ -6,7 +6,7 @@ class OgImageGenerator
   OUTPUT_DIR = Rails.root.join("public/og")
 
   # Bump when the card's look changes: social sites cache a card by its URL.
-  STYLE = "circuito-1"
+  STYLE = "circuito-2"
 
   # The site's own world: black velvet, the circuit heart with the post's
   # number on its chip, the title in white, the twisted gold cord along the foot.
