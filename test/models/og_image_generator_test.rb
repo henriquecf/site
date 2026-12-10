@@ -10,11 +10,7 @@ class OgImageGeneratorTest < ActiveSupport::TestCase
   end
 
   test "renders a 1200x630 card and returns its public URL" do
-    # libvips draws text with CoreText on macOS, which won't start in a process
-    # forked from a threaded one. Run this file alone there; CI runs it on Linux.
-    if RUBY_PLATFORM.include?("darwin") && ActiveSupport::TestCase.parallel_worker_id
-      skip "CoreText can't start in a forked test worker on macOS"
-    end
+    skip_in_forked_worker_on_macos
 
     url = OgImageGenerator.call(@post)
     path = OgImageGenerator::OUTPUT_DIR.join(File.basename(url))
@@ -22,6 +18,15 @@ class OgImageGeneratorTest < ActiveSupport::TestCase
     assert url.start_with?("https://hencf.org/og/#{@post.slug}-")
     image = Vips::Image.new_from_file(path.to_s)
     assert_equal [ 1200, 630 ], [ image.width, image.height ]
+  end
+
+  test "a very long title shrinks, then shortens, but never runs into the byline" do
+    skip_in_forked_worker_on_macos
+    @post.title = ([ "An extraordinarily long title about agents and guardrails" ] * 6).join(", ")
+    generator = OgImageGenerator.new(@post)
+    room = generator.send(:title_room)
+
+    assert_operator generator.send(:title_text, room).height, :<=, room
   end
 
   # Social sites cache a card by its URL, so a new look needs a new URL.
@@ -52,5 +57,15 @@ class OgImageGeneratorTest < ActiveSupport::TestCase
     assert File.exist?(theirs)
   ensure
     FileUtils.rm_f(theirs)
+  end
+
+  private
+
+  # libvips draws text with CoreText on macOS, which won't start in a process
+  # forked from a threaded one. Run this file alone there; CI runs it on Linux.
+  def skip_in_forked_worker_on_macos
+    if RUBY_PLATFORM.include?("darwin") && ActiveSupport::TestCase.parallel_worker_id
+      skip "CoreText can't start in a forked test worker on macOS"
+    end
   end
 end

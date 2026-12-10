@@ -1,0 +1,4 @@
+{
+  "prompt": "Procedural, no model. Black velvet pile tile for hencf.org (masthead, footer, code blocks), seamless 512x512, shown at 256 CSS px.\nScript: lib/design/make_velvet.py in this repo (numpy + pillow, frequency-domain filtered noise on the torus, so it tiles by construction).\nCommand: python -I make_velvet.py velvet-pile.webp --quality 95 --sheen 0.5 --sheen-scale 4 --pile 1.3 (defaults: --size 512 --seed 7 --angle 12 --across 0.30 --along 0.035).\nPile: anisotropic band-pass noise, long along a nap tilted 12 degrees from vertical, plus a finer layer of short fibre tips; sheen: very low-frequency noise (about 4 swells per tile) that brightens the pile slightly. Base #141010, warm tint (1, 0.86, 0.72), mean held at #141010 so text contrast is unchanged.\n",
+  "createdAt": "2026-12-10T01:47:22.006Z"
+}

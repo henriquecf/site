@@ -1,11 +1,11 @@
-<%# The black velvet masthead every page shares: the Viana heart hangs in the
-    margin column on its chain, the mark and nav sit over the reading column,
-    and a twisted gold cord closes it. Render with a block for the heading.
-    `numeral` is what the heart holds: a post's number, else the hf monogram. %>
+<%# The black velvet masthead every page shares: the circuit heart sits in
+    the margin column, the mark and nav sit over the reading column, and a
+    twisted gold cord closes it. Render with a block for the heading.
+    `numeral` is the label on the heart's chip: a post's number, else hf. %>
 <%# "page" on the section's own index, "true" on the pages inside it (a post). %>
 <% current = local_assigns.fetch(:current, "page") %>
 <header class="mast">
-  <%= render "shared/pendant", numeral: local_assigns[:numeral] %>
+  <%= render "shared/heart", numeral: local_assigns[:numeral] %>
   <div class="grid mast-grid">
     <div class="mast-main">
       <div class="mast-bar">

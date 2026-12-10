@@ -44,13 +44,13 @@
     <link rel="preload" href="<%= asset_path("literata.woff2") %>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<%= asset_path("bodoni-moda-italic.woff2") %>" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#141010">
-    <%# The heart swings in on its chain once per visit, not on every Turbo page. %>
+    <%# A pulse runs into the heart's chip once per visit, not on every Turbo page. %>
     <script>
       try {
-        if (!sessionStorage.getItem("swung")) {
-          sessionStorage.setItem("swung", "1")
-          document.documentElement.classList.add("swing")
-          setTimeout(() => document.documentElement.classList.remove("swing"), 1600)
+        if (!sessionStorage.getItem("pulsed")) {
+          sessionStorage.setItem("pulsed", "1")
+          document.documentElement.classList.add("pulse")
+          setTimeout(() => document.documentElement.classList.remove("pulse"), 2600)
         }
       } catch (e) {}
     </script>

@@ -1,0 +1,41 @@
+<%# The circuit heart in the masthead's margin column: a faceted outline in
+    gold, routed inside with fine traces, vias, pads and code glyphs (worked out
+    in HeartHelper), around a chip pad whose label is the post's number, or hf.
+    Decoration only: pages say a post's number in text where it matters.
+    `.heart-pulse` is the once-a-visit pulse from the edge connector into the
+    chip; at rest it isn't drawn. `numeral`: a post's number, or nil. %>
+<% board = HeartHelper.board %>
+<% label = heart_label(local_assigns[:numeral]) %>
+<% chip = HeartHelper::CHIP %>
+<svg class="heart-board" viewBox="0 0 <%= HeartHelper::VIEW_W %> <%= HeartHelper::VIEW_H %>" aria-hidden="true" focusable="false">
+  <g class="heart-traces" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <% board[:traces].each do |trace| %>
+      <path d="<%= trace[:d] %>"<%= ' class="fine"'.html_safe if trace[:fine] %>/>
+    <% end %>
+    <% board[:glyphs].each do |glyph| %>
+      <path class="glyph" d="<%= glyph[:d] %>"/>
+    <% end %>
+    <% board[:pins].each do |d| %>
+      <path d="<%= d %>"/>
+    <% end %>
+  </g>
+  <g class="heart-caps" stroke="currentColor" stroke-width="1.3">
+    <% board[:caps].each do |cap| %>
+      <% fine = " fine" if cap[:fine] %>
+      <% case cap[:kind] %>
+      <% when "via" %>
+        <circle class="via<%= fine %>" cx="<%= cap[:x] %>" cy="<%= cap[:y] %>" r="3"/>
+      <% when "pad" %>
+        <rect class="pad<%= fine %>" x="<%= cap[:x] - (cap[:wide] ? 4 : 2.5) %>" y="<%= cap[:y] - (cap[:wide] ? 2.5 : 4) %>" width="<%= cap[:wide] ? 8 : 5 %>" height="<%= cap[:wide] ? 5 : 8 %>" rx="0.8" stroke="none"/>
+      <% else %>
+        <circle class="dot<%= fine %>" cx="<%= cap[:x] %>" cy="<%= cap[:y] %>" r="<%= cap[:lone] ? 1.6 : 2.1 %>" stroke="none"/>
+      <% end %>
+    <% end %>
+  </g>
+  <polygon class="heart-outline" points="<%= HeartHelper.outline_points %>" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/>
+  <rect class="heart-connector" x="<%= HeartHelper.edge_x(HeartHelper::CONNECTOR_Y).round(1) - 4 %>" y="<%= HeartHelper::CONNECTOR_Y - 6 %>" width="8" height="12" rx="1" fill="currentColor"/>
+  <rect class="heart-chip" x="<%= chip[:x] %>" y="<%= chip[:y] %>" width="<%= chip[:width] %>" height="<%= chip[:height] %>" rx="2" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="<%= chip[:x] + 8 %>" cy="<%= chip[:y] + 8 %>" r="2" fill="currentColor"/>
+  <text class="heart-label<%= " heart-monogram" if label[:monogram] %><%= " heart-label-long" if label[:text].length > 2 %>" x="<%= label[:x] %>" y="<%= label[:y] %>" font-size="<%= label[:size] %>" letter-spacing="<%= label[:tracking] %>em" text-anchor="middle" dominant-baseline="central"><%= label[:text] %></text>
+  <path class="heart-pulse" d="<%= board[:traces].find { |t| t[:pulse] }[:d] %>" pathLength="100" fill="none" stroke-linecap="round"/>
+</svg>

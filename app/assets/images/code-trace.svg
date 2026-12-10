@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="10" viewBox="0 0 132 10">
+  <!-- The top edge of a code block: edge-connector fingers, then a trace with a chamfered jog into a via, from the circuit heart. -->
+  <g fill="#C8A13A">
+    <rect x="0" y="0" width="4" height="6" rx="0.6"/>
+    <rect x="8" y="0" width="4" height="6" rx="0.6"/>
+    <rect x="16" y="0" width="4" height="6" rx="0.6"/>
+  </g>
+  <path d="M26,3 H74 L78.5,7.5 H118" fill="none" stroke="#C8A13A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="7.5" r="2.4" fill="#141010" stroke="#C8A13A" stroke-width="1.2"/>
+</svg>

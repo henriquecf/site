@@ -1,6 +1,6 @@
 require "test_helper"
 
-# The velvet masthead every page shares: the Viana heart pendant, the mark and
+# The velvet masthead every page shares: the circuit heart, the mark and
 # nav, and on posts the "In this post" list beside the reading column.
 class MastheadTest < ActionDispatch::IntegrationTest
   setup do
@@ -12,18 +12,32 @@ class MastheadTest < ActionDispatch::IntegrationTest
     get post_path(slug: @post.slug)
 
     assert_response :success
-    assert_select "header.mast svg.pendant[aria-hidden=true]" do
-      assert_select "text.pendant-numeral", @post.number.to_s
+    assert_select "header.mast svg.heart-board[aria-hidden=true]" do
+      assert_select "text.heart-label", @post.number.to_s
     end
     assert_select ".dateline .visually-hidden", "Number #{@post.number},"
     assert_select ".dateline", /Henrique Cardoso de Faria/
     assert_select ".nav-links a[aria-current=true]", "Blog"
   end
 
-  test "pages without a number hang the hf monogram" do
+  test "a three-digit number is marked, so phones can set it a size smaller" do
+    render_heart = ->(numeral) { ApplicationController.render(partial: "shared/heart", locals: { numeral: numeral }) }
+
+    assert_includes render_heart.call(104), "heart-label heart-label-long"
+    assert_not_includes render_heart.call(32), "heart-label-long"
+  end
+
+  test "post sections are ruled with a gold trace, not the old jewellery wire" do
+    css = File.read(Rails.root.join("app/assets/stylesheets/application.css"))
+
+    assert_includes css, 'url("/trace-rule.svg")'
+    assert_not_includes css, "flourish"
+  end
+
+  test "pages without a number put hf on the heart's chip" do
     get root_path
 
-    assert_select "svg.pendant text.pendant-numeral.pendant-monogram", "hf"
+    assert_select "svg.heart-board text.heart-label.heart-monogram", "hf"
     assert_select ".nav-links a[aria-current=page]", "Home"
   end
 
@@ -49,6 +63,14 @@ class MastheadTest < ActionDispatch::IntegrationTest
     assert_select "link[rel=preload][href*='bodoni-moda-italic']"
     assert_select "link[rel=preload][href*='gloock']", count: 0
     assert_select "meta[name=theme-color][content='#141010']"
+  end
+
+  test "the heart's pulse runs once per visit, and nothing swings any more" do
+    get root_path
+
+    assert_match 'sessionStorage.getItem("pulsed")', response.body
+    assert_no_match "swung", response.body
+    assert_select "svg.heart-board path.heart-pulse", count: 1
   end
 
   test "the resume's print button sits on the velvet" do

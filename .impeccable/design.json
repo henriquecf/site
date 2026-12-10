@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T20:11:32+00:00",
+  "generatedAt": "2026-12-10T02:05:41+00:00",
   "title": "Design System: hencf.org",
   "extensions": {
     "colorMeta": {
@@ -245,7 +245,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings inside a post, under a gold-wire flourish."
+        "purpose": "Section headings inside a post, under a gold trace rule."
       },
       "margin-title": {
         "displayName": "Margin Title",
@@ -341,9 +341,9 @@
     ],
     "textures": [
       {
-        "name": "velvet-grain",
-        "value": "url(/velvet-grain.svg) 0 0 / 240px 240px",
-        "purpose": "Fine warm noise on every velvet fill: masthead, footer, code blocks."
+        "name": "velvet-pile",
+        "value": "url(/velvet-pile.webp) 0 0 / 256px 256px",
+        "purpose": "Procedural warm velvet pile (lib/design/make_velvet.py; mean held at #141010) on every textured velvet fill: masthead, footer, code blocks."
       },
       {
         "name": "cord",
@@ -351,26 +351,51 @@
         "purpose": "Twisted gold cord closing the masthead (14px from its foot) and opening the footer."
       },
       {
-        "name": "flourish",
-        "value": "url(/flourish.svg) 120px 10px",
-        "purpose": "Gold wire above post sections, under margin titles (84x7), as hr and before post navigation."
+        "name": "trace-rule",
+        "value": "url(/trace-rule.svg) 120px 10px",
+        "purpose": "A gold trace (pad, straight run, 45-degree jog, via) above post sections, under margin titles (84x7), as hr and before post navigation."
+      },
+      {
+        "name": "code-trace",
+        "value": "url(/code-trace.svg) 1.3rem 0 / 132px 10px no-repeat",
+        "purpose": "Edge-connector fingers and a trace into a via along the top edge of code blocks (1rem in, in chat)."
+      },
+      {
+        "name": "via",
+        "value": "url(/via.svg) 16px 8px",
+        "purpose": "A short trace ending in a via ring, leading each chat tool lookup."
+      },
+      {
+        "name": "chevron",
+        "value": "url(/chevron.svg) 8px 10px",
+        "purpose": "The heart's code chevron in gold ink, leading the chat's reasoning and system-prompt toggles; turns 90 degrees when open."
       },
       {
         "name": "heart",
         "value": "url(/heart.svg) 14px 17px",
-        "purpose": "Marks the section being read in the contents."
+        "purpose": "The tiny circuit heart (faceted outline and chip) marking the section being read in the contents."
       }
     ],
     "shadows": [
       {
         "name": "focus-underline",
         "value": "0 1.5px 0 #7A1520",
-        "purpose": "Doubles the search field's underline on focus. The only shadow besides the chat input's 1px focus ring; surfaces have none."
+        "purpose": "Doubles the search field's underline on focus."
       },
       {
         "name": "focus-ring-input",
         "value": "0 0 0 1px #7A1520",
         "purpose": "Thickens the chat input's garnet border on focus."
+      },
+      {
+        "name": "pad-hairline",
+        "value": "inset 0 0 0 1px color-mix(in srgb, #C8A13A 65%, transparent)",
+        "purpose": "The gold hairline just inside the Send pad's edge. A line, not a lift; surfaces have no shadows."
+      },
+      {
+        "name": "pad-focus",
+        "value": "inset 0 0 0 1px #E8CF8A",
+        "purpose": "Send pad on keyboard focus: the hairline turns pale gold, inside a 2px garnet outline at 3px offset."
       }
     ],
     "focus": [
@@ -383,13 +408,23 @@
         "name": "focus-outline-velvet",
         "value": "2px solid #E8CF8A, offset 3px",
         "purpose": "Inside masthead and footer."
+      },
+      {
+        "name": "focus-trace-input",
+        "value": "1px solid #C8A13A, offset 3px",
+        "purpose": "A gold trace ringing the chat input on focus, outside its garnet border and ring."
       }
     ],
     "motion": [
       {
-        "name": "pendant-swing",
-        "value": "swing 1.25s ease-in-out; rotate 5.5deg, -3deg, 1.6deg, -0.8deg, 0deg about the chain top",
-        "purpose": "The one authored moment: on the first page of a visit the heart swings in and settles. Skipped under reduced motion."
+        "name": "heart-pulse",
+        "value": "heart-pulse 1.15s cubic-bezier(0.45, 0, 0.3, 1) 0.45s both; 3px pale-gold dash (9 of 200) along the connector trace into the chip",
+        "purpose": "The one authored moment: once per visit (sessionStorage \"pulsed\", html.pulse for 2.6s). Only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "heart-land",
+        "value": "heart-land 0.75s ease-out 1.5s; chip outline stroke #E8CF8A at 3 to #C8A13A at 1.6",
+        "purpose": "The chip flares as the pulse lands, then settles."
       },
       {
         "name": "ease-state",
@@ -400,6 +435,11 @@
         "name": "ease-contents",
         "value": "0.2s ease",
         "purpose": "Contents link color and heart opacity."
+      },
+      {
+        "name": "chevron-turn",
+        "value": "transform 0.15s ease, rotate 0 to 90deg",
+        "purpose": "Chat toggles' chevron turning down when open."
       },
       {
         "name": "breathe",
@@ -432,7 +472,7 @@
       "name": "Masthead",
       "kind": "custom",
       "refersTo": "masthead",
-      "description": "Velvet band every page opens under: mark and serif-capital nav, italic display title, pale-gold dateline with gold granules, closed by the twisted cord.",
+      "description": "Velvet band every page opens under: the circuit heart in the margin column, the hf mark and serif-capital nav, italic display title, pale-gold dateline with gold granules, closed by the twisted cord.",
       "html": "<header class=\"ds-mast\"><div class=\"ds-mast-bar\"><a class=\"ds-mark\" href=\"#\">&lt;hf<span>/</span>&gt;</a><nav class=\"ds-nav\"><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Blog</a><a href=\"#\">Chat</a><a href=\"#\">Resume</a></nav></div><h1 class=\"ds-mast-title\">I Blamed the Ruby Upgrade</h1><p class=\"ds-dateline\"><span>9 June 2026</span><i></i><span>5 min read</span><i></i><span>Henrique Cardoso de Faria</span></p><div class=\"ds-cord\"></div></header>",
       "css": ".ds-mast{position:relative;background:#141010;color:#fff;padding:1rem 2rem 3.5rem}.ds-mast-bar{display:flex;justify-content:space-between;align-items:center;min-height:3.5rem}.ds-mark{font-family:'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;font-weight:600;font-size:1.5rem;color:#E8CF8A;text-decoration:none}.ds-mark span{color:#C8A13A}.ds-nav{display:flex;gap:1.75rem;font-family:Literata, 'Iowan Old Style', Georgia, serif;font-size:.875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}.ds-nav a{color:#E6DECC;text-decoration:none;padding-block:.4rem .45rem;border-bottom:1px solid transparent;transition:color .15s ease,border-color .15s ease}.ds-nav a:hover{color:#fff;border-bottom-color:color-mix(in srgb,#C8A13A 55%,transparent)}.ds-nav a[aria-current]{color:#fff;border-bottom-color:#C8A13A}.ds-nav a:focus-visible,.ds-mark:focus-visible{outline:2px solid #E8CF8A;outline-offset:3px}.ds-mast-title{font-family:'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;font-style:italic;font-weight:400;font-size:3.5rem;line-height:1;letter-spacing:-.015em;margin:2rem 0 0;max-width:15ch;font-variation-settings:'opsz' 56}.ds-dateline{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.1rem;margin-top:1.5rem;font-family:Literata, 'Iowan Old Style', Georgia, serif;font-size:.8125rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#E8CF8A}.ds-dateline i{width:5px;height:5px;border-radius:50%;background:#C8A13A}.ds-cord{position:absolute;left:0;right:0;bottom:14px;height:0;border-top:1.4px solid #C8A13A}"
     },
@@ -440,9 +480,9 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Garnet pill for the one primary action on white (chat send).",
+      "description": "Garnet square pad for the one primary action on white (chat Send), with a gold hairline just inside its edge.",
       "html": "<button class=\"ds-btn-primary\">Send</button>",
-      "css": ".ds-btn-primary{font-family:'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;font-size:.9375rem;font-weight:600;color:#fff;background:#7A1520;border:0;border-radius:999px;padding:.7rem 1.4rem;cursor:pointer;transition:background-color .15s ease}.ds-btn-primary:hover{background:#5A0E17}.ds-btn-primary:focus-visible{outline:2px solid #7A1520;outline-offset:3px}.ds-btn-primary:disabled{opacity:.55}"
+      "css": ".ds-btn-primary{font-family:'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;font-size:.9375rem;font-weight:600;color:#fff;background:#7A1520;border:0;border-radius:4px;box-shadow:inset 0 0 0 1px color-mix(in srgb,#C8A13A 65%,transparent);padding:.7rem 1.4rem;cursor:pointer;transition:background-color .15s ease}.ds-btn-primary:hover{background:#5A0E17}.ds-btn-primary:focus-visible{outline:1px solid #C8A13A;outline-offset:3px;box-shadow:inset 0 0 0 1px #E8CF8A,0 0 0 2px #7A1520}.ds-btn-primary:disabled{opacity:.55}"
     },
     {
       "name": "Outline Button",
@@ -464,17 +504,17 @@
       "name": "Suggestion Chip",
       "kind": "chip",
       "refersTo": "chip-suggestion",
-      "description": "White pill with a hair border offering a starter question in the chat.",
+      "description": "White 4px chip with a hair border offering a starter question in the chat.",
       "html": "<button class=\"ds-chip\">What does an agent review look like?</button>",
-      "css": ".ds-chip{font-family:'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;font-size:.9375rem;color:#1B1813;background:#fff;border:1px solid #E8E2D3;border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:border-color .15s ease,color .15s ease}.ds-chip:hover{border-color:#7A1520;color:#7A1520}.ds-chip:focus-visible{outline:2px solid #7A1520;outline-offset:3px}"
+      "css": ".ds-chip{font-family:'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;font-size:.9375rem;color:#1B1813;background:#fff;border:1px solid #E8E2D3;border-radius:4px;padding:.5rem 1rem;cursor:pointer;transition:border-color .15s ease,color .15s ease}.ds-chip:hover{border-color:#7A1520;color:#7A1520}.ds-chip:focus-visible{outline:2px solid #7A1520;outline-offset:3px}"
     },
     {
       "name": "Chat Input",
       "kind": "input",
       "refersTo": "input-chat",
-      "description": "Literata pill field with an italic placeholder; garnet border and ring on focus.",
+      "description": "Literata field, 4px radius, italic placeholder; on focus a garnet border and ring, and a gold trace 3px outside.",
       "html": "<input class=\"ds-input\" placeholder=\"Ask about my work…\">",
-      "css": ".ds-input{width:100%;font-family:Literata, 'Iowan Old Style', Georgia, serif;font-size:1.0625rem;color:#1B1813;background:#fff;border:1.5px solid #57503F;border-radius:999px;padding:.7rem 1.15rem;transition:border-color .15s ease}.ds-input::placeholder{color:#6B6352;font-style:italic}.ds-input:focus{outline:none;border-color:#7A1520;box-shadow:0 0 0 1px #7A1520}"
+      "css": ".ds-input{width:100%;font-family:Literata, 'Iowan Old Style', Georgia, serif;font-size:1.0625rem;color:#1B1813;background:#fff;border:1.5px solid #57503F;border-radius:4px;padding:.7rem 1.05rem;outline:1px solid transparent;outline-offset:3px;transition:border-color .15s ease,outline-color .15s ease}.ds-input::placeholder{color:#6B6352;font-style:italic}.ds-input:focus{border-color:#7A1520;box-shadow:0 0 0 1px #7A1520;outline-color:#C8A13A}"
     },
     {
       "name": "Search Field",
@@ -488,8 +528,8 @@
       "name": "Contents",
       "kind": "nav",
       "refersTo": "",
-      "description": "\"In this post\" in the margin: garnet capitals over a gold wire, hair-ruled items, the current section garnet with a small gold Viana heart.",
-      "html": "<nav class=\"ds-toc\"><p class=\"ds-toc-head\">In this post</p><ol><li><a href=\"#\" aria-current=\"location\"><svg width=\"14\" height=\"17\" viewBox=\"-130 -160 260 310\" aria-hidden=\"true\"><path d=\"M0,-58 C-18,-112 -122,-112 -122,-28 C-122,42 -42,92 0,142 C42,92 122,42 122,-28 C122,-112 18,-112 0,-58 Z\" fill=\"none\" stroke=\"#C8A13A\" stroke-width=\"20\" stroke-linejoin=\"round\"/><path d=\"M0,-62 C-17,-90 -8,-120 0,-150 C8,-120 17,-90 0,-62 Z\" fill=\"#C8A13A\"/><circle cx=\"0\" cy=\"22\" r=\"18\" fill=\"#C8A13A\"/></svg><span>The failing tests all had the same shape</span></a></li><li><a href=\"#\"><i></i><span>Postgres rounds, Ruby doesn't</span></a></li><li><a href=\"#\"><i></i><span>The fix is one word</span></a></li></ol></nav>",
+      "description": "\"In this post\" in the margin: garnet capitals over a 1px gold rule, hair-ruled items, the current section garnet with a tiny circuit heart.",
+      "html": "<nav class=\"ds-toc\"><p class=\"ds-toc-head\">In this post</p><ol><li><a href=\"#\" aria-current=\"location\"><svg width=\"14\" height=\"17\" viewBox=\"0 30 400 400\" aria-hidden=\"true\"><polygon points=\"200,110 232,72 285,52 338,66 372,108 380,165 360,228 318,292 262,352 200,412 138,352 82,292 40,228 20,165 28,108 62,66 115,52 168,72\" fill=\"none\" stroke=\"#C8A13A\" stroke-width=\"32\" stroke-linejoin=\"miter\"/><rect x=\"140\" y=\"186\" width=\"120\" height=\"44\" fill=\"#C8A13A\"/></svg><span>The failing tests all had the same shape</span></a></li><li><a href=\"#\"><i></i><span>Postgres rounds, Ruby doesn't</span></a></li><li><a href=\"#\"><i></i><span>The fix is one word</span></a></li></ol></nav>",
       "css": ".ds-toc{max-width:18rem}.ds-toc-head{margin:0;padding-bottom:.85rem;border-bottom:1px solid #C8A13A;font-family:Literata, 'Iowan Old Style', Georgia, serif;font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7A1520}.ds-toc ol{list-style:none;padding:0;margin:0}.ds-toc li{border-bottom:1px solid #E8E2D3}.ds-toc a{display:grid;grid-template-columns:1.875rem 1fr;align-items:start;padding-block:.7rem;font-family:Literata, 'Iowan Old Style', Georgia, serif;font-size:1rem;line-height:1.4;color:#57503F;text-decoration:none;transition:color .2s ease}.ds-toc a svg{margin-top:.1rem}.ds-toc a:hover{color:#7A1520}.ds-toc a[aria-current]{color:#7A1520;font-weight:600}.ds-toc a:focus-visible{outline:2px solid #7A1520;outline-offset:3px}"
     },
     {
@@ -501,29 +541,29 @@
       "css": ".ds-entry{display:grid;grid-template-columns:4.25rem minmax(0,1fr);column-gap:1rem;padding-block:1.5rem;border-bottom:1px solid #E8E2D3;font-family:Literata, 'Iowan Old Style', Georgia, serif}.ds-entry-n{font-family:'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;font-weight:600;font-size:1.1875rem;line-height:1.6;color:#8A6512;font-variant-numeric:tabular-nums}.ds-entry h3{margin:0;font-family:'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;font-style:italic;font-weight:400;font-size:1.75rem;line-height:1.2}.ds-entry h3 a{color:#1B1813;text-decoration:none}.ds-entry h3 a:hover{color:#7A1520}.ds-entry h3 a:focus-visible{outline:2px solid #7A1520;outline-offset:3px}.ds-date{display:block;margin-top:.4rem;font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#6B6352}.ds-entry p{margin:.5rem 0 0;font-size:1rem;line-height:1.6;color:#57503F;max-width:64ch}"
     },
     {
-      "name": "Section Heading with Flourish",
+      "name": "Section Heading with Trace Rule",
       "kind": "custom",
       "refersTo": "",
-      "description": "A post section heading in roman Bodoni under a 120px length of gold wire with a centre granule.",
-      "html": "<div class=\"ds-h2\"><svg width=\"120\" height=\"10\" viewBox=\"0 0 120 10\" aria-hidden=\"true\"><path d=\"M1,5 C11,0.6 20,9.4 30,5 S50,0.6 60,5 S80,9.4 90,5 S110,0.6 119,5\" fill=\"none\" stroke=\"#C8A13A\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"5\" r=\"2.5\" fill=\"#C8A13A\"/><circle cx=\"1.6\" cy=\"5\" r=\"1.3\" fill=\"#C8A13A\"/><circle cx=\"118.4\" cy=\"5\" r=\"1.3\" fill=\"#C8A13A\"/></svg><h2>Postgres rounds, Ruby doesn't</h2></div>",
+      "description": "A post section heading in roman Bodoni under a 120px gold trace: a pad, a straight run, a 45-degree jog and a via.",
+      "html": "<div class=\"ds-h2\"><svg width=\"120\" height=\"10\" viewBox=\"0 0 120 10\" aria-hidden=\"true\"><rect x=\"0.5\" y=\"5.4\" width=\"4\" height=\"3.2\" rx=\"0.5\" fill=\"#C8A13A\"/><path d=\"M4.5,7 H98 L102,3 H111.2\" fill=\"none\" stroke=\"#C8A13A\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"114.4\" cy=\"3\" r=\"2.6\" fill=\"none\" stroke=\"#C8A13A\" stroke-width=\"1.3\"/></svg><h2>Postgres rounds, Ruby doesn't</h2></div>",
       "css": ".ds-h2 svg{display:block;margin-bottom:.9rem}.ds-h2 h2{margin:0;font-family:'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;font-weight:500;font-size:2rem;line-height:1.15;letter-spacing:-.005em;color:#1B1813}"
     },
     {
       "name": "Code Block",
       "kind": "custom",
       "refersTo": "code-block",
-      "description": "Code on velvet: gold keywords and jeweller's-stone syntax colors.",
+      "description": "Code on velvet: a gold connector trace along the top edge, gold keywords and jeweller's-stone syntax colors.",
       "html": "<pre class=\"ds-code\"><code><span class=\"k\">def</span> <span class=\"nf\">reload_before_capture</span>\n  <span class=\"nv\">@updated</span> <span class=\"o\">=</span> record<span class=\"p\">.</span>reload<span class=\"p\">.</span>updated_at\n<span class=\"k\">end</span>  <span class=\"c\"># microseconds, like Postgres</span></code></pre>",
-      "css": ".ds-code{background:#141010;color:#EDE7D9;border-radius:4px;padding:1.15rem 1.3rem;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875rem;line-height:1.6;margin:0}.ds-code .k{color:#E2BC55}.ds-code .nf{color:#A5BBF0}.ds-code .nv{color:#F2A595}.ds-code .o{color:#EDE7D9}.ds-code .p{color:#D3CBB9}.ds-code .c{color:#A39A86;font-style:italic}"
+      "css": ".ds-code{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='10'%3E%3Cg fill='%23C8A13A'%3E%3Crect width='4' height='6' rx='.6'/%3E%3Crect x='8' width='4' height='6' rx='.6'/%3E%3Crect x='16' width='4' height='6' rx='.6'/%3E%3C/g%3E%3Cpath d='M26,3 H74 L78.5,7.5 H118' fill='none' stroke='%23C8A13A' stroke-width='1.2' stroke-linecap='round'/%3E%3Ccircle cx='122' cy='7.5' r='2.4' fill='%23141010' stroke='%23C8A13A' stroke-width='1.2'/%3E%3C/svg%3E\") 1.3rem 0/132px 10px no-repeat,#141010;color:#EDE7D9;border-radius:4px;padding:1.45rem 1.3rem 1.15rem;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875rem;line-height:1.6;margin:0}.ds-code .k{color:#E2BC55}.ds-code .nf{color:#A5BBF0}.ds-code .nv{color:#F2A595}.ds-code .o{color:#EDE7D9}.ds-code .p{color:#D3CBB9}.ds-code .c{color:#A39A86;font-style:italic}"
     }
   ],
   "narrative": {
     "northStar": "Ouro de Viana",
-    "overview": "The frame is black velvet hung with Viana gold: the filigree heart, chains and beads the mordomas wear at the Romaria d'Agonia in Viana do Castelo. Every page opens under the same velvet masthead, where a filigree heart hangs on two chains in the margin column, framed by a festoon of hollow beads, holding a post's number (or the `hf` monogram) in pale gold. A twisted gold cord closes the velvet; the same cord opens the velvet footer. Between them, the reading column is plain white and quiet. The gold is always drawn, never poured: fine wire, soldered granules, twisted cord, in one flat gold.\n\nDensity is that of a well-set book: a wide margin column on the left carries section titles, the post's contents and notes, and a 68ch Literata column carries the text. Display type is Bodoni Moda italic, held at a moderate optical size so its hairlines stay visible on velvet. Garnet is the one active color on white: links, the section being read, primary actions, focus and caret. Velvet returns inside the white page only where the reader's eye should feel a change of material: code blocks and the reader's own chat messages.\n\nMotion is a single authored moment: on the first page of a visit the heart swings in on its chain as a damped pendulum (1.25s) and settles. Everything else is 0.15 to 0.2s color and border transitions.",
+    "overview": "The frame is black velvet and Viana gold, the colours the mordomas wear at the Romaria d'Agonia in Viana do Castelo, and the heart at its centre is a circuit: the Viana heart cut into facets and routed inside with gold traces, a heart of code. Every page opens under the same velvet masthead, where the circuit heart sits in the margin column: a faceted gold outline around a seeded maze of traces, vias, pads and a few code glyphs (braces, brackets, chevrons), with a chip pad in the middle carrying the post's number (or `hf`) in pale gold and an edge connector on its right facet. A twisted gold cord closes the velvet; the same cord opens the velvet footer. Between them, the reading column is plain white and quiet. The gold is always drawn, never poured: fine traces, via rings, small pads and granules, twisted cord, in one flat gold. The trace vocabulary carries into the page: trace rules above sections, a connector trace along code blocks, traces and vias in the chat.\n\nDensity is that of a well-set book: a wide margin column on the left carries section titles, the post's contents and notes, and a 68ch Literata column carries the text. Display type is Bodoni Moda italic, held at a moderate optical size so its hairlines stay visible on velvet. Garnet is the one active color on white: links, the section being read, primary actions, focus and caret. Velvet returns inside the white page only where the reader's eye should feel a change of material: code blocks and the reader's own chat messages.\n\nMotion is a single authored moment: on the first page of a visit a pale-gold pulse runs in from the edge connector along its trace into the chip, and the chip's outline flares and settles. The chat's breathing \"Thinking\" is the only other animation. Everything else is 0.15 to 0.2s color, border and opacity transitions.",
     "keyCharacteristics": [
-      "Black velvet (with a fine warm grain) for masthead, footer, code and the reader's chat bubble; pure white for reading, never cream.",
-      "Viana gold as wire, granules and cord: hairline strokes and small filled dots in one flat gold.",
-      "A filigree heart pendant in the masthead's margin column, swinging in once per visit.",
+      "Black velvet (with a fine warm pile texture) for masthead, footer, code and the reader's chat bubble; pure white for reading, never cream.",
+      "Viana gold as traces, vias, pads, granules and cord: hairline strokes, open rings and small filled shapes in one flat gold.",
+      "A faceted circuit heart in the masthead's margin column, with one pulse into its chip per visit.",
       "Bodoni Moda italic display, Literata reading, Hanken Grotesk for small UI; tracked serif capitals for nav, datelines and the contents heading.",
       "A two-column book grid: margin column plus a 68ch reading column, collapsing to one column under 900px.",
       "Garnet for everything you can act on, on white."
@@ -531,7 +571,7 @@
     "rules": [
       {
         "name": "The Drawn Gold Rule",
-        "body": "Gold is a stroke or a granule in one flat color. No gold gradients, glows, metallic sheens, glass or blur, anywhere.",
+        "body": "Gold is a stroke, a ring or a small filled shape (pad, granule) in one flat color. No gold gradients, glows, metallic sheens, glass or blur, anywhere.",
         "section": "colors"
       },
       {
@@ -556,20 +596,20 @@
       },
       {
         "name": "The Material, Not Shadow Rule",
-        "body": "To set something apart, change its material (velvet ground, hair rule, gold wire), never lift it with a shadow or blur.",
+        "body": "To set something apart, change its material (velvet ground, hair rule, gold trace), never lift it with a shadow or blur.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** fill the masthead and footer with velvet (#141010) plus the 240px grain tile, and close the velvet with the twisted gold cord.",
-      "**Do** draw gold as 1 to 2.6px wire and small filled granules, in the single gold token.",
+      "**Do** fill the masthead and footer with velvet (#141010) plus the 256px velvet-pile tile, and close the velvet with the twisted gold cord.",
+      "**Do** draw gold as 1 to 2.2px traces with 45° chamfered corners, via rings, small pads and granules, in the single gold token.",
       "**Do** use pale gold for any small text on velvet and gold ink for gold-colored text on white.",
       "**Do** put titles in Bodoni Moda italic and keep the display optical size at 56 on wide screens, weight 500 under 560px.",
       "**Do** set nav, datelines and the contents heading in tracked Literata capitals (0.14 to 0.16em).",
       "**Do** keep prose at a 68ch measure and secondary text at 64ch.",
       "**Do** separate list items with 1px hair rules instead of cards.",
       "**Do** mark the current page with a gold underline in the masthead and the current section with garnet and the small heart.",
-      "**Do** keep the pendant's swing to once per visit and skip it under reduced motion."
+      "**Do** keep the heart's pulse to once per visit and skip it under reduced motion; nothing else on the site animates for decoration."
     ],
     "donts": [
       "**Don't** use gold gradients, glows, metallic sheens, glass or backdrop blur.",

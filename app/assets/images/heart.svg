@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="19" viewBox="-130 -160 260 310">
-  <!-- The Viana heart, small: marks the section being read. -->
-  <path d="M0,-58 C-18,-112 -122,-112 -122,-28 C-122,42 -42,92 0,142 C42,92 122,42 122,-28 C122,-112 18,-112 0,-58 Z" fill="none" stroke="#C8A13A" stroke-width="20" stroke-linejoin="round"/>
-  <path d="M0,-62 C-17,-90 -8,-120 0,-150 C8,-120 17,-90 0,-62 Z" fill="#C8A13A"/>
-  <circle cx="0" cy="22" r="18" fill="#C8A13A"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 30 400 400">
+  <!-- The circuit heart, tiny: its faceted outline and chip pad mark the section being read. -->
+  <polygon points="200,110 232,72 285,52 338,66 372,108 380,165 360,228 318,292 262,352 200,412 138,352 82,292 40,228 20,165 28,108 62,66 115,52 168,72" fill="none" stroke="#C8A13A" stroke-width="32" stroke-linejoin="miter"/>
+  <rect x="140" y="186" width="120" height="44" fill="#C8A13A"/>
 </svg>

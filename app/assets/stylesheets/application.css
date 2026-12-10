@@ -1,9 +1,10 @@
 /*
  * hencf.org: Ouro de Viana.
- * Black velvet hung with Viana gold, the filigree heart and chains the
- * mordomas wear at the Romaria d'Agonia, owns the frame. The reading column
- * stays plain white. Gold is drawn as fine wire, granules and twisted cord:
- * never a gradient, a glow or glass. Tokens and rules: DESIGN.md.
+ * Black velvet and Viana gold own the frame, and the heart at its centre is a
+ * circuit: a faceted heart routed in gold traces, a heart of code. The reading
+ * column stays plain white. Gold is drawn as fine traces, via pads, granules
+ * and twisted cord: never a gradient, a glow or glass. Tokens and rules:
+ * DESIGN.md.
  */
 
 /* ─── Fonts (self-hosted, OFL) ─── */
@@ -260,7 +261,7 @@ abbr[title] {
   width: 84px;
   height: 7px;
   margin-top: 0.85rem;
-  background: url("/flourish.svg") left center / 84px 7px no-repeat;
+  background: url("/trace-rule.svg") left center / 84px 7px no-repeat;
 }
 
 .margin-note {
@@ -291,10 +292,10 @@ dd {
 /* ─── Masthead: black velvet, Viana gold ─── */
 
 .mast {
-  --pendant-w: calc(var(--margin-w) * 1.5);
+  --heart-w: calc(var(--margin-w) * 0.94);
   position: relative;
   overflow: hidden;
-  background: var(--velvet) url("/velvet-grain.svg") 0 0 / 240px 240px;
+  background: var(--velvet) url("/velvet-pile.webp") 0 0 / 256px 256px;
   color: var(--on-velvet);
   padding-bottom: 4.25rem;
 }
@@ -314,69 +315,88 @@ dd {
   bottom: 14px;
 }
 
-/* The heart hangs from the top edge, centred on the margin column. */
-.pendant {
+/* The circuit heart sits in the margin column, centred on it. */
+.heart-board {
   position: absolute;
-  top: 0;
-  left: calc(max(0px, (100% - 90rem) / 2) + var(--edge) + var(--margin-w) / 2 - var(--pendant-w) / 2);
-  width: var(--pendant-w);
+  top: 3.75rem;
+  left: calc(max(0px, (100% - 90rem) / 2) + var(--edge) + var(--margin-w) / 2 - var(--heart-w) / 2);
+  width: var(--heart-w);
   height: auto;
   color: var(--gold);
   overflow: visible;
   pointer-events: none;
 }
 
-.pendant-numeral {
-  font-family: var(--display);
-  font-weight: 500;
-  font-variant-numeric: lining-nums;
+.heart-board .via,
+.heart-chip {
+  fill: var(--velvet);
+}
+
+.heart-board .dot,
+.heart-board .pad {
+  fill: currentColor;
+}
+
+/* The chip's label: the post's number, or hf */
+.heart-label {
+  font-family: var(--ui);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
   fill: var(--gold-pale);
 }
 
-.pendant-monogram {
-  font-style: italic;
-  font-weight: 400;
-}
-
-/* The one authored moment: on the first page of a visit the heart swings in
-   on its chain and settles, a damped pendulum from the chain's top. The
-   layout script sets html.swing once; at rest the pendant is simply there. */
-.pendant-swing {
-  transform-box: view-box;
-  transform-origin: 50% 0;
+/* The one authored moment: on the first page of a visit a pale-gold pulse
+   runs in from the edge connector along its trace, lands in the chip, and the
+   chip's outline flares and settles. The layout script sets html.pulse once;
+   at rest the pulse isn't drawn and the heart is simply there. */
+.heart-pulse {
+  stroke: var(--gold-pale);
+  stroke-width: 3;
+  stroke-dasharray: 9 200;
+  stroke-dashoffset: 9;
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .swing .pendant-swing {
-    animation: swing 1.25s ease-in-out both;
+  .pulse .heart-pulse {
+    animation: heart-pulse 1.15s cubic-bezier(0.45, 0, 0.3, 1) 0.45s both;
+  }
+
+  .pulse .heart-chip {
+    animation: heart-land 0.75s ease-out 1.5s;
   }
 }
 
-/* A damped pendulum: equal half-periods, only the amplitude decays, and each
-   half-swing eases in and out so it slows at the ends and passes fastest
-   through the rest point. */
-@keyframes swing {
+@keyframes heart-pulse {
   0% {
-    transform: rotate(5.5deg);
+    stroke-dashoffset: 9;
+    opacity: 1;
   }
-  25% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(1.6deg);
-  }
-  75% {
-    transform: rotate(-0.8deg);
+  92% {
+    stroke-dashoffset: -96;
+    opacity: 1;
   }
   100% {
-    transform: rotate(0deg);
+    stroke-dashoffset: -100;
+    opacity: 0;
   }
 }
 
-/* Tall enough for the pendant to hang clear of the cord */
+@keyframes heart-land {
+  0% {
+    stroke: var(--gold-pale);
+    stroke-width: 3;
+  }
+  100% {
+    stroke: var(--gold);
+    stroke-width: 1.6;
+  }
+}
+
+/* Tall enough for the heart to sit clear of the cord */
 .mast-grid {
   position: relative;
-  min-height: calc(var(--pendant-w) * 0.825 - 1.75rem);
+  min-height: calc(var(--heart-w) * 1.03 + 3.75rem);
 }
 
 .mast-main {
@@ -573,14 +593,14 @@ dd {
   margin-bottom: -0.15rem;
 }
 
-/* A length of gold wire above each section of a post */
+/* A gold trace, ending in a via, above each section of a post */
 .post-body h2::before {
   content: "";
   display: block;
   width: 120px;
   height: 10px;
   margin-bottom: 0.9rem;
-  background: url("/flourish.svg") left center / 120px 10px no-repeat;
+  background: url("/trace-rule.svg") left center / 120px 10px no-repeat;
 }
 
 .prose h3 {
@@ -638,7 +658,7 @@ dd {
   border: 0;
   height: 10px;
   margin-block: 2.25rem;
-  background: url("/flourish.svg") center / 120px 10px no-repeat;
+  background: url("/trace-rule.svg") center / 120px 10px no-repeat;
 }
 
 .prose img {
@@ -691,11 +711,15 @@ dd {
   padding: 0.08em 0.35em;
 }
 
+/* Code sits on the velvet, with the heart's edge connector and a trace along
+   its top edge. The trace stays put while the code scrolls sideways. */
 .prose pre.highlight {
-  background: var(--velvet) url("/velvet-grain.svg") 0 0 / 240px 240px;
+  background:
+    url("/code-trace.svg") 1.3rem 0 / 132px 10px no-repeat,
+    var(--velvet) url("/velvet-pile.webp") 0 0 / 256px 256px;
   color: var(--code-text);
   border-radius: 4px;
-  padding: 1.15rem 1.3rem;
+  padding: 1.45rem 1.3rem 1.15rem;
   overflow-x: auto;
   font-size: 0.875rem;
   line-height: 1.6;
@@ -778,7 +802,7 @@ dd {
   border-bottom: 1px solid var(--hair);
 }
 
-/* The section being read is in garnet, marked with a small Viana heart */
+/* The section being read is in garnet, marked with a tiny faceted heart */
 .toc a {
   display: grid;
   grid-template-columns: 1.875rem 1fr;
@@ -826,7 +850,7 @@ dd {
   grid-column: 1 / -1;
   height: 10px;
   margin-bottom: 0.75rem;
-  background: url("/flourish.svg") center / 120px 10px no-repeat;
+  background: url("/trace-rule.svg") center / 120px 10px no-repeat;
 }
 
 .post-after-post {
@@ -1139,9 +1163,23 @@ dd {
   line-height: 1.5;
 }
 
+/* Turns are divided by a gold trace that ends in a via, as on the heart */
 .chat-bubble-assistant {
+  position: relative;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--hair);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+.chat-bubble-assistant::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  border: 1.3px solid var(--gold);
+  border-radius: 50%;
+  background: var(--paper);
 }
 
 .chat-bubble-assistant .chat-bubble-content > * + * {
@@ -1186,6 +1224,10 @@ dd {
 }
 
 .chat-thinking summary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  list-style: none;
   cursor: pointer;
   width: fit-content;
   font-family: var(--read);
@@ -1194,6 +1236,27 @@ dd {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-ink);
+}
+
+.chat-thinking summary::-webkit-details-marker,
+.chat-system-prompt summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The heart's code chevron, turned down while the toggle is open */
+.chat-thinking summary::before,
+.chat-system-prompt summary::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 10px;
+  background: url("/chevron.svg") center / contain no-repeat;
+  transition: transform 0.15s ease;
+}
+
+.chat-thinking[open] summary::before,
+.chat-system-prompt[open] summary::before {
+  transform: rotate(90deg);
 }
 
 .chat-thinking summary:hover {
@@ -1241,16 +1304,15 @@ dd {
   margin-top: 0.2rem;
 }
 
-/* A gold granule before each lookup */
+/* A trace and via before each lookup */
 .chat-tools li::before {
   content: "";
   display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 0.6rem;
-  vertical-align: 0.15em;
-  border-radius: 50%;
-  background: var(--gold);
+  width: 16px;
+  height: 8px;
+  margin-right: 0.55rem;
+  vertical-align: 0.1em;
+  background: url("/via.svg") center / contain no-repeat;
 }
 
 /* A turn that only called tools has no words of its own; the answer follows it */
@@ -1297,10 +1359,12 @@ dd {
 }
 
 .chat-bubble-content pre.highlight {
-  background: var(--velvet) url("/velvet-grain.svg") 0 0 / 240px 240px;
+  background:
+    url("/code-trace.svg") 1rem 0 / 132px 10px no-repeat,
+    var(--velvet) url("/velvet-pile.webp") 0 0 / 256px 256px;
   color: var(--code-text);
   border-radius: 4px;
-  padding: 0.9rem 1rem;
+  padding: 1.2rem 1rem 0.9rem;
   overflow-x: auto;
   font-size: 0.85rem;
 }
@@ -1339,6 +1403,11 @@ dd {
 }
 
 .chat-system-prompt summary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  list-style: none;
   cursor: pointer;
 }
 
@@ -1370,7 +1439,7 @@ dd {
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--hair);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.5rem 1rem;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease;
@@ -1395,9 +1464,11 @@ dd {
   color: var(--ink);
   background: var(--paper);
   border: 1.5px solid var(--ink-soft);
-  border-radius: 999px;
-  padding: 0.7rem 1.15rem;
-  transition: border-color 0.15s ease;
+  border-radius: 4px;
+  padding: 0.7rem 1.05rem;
+  transition: border-color 0.15s ease, outline-color 0.15s ease;
+  outline: 1px solid transparent;
+  outline-offset: 3px;
 }
 
 .chat-input::placeholder {
@@ -1405,10 +1476,12 @@ dd {
   font-style: italic;
 }
 
+/* Focus: the field goes garnet and a gold trace rings it, like a pad's
+   outline on the heart */
 .chat-input:focus {
-  outline: none;
   border-color: var(--garnet);
   box-shadow: 0 0 0 1px var(--garnet);
+  outline-color: var(--gold);
 }
 
 .chat-send-btn {
@@ -1418,10 +1491,18 @@ dd {
   color: var(--on-velvet);
   background: var(--garnet);
   border: 0;
-  border-radius: 999px;
+  border-radius: 4px;
+  /* A pad: a gold hairline just inside its edge */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 65%, transparent);
   padding: 0.7rem 1.4rem;
   cursor: pointer;
   transition: background-color 0.15s ease;
+}
+
+.chat-send-btn:focus-visible {
+  outline: 2px solid var(--garnet);
+  outline-offset: 3px;
+  box-shadow: inset 0 0 0 1px var(--gold-pale);
 }
 
 .chat-send-btn:hover {
@@ -1699,7 +1780,7 @@ dd {
 .foot {
   position: relative;
   margin-top: calc(var(--step) * 2);
-  background: var(--velvet) url("/velvet-grain.svg") 0 0 / 240px 240px;
+  background: var(--velvet) url("/velvet-pile.webp") 0 0 / 256px 256px;
   color: var(--gold-pale);
   padding-top: 2.5rem;
 }
@@ -1766,24 +1847,50 @@ dd {
     grid-column: 1;
   }
 
-  /* The heart hangs small in the top right corner, beside the mark and nav,
+  /* The heart sits small in the top right corner, beside the mark and nav,
      and the title leads below it at full width. */
   .mast {
-    --pendant-w: clamp(10rem, 24vw, 13rem);
+    --heart-w: clamp(6.25rem, 26vw, 11rem);
     padding-bottom: 4rem;
   }
 
-  .pendant {
+  .heart-board {
+    top: 1rem;
     left: auto;
-    right: calc(var(--edge) - var(--pendant-w) * 0.25);
-  }
-
-  .pendant-festoon {
-    display: none;
+    right: max(0.75rem, var(--edge) - 0.5rem);
   }
 
   .mast-grid {
     min-height: 0;
+  }
+
+  /* Small, the maze would turn to noise: the short traces and lone dots go,
+     and what stays is drawn a little heavier. */
+  .heart-board .fine {
+    display: none;
+  }
+
+  /* Drawn in screen pixels, not board units, so no stroke falls under one pixel. */
+  .heart-traces,
+  .heart-caps,
+  .heart-chip {
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* The chip's label grows to stay readable at phone size: about 11px at the
+     smallest heart. */
+  .heart-label {
+    font-size: 44px;
+  }
+
+  .heart-label.heart-label-long {
+    font-size: 40px;
+  }
+
+  .heart-outline {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.5px;
   }
 
   /* At phone sizes the optical size follows the type, for sturdier hairlines */
@@ -1798,10 +1905,12 @@ dd {
     gap: 1rem;
     min-height: 0;
     padding-top: 1.25rem;
+    /* Keep the mark and nav clear of the heart in the top right corner */
+    padding-right: calc(var(--heart-w) + 0.75rem);
   }
 
   .mast-head {
-    padding-top: max(2rem, calc(var(--pendant-w) * 0.8 - 5.25rem));
+    padding-top: max(1.75rem, calc(var(--heart-w) * 1.03 - 4.25rem));
   }
 
   .portrait {
@@ -1874,8 +1983,10 @@ dd {
     font-size: 1.0625rem;
   }
 
+  /* Wraps to a second line rather than run under the heart */
   .nav-links {
-    gap: 1.1rem;
+    flex-wrap: wrap;
+    gap: 1.25rem 1.1rem;
     font-size: 0.75rem;
     letter-spacing: 0.12em;
   }
@@ -1949,7 +2060,7 @@ dd {
   }
 
   .mast-bar,
-  .pendant,
+  .heart-board,
   .foot,
   .no-print,
   .resume-print,
