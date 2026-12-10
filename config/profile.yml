@@ -29,7 +29,7 @@ experience:
   - company: BSPK
     role: Principal Engineer
     location: Remote · Viana do Castelo, PT
-    start: "2020-08"
+    start: "2023-07"
     end: present
     summary: >
       Primary backend engineer for a unified clienteling and commerce platform used by luxury
@@ -61,8 +61,27 @@ experience:
       - "Rails work: new features, API design, performance and upgrade work on large codebases."
       - "Architecture: data pipelines, Elasticsearch, real-time PubSub, third-party integrations (Shopify, payments)."
 
-  # Prior to BSPK (2011-2020): companies referenced on /uses include Vic.ai, Neru, IndustryCare.
-  # Add entries here with start/end dates and bullets when ready — they'll flow into /resume automatically.
+  - company: Vic.ai
+    role: Senior Software Engineer, Elixir
+    location: Remote
+    start: "2022-07"
+    end: "2023-07"
+    summary: >
+      AI for real-time, autonomous enterprise accounting, with prescriptive intelligence for
+      financial decision-making.
+
+  - company: BSPK
+    role: Senior Software Engineer
+    location: Remote
+    start: "2020-08"
+    end: "2022-06"
+    summary: >
+      First stint. Worked across the Rails API, admin interface and data ingestion pipelines,
+      and built the PubSub system for real-time mobile updates.
+
+  # Before BSPK (2014-2020): IndustryCare, Neru, Not In California / ActionNetwork and
+  # Negócio Simples, as the chat's prompt (app/content/llms_base.txt) lists them. Add entries
+  # here with start/end dates when ready; they flow into /resume automatically.
 
 skills:
   primary:
@@ -122,7 +141,7 @@ community:
 
 education:
   - institution: Universidade Federal de Goiás
-    degree: Computer Science
+    degree: Software Engineering, Web Development (2012 – 2018)
     location: Goiás, Brazil
 
 languages:
