@@ -84,7 +84,7 @@ There is no `gh signoff` gate (the step is commented out in `config/ci.rb`) and 
 
 **Deploys are manual — nothing deploys on push or merge.** Flow: commit straight to `main`, push (cloud CI runs on its own), then `bin/kamal deploy`.
 
-Kamal + Docker with Thruster in front of Puma; jemalloc allocator, non-root container user. Serves `hencf.org` and `www.hencf.org`. Unlike the other apps on the espirita.club box, this one terminates TLS itself via kamal-proxy (`proxy.ssl: true`) rather than sitting behind a shared Caddy — so there's no accessory to reboot after edge changes. The server IP comes from Rails credentials (`rails credentials:fetch server_ip`) rather than being hardcoded in `deploy.yml`.
+Kamal + Docker with Thruster in front of Puma; jemalloc allocator, non-root container user. Serves `hencf.org` and `www.hencf.org`. Unlike the other apps on the espirita.club box, this one terminates its origin TLS itself via kamal-proxy (`proxy.ssl: true`) rather than sitting behind a shared Caddy — so there's no accessory to reboot after edge changes. The server IP comes from Rails credentials (`rails credentials:fetch server_ip`) rather than being hardcoded in `deploy.yml`. DNS for both hosts is on Cloudflare with the proxy on, so visitors reach kamal-proxy through Cloudflare. A Cloudflare 52x error (522 is a connection timeout) means Cloudflare couldn't reach the server: check `bin/kamal proxy logs` and a direct request (`curl --resolve hencf.org:443:<server_ip> https://hencf.org/up`) before suspecting the app.
 
 Blog posts are loaded on deploy: `bin/docker-entrypoint` runs `posts:load` after `db:prepare`, so adding a file post means committing the `.yml`/`.md` pair and deploying. Posts sent through the publishing API go live without a deploy.
 
