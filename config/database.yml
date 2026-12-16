@@ -23,18 +23,24 @@ test:
 # Store production database in the storage/ directory, which by default
 # is mounted as a persistent Docker volume in config/deploy.yml.
 production:
-  primary:
+  primary: &production
     <<: *default
+    # Solid Queue runs as threads inside Puma (solid_queue_mode :async), so Puma's
+    # threads and the job threads share every pool in one process. The queue
+    # database also serves the worker's poller, the dispatcher, the scheduler and
+    # heartbeats. Puma's threads plus 7 covers the 3 job threads and all of that
+    # with headroom (10 at the default of 3); SQLite connections are cheap.
+    max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 3).to_i + 7 %>
     database: storage/production.sqlite3
   cache:
-    <<: *default
+    <<: *production
     database: storage/production_cache.sqlite3
     migrations_paths: db/cache_migrate
   queue:
-    <<: *default
+    <<: *production
     database: storage/production_queue.sqlite3
     migrations_paths: db/queue_migrate
   cable:
-    <<: *default
+    <<: *production
     database: storage/production_cable.sqlite3
     migrations_paths: db/cable_migrate
