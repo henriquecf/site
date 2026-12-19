@@ -28,4 +28,10 @@ class ResumeTest < ActionDispatch::IntegrationTest
     assert_select ".resume-entry-compact p", /Software Engineering/
     assert_includes File.read(Rails.root.join("app/content/llms_base.txt")), "Software Engineering"
   end
+
+  test "the fallback sitemap lists the resume page" do
+    xml = ApplicationController.render(template: "sitemaps/show", formats: :xml, assigns: { posts: Post.published })
+
+    assert_includes xml, "/resume</loc>"
+  end
 end

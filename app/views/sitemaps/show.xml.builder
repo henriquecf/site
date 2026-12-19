@@ -18,6 +18,10 @@ xml.urlset xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9" do
     xml.loc design_url
   end
 
+  xml.url do
+    xml.loc resume_url
+  end
+
   @posts.each do |post|
     xml.url do
       xml.loc post_url(slug: post.slug)

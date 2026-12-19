@@ -25,6 +25,7 @@ class SitemapRefresher
             lastmod: Post.published.first&.modified_at
         add "/uses", changefreq: "monthly", priority: 0.5
         add "/design", changefreq: "yearly", priority: 0.4
+        add "/resume", changefreq: "monthly", priority: 0.6
 
         Post.published.find_each do |post|
           add "/blog/#{post.slug}", changefreq: "monthly", priority: 0.7,
