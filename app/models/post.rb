@@ -83,7 +83,8 @@ class Post < ApplicationRecord
   end
 
   def description_or_fallback
-    description.presence || ActionController::Base.helpers.strip_tags(body_html).truncate(160)
+    # strip_tags leaves entities ("&#39;"): the text as written, for the tags and the JSON-LD to escape once.
+    description.presence || CGI.unescapeHTML(ActionController::Base.helpers.strip_tags(body_html)).squish.truncate(160)
   end
 
   def word_count

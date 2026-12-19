@@ -22,6 +22,15 @@ class StructuredDataTest < ActionDispatch::IntegrationTest
     assert_includes blog["blogPost"].map { |post| post["headline"] }, @post.title
   end
 
+  test "a post without a description is described by its text as written" do
+    post = Post.create!(title: "No description", slug: "no-description", published_at: 1.day.ago,
+      body: %(It's a "quoted" & ampersanded body.))
+
+    get post_path(slug: post.slug)
+
+    assert_equal %(It's a "quoted" & ampersanded body.), json_ld.sole.first["description"]
+  end
+
   private
     def json_ld
       css_select("script[type='application/ld+json']").map { |script| JSON.parse(script.text) }
