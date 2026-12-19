@@ -5,6 +5,14 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # www served every page a second time, canonical to itself, and Google kept some there: one address per page.
+  # A 308 for the other methods, which a 301 would turn into a GET (a form, the publishing API).
+  constraints(host: "www.hencf.org") do
+    bare_domain = ->(_params, request) { "https://hencf.org#{request.fullpath}" }
+    get "(*path)", format: false, to: redirect(bare_domain, status: 301)
+    match "(*path)", via: %i[post put patch delete], format: false, to: redirect(bare_domain, status: 308)
+  end
+
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker

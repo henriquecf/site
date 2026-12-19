@@ -8,7 +8,7 @@ class PostsController < ApplicationController
     @posts = Post.numbered
     @posts = @posts.search(params[:q]) if params[:q].present?
 
-    @page = [ (params[:page] || 1).to_i, 1 ].max
+    @page = [ params[:page].to_s.to_i, 1 ].max # "?page[]=2" is no page number
     page = @page
     @posts = @posts.offset((page - 1) * PER_PAGE).limit(PER_PAGE + 1)
 

@@ -3,7 +3,7 @@
   <head>
     <% page_title = content_for(:title) || "Henrique Cardoso de Faria" %>
     <% page_description = content_for(:description).presence || "Henrique Cardoso de Faria, principal engineer building agent systems: AI agents that ship production software, and the loops and guardrails around them. Ruby on Rails, Elixir and AI, from Viana do Castelo, Portugal." %>
-    <% page_url = content_for(:url).presence || request.original_url %>
+    <% page_url = content_for(:url).presence || canonical_page_url %>
 
     <title><%= page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
