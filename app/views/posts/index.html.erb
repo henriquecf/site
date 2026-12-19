@@ -2,30 +2,17 @@
 <% content_for(:description, "Writing about Ruby on Rails, Elixir, AI, and software engineering.") %>
 
 <% content_for(:head) do %>
-<script type="application/ld+json">
-{
+<%= json_ld_tag({
   "@context": "https://schema.org",
   "@type": "Blog",
-  "name": "Blog — Henrique Cardoso de Faria",
-  "description": "Writing about Ruby on Rails, Elixir, AI, and software engineering.",
-  "url": "<%= blog_url %>",
-  "author": {
-    "@type": "Person",
-    "@id": "https://hencf.org/#person",
-    "name": "Henrique Cardoso de Faria"
-  },
-  "blogPost": [
-    <% @all_posts.each_with_index do |post, i| %>
-    {
-      "@type": "BlogPosting",
-      "headline": "<%= j post.title %>",
-      "url": "<%= post_url(slug: post.slug) %>",
-      "datePublished": "<%= post.published_at.iso8601 %>"
-    }<%= "," unless i == @all_posts.size - 1 %>
-    <% end %>
-  ]
-}
-</script>
+  name: "Blog — Henrique Cardoso de Faria",
+  description: "Writing about Ruby on Rails, Elixir, AI, and software engineering.",
+  url: blog_url,
+  author: { "@type": "Person", "@id": "https://hencf.org/#person", name: "Henrique Cardoso de Faria" },
+  blogPost: @all_posts.map do |post|
+    { "@type": "BlogPosting", headline: post.title, url: post_url(slug: post.slug), datePublished: post.published_at.iso8601 }
+  end
+}) %>
 <% end %>
 
 <%= render layout: "shared/masthead", locals: { active: :blog } do %>
