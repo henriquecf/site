@@ -1,4 +1,4 @@
-<% content_for(:title, "#{@post.title} — Henrique Cardoso de Faria") %>
+<% content_for(:title, @post.title) %>
 <% content_for(:description, @post.description_or_fallback) %>
 <% if @preview %>
 <% content_for(:head) do %>
